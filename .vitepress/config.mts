@@ -1,6 +1,6 @@
 import { copyFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { defineConfig } from 'vitepress';
+import { defineConfig, type HeadConfig } from 'vitepress';
 import { createRatConfig, type RatThemeConfig } from '@rat.md/vitepress-theme/config';
 import composer from '../composer.json' with { type: 'json' };
 import { installReference } from './reference.mjs';
@@ -21,6 +21,15 @@ if (canonical.hostname === 'ratmd.github.io') {
 if (!canonical.pathname.endsWith('/')) {
     canonical.pathname += '/';
 }
+
+const analytics: HeadConfig[] = process.env.NODE_ENV === 'production' ? [
+    ['script', {
+        defer: 'defer',
+        src: 'https://sys.pytes.net/script.js',
+        'data-website-id': '4919e1a6-ff21-4f34-b878-014aa91fad01',
+        'data-domains': 'docs.rat.md,ratmd.github.io',
+    }],
+] : [];
 
 const preview = base.endsWith('/~next/');
 const imageBase = new URL(
@@ -202,6 +211,7 @@ if (hosted) {
 
 export default defineConfig<RatThemeConfig>({
     ...config,
+    head: [...(config.head ?? []), ...analytics],
 
     /**
      * Preserve project icons when the documentation host replaces the root icons.
