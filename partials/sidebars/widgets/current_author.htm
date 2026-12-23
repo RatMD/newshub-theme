@@ -1,35 +1,25 @@
 ##
 ==
 <?
-function onEnd()
+function onEnd(): void
 {
     if (!$this->post || !$this->post->user) {
         return;
     }
     $config = $this['config'];
 
-    if ($config['counter'] === '1') {
+    if (!empty($config['counter'])) {
         $count = RainLab\Blog\Models\Post::where('user_id', $this->post->user->id)
-            ->where('published', 1)
+            ->isPublished()
             ->count();
         $this['widget_author_count'] = $count;
     }
 
-    if ($config['favorite_category'] === '1') {
-        $category = RainLab\Blog\Models\Category::with('posts')
-            ->from('rainlab_blog_categories', 'category')
-            ->selectRaw('*, (
-                SELECT count(*) FROM "rainlab_blog_posts"
-            INNER JOIN "rainlab_blog_posts_categories"
-                    ON "rainlab_blog_posts_categories"."post_id" = "rainlab_blog_posts"."id"
-            INNER JOIN "rainlab_blog_categories"
-                    ON "rainlab_blog_posts_categories"."category_id" = "rainlab_blog_categories"."id"
-                WHERE "rainlab_blog_posts"."user_id" = ?
-                  AND "rainlab_blog_posts"."published" IS NOT NULL
-				  AND "rainlab_blog_posts_categories".category_id = "category"."id"
-            ) as count', [$this->post->user->id])
-            ->orderBy('count', 'DESC')->limit(1);
-        $this['widget_author_category'] = $category->first();
+    if (!empty($config['favorite_category'])) {
+        $byAuthor = fn ($query) => $query->isPublished()->where('user_id', $this->post->user->id);
+        $this['widget_author_category'] = RainLab\Blog\Models\Category::whereHas('posts', $byAuthor)
+            ->withCount(['posts as author_posts' => $byAuthor])
+            ->orderByDesc('author_posts')->first();
     }
 }
 ?>
@@ -64,8 +54,8 @@ function onEnd()
 
                 {% if config.favorite_category and widget_author_category %}
                     <div class="col-12 mt-3">
-                        <span class="fs-8 text-uppercase d-block">{{ 'newshub.posts.favorite_category'|trans }} y</span>
-                        <b>{{ widget_author_category.count }}</b> {{ 'newshub.posts.posts_since'|trans }} {{ widget_author_category.name }}
+                        <span class="fs-8 text-uppercase d-block">{{ 'newshub.posts.favorite_category'|trans }}</span>
+                        <b>{{ widget_author_category.author_posts }}</b> {{ 'newshub.posts.posts_since'|trans }} {{ widget_author_category.name }}
                     </div>
                 {% endif %}
             </div>

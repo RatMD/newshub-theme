@@ -1,194 +1,240 @@
 
-// ----------------------------------------
-//  SinglePost Stylings
-// ----------------------------------------
+.story-head {
+    padding-block: clamp(2rem, 4vw, 4rem);
+    background: var(--bs-tertiary-bg);
+    border-bottom: 1px solid var(--bs-border-color);
 
-.post-single {
-    header {
-        @include media-breakpoint-up(xl) {
-            max-height: 240px;
-        }
+    > .container {
+        display: grid;
+        gap: clamp(1.5rem, 4vw, 4rem);
+        align-items: center;
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-        .container {
-            display: flex;
-            flex-direction: column;
+    .post-header {
+        min-width: 0;
+        overflow-wrap: anywhere;
 
-            @include media-breakpoint-up(xl) {
-                flex-direction: row;
-            }
-
-            .post-header {
-                order: 2;
-                flex: 0 0 100%;
-                padding: $spacer * 2 0;
-
-                @include media-breakpoint-up(xl) {
-                    order: 1;
-                    padding: 0;
-                }
-                &.post-has-thumbnail {
-                    flex: 1 1 auto;
-                }
-            }
-
-            .post-published {
-                color: var(--#{$prefix}body-color);
-                opacity: 0.5;
-                font-weight: 600;
-            }
-
-            .post-thumbnail {
-                order: 1;
-                flex: 0 0 100%;
-                width: auto;
-                height: auto;
-
-                @include media-breakpoint-up(xl) {
-                    order: 2;
-                    flex: 0 0 400px;
-                    width: 400px;
-                    margin-top: -5rem;
-                }
-
-                img {
-                    width: 100%;
-                    max-height: 400px;
-                    object-fit: cover;
-                    object-position: top;
-
-                    @include media-breakpoint-up(md) {
-                        max-height: 600px;
-                    }
-
-                    @include media-breakpoint-up(xl) {
-                        max-height: 400px;
-                    }
-                }
-            }
+        p {
+            font-size: clamp(1.08rem, 1.4vw, 1.3rem);
+            line-height: 1.55;
+            margin: 1rem 0 0;
+            max-width: 56ch;
         }
     }
 
-    article {
-        .container {
-            display: flex;
+    .post-title {
+        font-size: clamp(2.15rem, 4vw, 4rem);
+        line-height: 1.09;
+        text-wrap: balance;
+        margin: 1rem 0 0;
+    }
+}
 
-            .post-content {
-                flex: 1 1 auto;
-                font-size: 1.0rem;
-                max-width: 100%;
+.story-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    color: var(--bs-secondary-color);
+    font-size: .9rem;
 
-                h1,
-                h2,
-                h3,
-                h4,
-                h5,
-                h6 {
-                    margin-top: $spacer;
-                    margin-bottom: $spacer * 0.75;
-                    font-weight: 500;
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        color: var(--bs-emphasis-color);
+        font-size: .76rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        text-decoration: none;
 
-                    .display-1,
-                    .display-2,
-                    .display-3,
-                    .display-4,
-                    .display-5,
-                    .display-6 {
-                        font-weight: 700;
-                    }
-                }
-
-                & > p,
-                & > ul,
-                & > ol ,
-                & > blockquote,
-                & > address,
-                & > table {
-                    margin-bottom: $spacer * 3;
-                }
-
-                & > p:first-child {
-                    font-size: 1.1rem;
-                    line-height: 2.1rem;
-                    font-weight: 400;
-                }
-            }
-
-            aside {
-                margin-bottom: $spacer * 3;
-
-                @include media-breakpoint-up(xl) {
-                    margin-bottom: 0;
-
-                    &.post-has-thumbnail {
-                        padding-top: 160px;
-                    }
-                }
-            }
+        &::before {
+            content: "";
+            width: 1.75rem;
+            height: 2px;
+            background: var(--bs-link-color);
         }
 
-        img {
-            width: 100%;
-            height: auto;
+        &:hover { text-decoration: underline; }
+    }
+}
+
+.story-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: .75rem;
+}
+
+@include media-breakpoint-up(lg) {
+    .story-default:not(.story-text) > .container { grid-template-columns: 1fr 36%; }
+    .story-featured:not(.story-text) > .container { grid-template-columns: 1fr 54%; }
+    .story-featured .story-cover { aspect-ratio: 5 / 4; }
+    .story-featured .post-title { font-size: clamp(3rem, 5vw, 5rem); }
+    .story-carousel > .container { grid-template-columns: 1fr 62%; }
+    .story-carousel .post-title { font-size: clamp(2.5rem, 3.6vw, 3.75rem); }
+}
+
+.story-fullwidth, .story-gallery, .story-text {
+    text-align: center;
+    .story-meta { justify-content: center; }
+    .post-header p { margin-inline: auto; }
+    .story-cover { aspect-ratio: 3 / 1; min-height: 13rem; }
+}
+
+.story-heroimage {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: end;
+    background: #19202c;
+    color: white;
+    min-height: clamp(26rem, 68svh, 50rem);
+    padding-top: 8rem;
+
+    .story-cover, &::after {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        z-index: -2;
+    }
+
+    &::after {
+        content: "";
+        z-index: -1;
+        background: linear-gradient(transparent, rgba(10, 14, 25, .88)),
+            linear-gradient(90deg, rgba(10, 14, 25, .65), transparent);
+    }
+
+    .post-header { max-width: 55rem; }
+    .story-meta, .story-meta a, .post-title { color: white; }
+    .story-meta a::before { background: white; }
+}
+
+.story-grid {
+    display: grid;
+    gap: clamp(.5rem, 1vw, 1rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    a {
+        position: relative;
+        overflow: hidden;
+        border-radius: .6rem;
+        min-height: clamp(7rem, 15vw, 14rem);
+    }
+
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        @include transition(transform .35s ease);
+    }
+
+    a:is(:hover, :focus-visible) img { transform: scale(1.045); }
+
+    a:first-child:nth-last-child(n + 3) { grid-column: span 2; grid-row: span 2; }
+    @include media-breakpoint-down(md) {
+        a:last-child:nth-child(even):nth-child(n + 4) { grid-column: span 2; }
+    }
+    @include media-breakpoint-up(md) {
+        &:has(> :nth-child(5)) {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            a:last-child:nth-child(3n) { grid-column: span 2; }
+            a:last-child:nth-child(3n + 2) { grid-column: span 3; }
         }
     }
 }
 
+.story-slider {
+    min-width: 0;
+    position: relative;
 
-// ----------------------------------------
-//  HeroImage Post Stylings
-// ----------------------------------------
+    .carousel-inner { border-radius: .75rem; }
+    .carousel-item img { aspect-ratio: 5 / 3; object-fit: cover; }
+    .carousel-caption {
+        inset: auto 0 0;
+        padding: 3rem 1rem 3.5rem;
+        background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+        color: white;
+        p { margin: 0; }
+    }
 
-.post-single.post-layout-heroimage {
-    .section-posts > header {
-        height: 100vh;
-        max-height: none;
-        display: flex;
-        align-items: flex-end;
-        justify-content: flex-end;
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: top center;
+    .carousel-control-prev, .carousel-control-next {
+        inset: auto 1rem 1rem auto;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: white;
+        box-shadow: 0 2px 8px #0003;
+        opacity: 1;
+        @include transition(box-shadow .2s, transform .2s);
 
-        .container {
-            display: flex;
-            position: relative;
-            justify-content: flex-start;
+        span:first-child { width: 1.15rem; height: 1.15rem; filter: brightness(0); }
+        &:is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: 0 5px 15px #0005; }
+    }
 
-            &::before {
-                top: 0;
-                left: -50vw;
-                right: calc(100% - (var(--#{$prefix}gutter-x)*.5));
-                bottom: 0;
-                content: "";
-                display: block;
-                position: absolute;
-                background-color: rgba(0, 0, 0, 0.75);
-            }
-        }
+    .carousel-control-prev { right: 4.25rem; }
+    .carousel-indicators {
+        margin: 0;
+        inset: auto auto 1.5rem 1rem;
+        max-width: calc(100% - 9rem);
+        padding: 0 .4rem;
+        background: #0009;
+        border-radius: 1rem;
 
-        .post-header {
-            flex: 0 0 auto;
-            width: auto;
-            padding: $spacer * 2;
-            padding-right: $spacer * 7.5;
-            text-align: left;
-            flex-direction: column;
-            background-color: rgba(0, 0, 0, 0.75);
-
-            .post-title,
-            .post-published {
-                width: auto;
-                color: $white;
-            }
-            .post-published {
-                opacity: 0.75;
-            }
-        }
+        [data-bs-target] { width: .5rem; height: .5rem; border-radius: 50%; }
     }
 }
 
+.story-body {
+    padding-block: clamp(2.25rem, 5vw, 5rem);
 
-// ----------------------------------------
+    .post-content { min-width: 0; }
+    &.section-with-sidebar > .container > .post-content:only-child {
+        max-width: 48rem;
+        margin-inline: auto;
+        padding-right: 0;
+    }
+
+    .story-grid, .story-slider { margin-block: 2rem; }
+
+    [data-bloghub-comments]:has(form, .comment-item) {
+        margin-top: clamp(2.5rem, 5vw, 4rem);
+        border-top: 1px solid var(--bs-border-color);
+        padding-top: clamp(2rem, 4vw, 3rem);
+    }
+}
+
+.story-copy {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    margin-bottom: 2.5rem;
+
+    > :first-child { margin-top: 0; }
+    > p:first-child { font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.6; }
+    > :is(h2,h3,h4,h5,h6) { margin: 2rem 0 .8rem; }
+    > :is(p,ul,ol,blockquote) { margin-bottom: 1.35rem; }
+    img, video { max-width: 100%; height: auto; }
+    blockquote {
+        border-inline-start: 3px solid var(--bs-link-color);
+        padding-inline-start: 1.5rem;
+        font-size: 1.25em;
+    }
+}
+
+.post-layout-fullwidth [data-bloghub-comments],
+.post-layout-fullwidth .story-copy > :is(p,ul,ol,blockquote,h2,h3,h4,h5,h6) {
+    max-width: 52rem;
+    margin-inline: auto;
+}
+
 //  Post Button Stylings
 // ----------------------------------------
 .post-button {
@@ -277,4 +323,43 @@
             color: map-get($social-networks, 'linkedin');
         }
     }
+}
+
+.story-author {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    overflow-wrap: anywhere;
+    .author-portrait {
+        width: clamp(4rem, 8vw, 6rem);
+        height: auto;
+        aspect-ratio: 1;
+        flex-shrink: 0;
+        object-fit: cover;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font: 700 1.65rem var(--bs-font-special);
+        color: var(--bs-emphasis-color);
+        background: rgba(var(--bs-primary-rgb), .14);
+    }
+    p { margin: .45rem 0 0; max-width: 62ch; }
+    &:not(.story-author-header) {
+        margin-top: 2.5rem;
+        padding: clamp(1rem, 3vw, 2rem);
+        background: var(--bs-tertiary-bg);
+        border: 1px solid var(--bs-border-color);
+        border-radius: 1rem;
+        h2 { margin: 0; font-size: 1.5rem; }
+    }
+    @include media-breakpoint-down(sm) { flex-direction: column; align-items: flex-start; }
+}
+
+.story-author h2 a, .post-meta .post-author a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+    @include transition(background-size .3s ease);
+    &:is(:hover, :focus-visible) { background-size: 100% 2px; }
 }

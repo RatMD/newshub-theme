@@ -18,6 +18,9 @@
                 {% if item.isActive %}
                     {% set li_class = li_class ~ ' item-current' %}
                 {% endif %}
+                {% if depth == 1 and options.section|default('') and item.code == options.section %}
+                    {% set li_class = li_class ~ ' item-section' %}
+                {% endif %}
                 {% if item.isChildActive %}
                     {% set li_class = li_class ~ ' item-current-parent' %}
                 {% endif %}
@@ -52,9 +55,9 @@
                     {% endif %}
 
                     {% if item.items and max_depth > depth %}
-                        <button class="navbar-subnav-toggler collapsed" type="button" aria-expanded="false" aria-label="{{ 'newshub.alt.navbar_toggle'|trans }}">
+                        <button class="navbar-subnav-toggler collapsed" type="button" aria-expanded="false" aria-label="{{ item.title }}">
                             {% partial 'icons/bootstrap/chevron-right' %}
-                            <svg width='10px' height='8px' viewBox='0 0 4 3' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' xml:space='preserve' fill='currentColor'><path d='M1.94,1.42l-1.28,-1.28l-0.66,0.66l1.94,1.94l0.658,-0.66l0,0.001l1.242,-1.242l-0.66,-0.659l-1.24,1.24Z'/></svg>
+                            {% partial 'icons/bootstrap/chevron-down' size=12 %}
                         </button>
 
                         {% if 'master-menu' in li_class %}
@@ -145,14 +148,12 @@
             {% if not item.viewBag.isHidden|default(0) %}
                 <li class="{{ li_class }}">
                     <a href="{{ item.url }}" title="{{ item.title }}" class="{{ a_class }}"{% if item.viewBag.isExternal|default(0) %} target="_blank"{% endif %}>
-                        {% if hasPartial('icons/socials/' ~ item.code) %}
-                            {% partial 'icons/socials/' ~ item.code %}
+                        {% if item.code == 'tumblr' %}
+                            {% partial 'icons/socials/tumblr' %}
+                        {% elseif item.code and hasPartial('icons/bootstrap/' ~ item.code) %}
+                            {% partial 'icons/bootstrap/' ~ item.code %}
                         {% else %}
-                            {% if hasPartial('icons/bootstrap/' ~ item.code) %}
-                                {% partial 'icons/bootstrap/' ~ item.code %}
-                            {% else %}
-                                {{ item.title }}
-                            {% endif %}
+                            {{ item.title }}
                         {% endif %}
                     </a>
                 </li>

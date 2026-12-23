@@ -1,7 +1,8 @@
 ##
 url = "/account-remember/:code?"
 layout = "default"
-title = "Recover your Account"
+title = "Recover your account"
+meta_description = "Request a link to reset your account password."
 
 [viewBag]
 localeUrl[de] = "/benutzerkonto-widerherstellen/:code?"
@@ -23,7 +24,7 @@ isDefault = 1
 
     <article class="section py-6">
         <div class="container">
-            <div class="page-content main-area">
+            <div class="page-content main-area recovery-panel">
                 {% component "resetPassword" %}
             </div>
         </div>

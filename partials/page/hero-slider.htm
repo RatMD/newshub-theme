@@ -16,8 +16,8 @@ function onStart() {
     $posts = \RainLab\Blog\Models\Post::with(['categories', 'featured_images'])->listFrontEnd([
         'page'             => 1,
         'sort'             => 'published_at desc',
-        'perPage'          => $this->theme->hero_slider_number ?? 6,
-        'category'         => $this->theme->hero_slider_category,
+        'perPage'          => max(1, (int) ($this->theme->hero_slider_number ?? 6)),
+        'category'         => $this->theme->hero_slider_category ?: null,
         'published'        => true,
     ]);
 
@@ -41,7 +41,7 @@ function onStart() {
                         <a href="{{ post.url }}" title="{{ post.title }}" class="hero-slide-item">
                             <div class="slide-image">
                                 {% if post.featured_images and post.featured_images|length > 0 %}
-                                    <img src="{{ post.featured_images.0.getPath() }}" alt="{{ post.title }}" />
+                                    <img src="{{ post.featured_images.0.getPath() }}" alt="" />
                                 {% endif %}
                             </div>
                             <div class="slide-content">

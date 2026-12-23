@@ -21,9 +21,12 @@ function invokeScrollToTop(element)
 
     element.addEventListener('click', (event) => {
         event.preventDefault();
+        const header = document.getElementById('pageHeader');
+        header?.setAttribute('tabindex', '-1');
+        header?.focus({ preventScroll: true });
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         });
     });
 }

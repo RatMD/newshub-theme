@@ -1,3 +1,36 @@
+##
+==
+<?php
+function onStart(): void
+{
+    $address = request()->url();
+    if ((string) $this->param('page') === '1' && str_ends_with($address, '/1')) {
+        $address = substr($address, 0, -2);
+    }
+    $this['currentAddress'] = $address;
+}
+?>
+==
+{% set heading = this.page.meta_title|default(this.page.title) %}
+{% set pageNumber = this.param.page|default(1) %}
+{% set isArticle = this.page.id == 'blog-post' and post and post.published %}
+{% set internal = this.page.id in ['account', 'account-remember', 'blog-search', '404', 'error', 'maintenance'] %}
+{% if this.page.id == 'forum-channel' and channel %}
+    {% set heading = channel.title ~ ' | ' ~ heading %}
+{% elseif this.page.id == 'forum-topic' and topic %}
+    {% set heading = topic.subject %}
+{% elseif this.page.id == 'forum-member' and member %}
+    {% set heading = member.username %}
+{% elseif this.page.id in ['forum-channel', 'forum-topic', 'forum-member'] %}
+    {% set internal = true %}
+{% endif %}
+{% set pageTitle = heading ~ (pageNumber > 1 ? ' · ' ~ pageNumber : '') ~ ' | ' ~ this.theme.site_name %}
+{% set description = this.page.meta_description|default(page.meta_description)|default('')|striptags|trim %}
+{% if this.page.id == 'forum-channel' and channel %}
+    {% set description = channel.description|default(heading)|striptags %}
+{% elseif this.page.id in ['blog-date', 'blog-category', 'blog-author', 'blog-tag'] %}
+    {% set description = heading ~ ' — ' ~ this.theme.site_name %}
+{% endif %}
 {# Base Tag #}
 {% if this.theme.base_tag %}<base href="{{ '/' | app }}" />{% endif %}
 
@@ -6,9 +39,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {% if this.theme.generator_tag %}<meta name="generator" content="October CMS{{ this.theme.generator_tag_version ? ' v' ~ octoberVersion : '' }}" />{% endif %}
-{% if this.theme.color_scheme_tag %}<meta name="color-scheme" content="{{ this.theme.dark_scheme == '1' ? 'dark light' : 'light dark' }}" />{% endif %}
+{% if this.theme.color_scheme_tag %}<meta name="color-scheme" content="{{ (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) ? (this.theme.dark_scheme ? 'dark light' : 'light dark') : 'light' }}" />{% endif %}
 {% if this.theme.theme_color_tag %}<meta name="theme-color" content="{{ this.theme.color_primary|trim }}" />{% endif %}
-<title>{{ this.page.title }} | {{ this.theme.site_name }}</title>
+<title>{{ pageTitle }}</title>
 
 {# Favicons #}
 {% if this.theme.favicon_tag %}<link rel="icon" href="{{ this.theme.favicon_path }}" sizes="any" />{% endif %}
@@ -18,10 +51,40 @@
 
 {# SEO Meta Tags #}
 <meta name="title" content="{{ this.page.meta_title|default(this.page.title) }}" />
-{% if this.page.meta_description %}<meta name="description" content="{{ this.page.meta_description }}" />{% endif %}
+{% if description %}<meta name="description" content="{{ description }}" />{% endif %}
+{% if this.theme.rss_link is null or this.theme.rss_link %}
+    <link rel="alternate" type="application/rss+xml" title="{{ this.theme.site_name }} RSS" href="{{ 'magazine-feed'|page }}" />
+{% endif %}
+{% if not internal %}
+    {% if this.theme.canonical_tag is null or this.theme.canonical_tag %}
+        <link rel="canonical" href="{{ currentAddress }}" />
+    {% endif %}
+    {% set imageUrl = isArticle and post.featured_images|length ? post.featured_images.first.getPath() : '' %}
+    {% if this.theme.social_tags is null or this.theme.social_tags %}
+        <meta property="og:type" content="{{ isArticle ? 'article' : 'website' }}" />
+        <meta property="og:title" content="{{ pageTitle }}" />
+        <meta property="og:url" content="{{ currentAddress }}" />
+        <meta property="og:site_name" content="{{ this.theme.site_name }}" />
+        {% if description %}<meta property="og:description" content="{{ description }}" />{% endif %}
+        {% if imageUrl %}<meta property="og:image" content="{{ imageUrl }}" />{% endif %}
+        <meta name="twitter:card" content="{{ imageUrl ? 'summary_large_image' : 'summary' }}" />
+    {% endif %}
+    {% if isArticle and (this.theme.article_schema is null or this.theme.article_schema) %}
+        {% set article = {
+            '@context': 'https://schema.org', '@type': 'BlogPosting',
+            headline: post.title, description: description, url: currentAddress,
+            datePublished: post.published_at|date('c'), dateModified: post.updated_at|date('c')
+        } %}
+        {% if imageUrl %}{% set article = article|merge({image: imageUrl}) %}{% endif %}
+        {% if post.user and post.user.bloghub.display %}
+            {% set article = article|merge({author: {'@type': 'Person', name: post.user.bloghub.display}}) %}
+        {% endif %}
+        <script type="application/ld+json">{{ article|json_encode(15)|raw }}</script>
+    {% endif %}
+{% endif %}
 {% if this.page['meta_keywords'] or (newshub.meta_keywords is defined and newshub.meta_keywords) %}<meta name="keywords" content="{{ this.page['meta_keywords']|default(newshub.meta_keywords) }}" />{% endif %}
 {% if this.page['meta_author'] or (newshub.meta_author is defined and newshub.meta_author) %}<meta name="author" content="{{ this.page['meta_author']|default(newshub.meta_author|default('OctoberCMS NewsHub')) }}" />{% endif %}
-{% if this.page['meta_robots'] or this.theme.robots_tag %}<meta name="robots" value="{{ this.page['meta_robots']|default(newshub.meta_robots|default('index,follow')) }}" />{% endif %}
+{% if this.page['meta_robots'] or this.theme.robots_tag %}<meta name="robots" content="{{ this.page['meta_robots']|default(newshub.meta_robots|default(internal ? 'noindex,follow' : 'index,follow')) }}" />{% endif %}
 {% component 'alternateHrefLangElements' %}
 {% placeholder meta_tags %}
 
@@ -35,7 +98,6 @@
 {% if viteScripts != false %}{{ viteScripts|raw }}{% endif %}
 
 {# Stylesheets #}
-{% if this.theme.embed_extras %}<link rel="stylesheet" href="{{ ['@framework.extras']|theme }}" />{% endif %}
 {% if viteScripts == false %}<link rel="stylesheet" href="{{ 'assets/css/newshub.min.css'|theme }}?ver={{ themeVersion }}" />{% endif %}
 {% if this.theme.enable_color_palette %}
     <style type="text/css">
@@ -147,7 +209,7 @@
 {# Core JavaScripts #}
 <script type="text/javascript">
     document.documentElement.classList.remove('no-js');
-    {% if (this.theme.enable_dark_scheme ?? true) %}
+    {% if (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) %}
         window.newshub = {
             enableDarkScheme: true,
             defaultScheme: '{% if this.theme.dark_scheme %}dark{% else %}light{% endif %}'

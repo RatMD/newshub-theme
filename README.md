@@ -84,7 +84,11 @@ Create a sitemap definition for the active theme. If you use SmallContactForm, c
 before opening the contact page. For SmallGDPR, define your cookie groups and scripts in the plugin 
 settings.
 
-See the [NewsHub setup guide](https://docs.rat.md/newshub-theme) for more details.
+See the [NewsHub setup guide](https://docs.rat.md/newshub-theme/guide/start.html) for more details.
+
+## Documentation
+
+Run `npm ci` and `npm run docs:dev` from the theme root. Use `npm run docs:build`.
 
 ## Thanks to
 

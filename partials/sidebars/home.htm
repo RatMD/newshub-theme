@@ -6,4 +6,6 @@
             Widget {{ widget._group }} not found.
         {% endif %}
     {% endfor %}
+{% elseif this.theme.default_sidebar_widgets is null or this.theme.default_sidebar_widgets %}
+    {% partial 'sidebars/defaults' %}
 {% endif %}

@@ -62,6 +62,7 @@ function invokeBootstrapPopover(element)
 // Export Ready Handler
 export default async function () {
     await ready();
+    query('.story-slider', element => window['Bootstrap'].Carousel.getOrCreateInstance(element));
     query('[data-handle="dropdown"]', invokeBootstrapDropdown);
     query('[data-bs-toggle="tooltip"],[data-handle="tooltip"]', invokeBootstrapTooltip);
     query('[data-bs-toggle="popover"],[data-handle="popover"]', invokeBootstrapPopover);

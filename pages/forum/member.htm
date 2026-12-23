@@ -16,5 +16,9 @@ localeMeta_description[de] = "Forum"
 channelPage = "forum/channel"
 topicPage = "forum/topic"
 ==
-<h1>{{ member.username }}</h1>
-{% component 'forumMember' %}
+<div class="container forum-page">
+    <h1>{{ member.username|default(this.page.title) }}</h1>
+    <div class="forum-panel">
+        {% component 'forumMember' %}
+    </div>
+</div>

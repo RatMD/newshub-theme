@@ -1,33 +1,48 @@
 [viewBag]
 title = "Double-Click"
 url = "/page-builder/double-click"
+meta_description = "See how to wait for a reader’s consent before loading an external embed."
 layout = "page-builder"
 is_hidden = 0
 navigation_hidden = 0
-content_elements[0][title][label] = "Double Click Solution"
-content_elements[0][title][layout] = "h2"
+content_elements[0][title][label] = "Intro"
+content_elements[0][title][layout] = "hidden"
 content_elements[0][details][id] = ""
-content_elements[0][details][classes] = ""
+content_elements[0][details][classes] = "builder-intro"
 content_elements[0][spacings][outerBefore] = 0
 content_elements[0][spacings][innerBefore] = 0
 content_elements[0][spacings][innerAfter] = 0
 content_elements[0][spacings][outerAfter] = 0
-content_elements[0][link] = ""
-content_elements[0][style] = "separator"
-content_elements[0][p_tag] = 0
-content_elements[0][_group] = "header"
-content_elements[1][details][id] = ""
+content_elements[0][type] = "richtext"
+content_elements[0][content_plaintext] = ""
+content_elements[0][content_markdown] = ""
+content_elements[0][content_richtext] = "<p class=\"lead\">Name the external provider, explain what loading the content will do and label the button with an action such as “Load video”. NewsHub keeps the embed in a template until the visitor activates it. Paste embed code only from a trusted source.</p><div class=\"builder-task\"><h2>Explain the connection before loading</h2><p>Name the provider, describe what happens when the button is pressed and add the embed code. Use a specific label such as “Load video”.</p><p><strong>What to check</strong> Before activation the video stays in a template. Only activate it if you want to contact the provider. Reload the page to see the initial state.</p><a href=\"https://docs.rat.md/newshub-theme/builder/interactive.html#double-click\">Settings and options</a></div>"
+content_elements[0][content_html] = ""
+content_elements[0][_group] = "content"
+content_elements[1][title][label] = "Load a video on request"
+content_elements[1][title][layout] = "h2"
+content_elements[1][details][id] = "load-a-video-on-request"
 content_elements[1][details][classes] = ""
-content_elements[1][spacings][outerBefore] = 4
+content_elements[1][spacings][outerBefore] = 5
 content_elements[1][spacings][innerBefore] = 0
 content_elements[1][spacings][innerAfter] = 0
-content_elements[1][spacings][outerAfter] = 6
-content_elements[1][title] = "Third-Party Service"
-content_elements[1][button_text] = "Accept Cookies & Load Content"
-content_elements[1][description] = "This content is hosted on a different website, which may sets cookies. Click on the button below, when you're cool with that."
-content_elements[1][content] = "<iframe width=\"100%\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/fmuQiOORysY\" title=\"YouTube video player\" frameborder dark:border-gray=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"
-content_elements[1][_group] = "doubleclick"
+content_elements[1][spacings][outerAfter] = 0
+content_elements[1][link] = ""
+content_elements[1][style] = "separator"
+content_elements[1][p_tag] = 0
+content_elements[1][_group] = "header"
+content_elements[2][details][id] = ""
+content_elements[2][details][classes] = ""
+content_elements[2][spacings][outerBefore] = 4
+content_elements[2][spacings][innerBefore] = 0
+content_elements[2][spacings][innerAfter] = 0
+content_elements[2][spacings][outerAfter] = 6
+content_elements[2][title] = "Video hosted by YouTube"
+content_elements[2][button_text] = "Load video"
+content_elements[2][description] = "Loading this video connects your browser to YouTube, which may set cookies."
+content_elements[2][content] = "<iframe width=\"100%\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/fmuQiOORysY\" title=\"YouTube video player\" frameborder dark:border-gray=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"
+content_elements[2][_group] = "doubleclick"
 use_container = 1
 show_sidebar = 1
-localeUrl[de] = "/page-builder"
+localeUrl[de] = "/page-builder/double-click"
 ==

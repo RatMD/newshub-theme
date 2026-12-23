@@ -1,0 +1,148 @@
+.layout-status {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    #pageContent { display: flex; flex: 1; }
+
+    .status-bar, .status-footer {
+        padding-block: 1.15rem;
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .75rem 2rem;
+            @include media-breakpoint-down(sm) {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    }
+
+    .status-bar { border-bottom: 1px solid var(--bs-border-color); }
+    .status-brand {
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: var(--bs-emphasis-color);
+        img { max-height: 3rem; max-width: 12rem; }
+    }
+
+    .status-socials {
+        flex-flow: row wrap;
+        justify-content: center;
+        .nav-link {
+            padding: .6rem;
+            color: var(--bs-secondary-color);
+            &:hover, &:focus-visible { color: var(--bs-emphasis-color); }
+        }
+    }
+
+    .status-footer {
+        border-top: 1px solid var(--bs-border-color);
+        color: var(--bs-secondary-color);
+        font-size: .9rem;
+        p { margin: 0; }
+    }
+}
+
+.status-scene {
+    --status-ink: #484ac3;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding-block: clamp(4rem, 10vh, 8rem);
+    background: radial-gradient(ellipse at 50% 35%, rgba(var(--bs-primary-rgb), .11), transparent 63%),
+        var(--bs-tertiary-bg);
+    overflow-wrap: anywhere;
+
+    h1 {
+        font-size: clamp(2.1rem, 4vw, 3.75rem);
+        letter-spacing: -.035em;
+        font-weight: 700;
+        text-wrap: balance;
+    }
+
+    p {
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        color: var(--bs-secondary-color);
+        line-height: 1.65;
+        max-width: 45ch;
+        margin: 1rem auto 2rem;
+        text-wrap: pretty;
+    }
+
+    .status-action {
+        display: inline-flex;
+        align-items: center;
+        gap: .75rem;
+        padding: .85rem 1.4rem;
+        border-radius: .6rem;
+        background: var(--status-ink);
+        color: var(--bs-body-bg);
+        font-weight: 700;
+        @include transition(transform .2s ease, box-shadow .2s ease);
+        &:is(:hover, :focus-visible) {
+            box-shadow: 0 .45rem 1rem rgba(var(--bs-primary-rgb), .24);
+            transform: translateY(-2px);
+        }
+        &:focus-visible { outline: 2px solid var(--status-ink); outline-offset: 4px; }
+    }
+}
+
+@include color-mode(dark) {
+    .status-scene { --status-ink: #b5b6ff; }
+}
+
+.status-number {
+    position: relative;
+    display: inline-flex;
+    margin: 0 auto 2rem;
+    color: var(--status-ink);
+    font: 800 clamp(6rem, 29vw, 13rem)/1 $font-family-special;
+    letter-spacing: -.055em;
+    font-variant-numeric: lining-nums;
+
+    span:nth-child(2) { transform: rotate(-9deg) translateY(-.05em); }
+}
+
+.status-stamp {
+    position: absolute;
+    top: 0;
+    right: -.22em;
+    display: grid;
+    place-items: center;
+    width: .44em;
+    height: .44em;
+    color: var(--bs-emphasis-color);
+    background: var(--bs-body-bg);
+    box-shadow: 0 .04em .14em #171a3926;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 30%;
+    transform: rotate(12deg);
+    svg { width: 50%; height: 50%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .status-number span { animation: status-arrive .55s backwards; }
+    .status-number span:nth-child(2) { animation-delay: .08s; }
+    .status-number span:nth-child(3) { animation-delay: .16s; }
+    .status-stamp { animation: status-bob 2.2s ease-in-out 2; }
+    .status-503 .status-stamp svg { animation: status-turn 4s linear; }
+    .status-action svg { transition: transform .35s ease; }
+    .status-503 .status-action:is(:hover, :focus-visible) svg { transform: rotate(180deg); }
+}
+
+@keyframes status-arrive {
+    from { opacity: 0; transform: translateY(.15em) rotate(8deg); }
+}
+@keyframes status-bob {
+    50% { transform: translateY(-.05em) rotate(4deg); }
+}
+@keyframes status-turn {
+    to { transform: rotate(360deg); }
+}

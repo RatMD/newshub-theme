@@ -4,7 +4,7 @@ layout = "default"
 title = "Author Archive"
 description = "Magazine - Author Archive"
 meta_title = "Author Archive"
-meta_description = "NewsHub provides an own archive page for your Blog / Magazine authors."
+meta_description = "Meet the author and browse their latest stories."
 
 [viewBag]
 localeUrl[de] = "/magazin/autor/:slug/:page?"
@@ -34,15 +34,14 @@ function onEnd()
 }
 ?>
 ==
+{% partial 'blog/components/archive-header' kind='author' writer=author %}
 <section class="section section-with-sidebar section-posts py-6">
     <div class="container">
         <div class="main-area">
-            <h1 class="mb-5">{{ 'newshub.archive.author_archive'|trans }}: {{ author.bloghub.display }}</h1>
-
             {% if posts|length > 0 %}
                 {% partial 'blog/sections/posts-list'
                     posts=posts
-                    prefix='archiv'
+                    prefix='archive'
                     datetime='short'
                 %}
                 {% partial 'blog/components/pagination' posts=posts %}
@@ -51,10 +50,6 @@ function onEnd()
             {% endif %}
         </div>
 
-        {% if this.theme.sidebar_archive is defined and this.theme.sidebar_archive|length > 0 %}
-            <div class="sidebar-area">
-                {% partial 'sidebars/archive' %}
-            </div>
-        {% endif %}
+        {% partial 'sidebars/listing' area='archive' %}
     </div>
 </section>

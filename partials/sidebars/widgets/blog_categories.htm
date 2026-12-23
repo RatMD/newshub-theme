@@ -1,19 +1,18 @@
 ##
 ==
 <?
-function onEnd()
+function onEnd(): void
 {
     $config = $this['config'];
-    $limit = is_numeric($config['number'])? intval($config['number']): 5;
-    $showCount = $config['counter'] === '1';
-    $showEmpty = $config['empty'] === '1';
+    $limit = max(1, (int) ($config['number'] ?? 5));
+    $showEmpty = !empty($config['empty']);
 
     // Main Category Query
-    $categories = RainLab\Blog\Models\Category::withCount('posts')
+    $categories = RainLab\Blog\Models\Category::withCount(['posts' => fn ($query) => $query->isPublished()])
         ->orderBy('posts_count', 'DESC')
         ->limit($limit);
     if (!$showEmpty) {
-        $categories->where('posts_count', '>', 0);
+        $categories->whereHas('posts', fn ($query) => $query->isPublished());
     }
 
     // Apply Query
@@ -21,7 +20,7 @@ function onEnd()
     $component = $ctrl->getLayout()->getComponentProperties('blogPosts');
 
     $this['widget_categories'] = $categories->get()->each(function ($model) use ($component, $ctrl) {
-        $model->setUrl($component['categoryPage'], $ctrl);
+        $model->setUrl($component['categoryPage'] ?? 'blog/category', $ctrl);
     })->all();
 }
 ?>
@@ -32,7 +31,7 @@ function onEnd()
         {% partial 'sidebars/widgets/_header' config=config %}
 
         <div class="card-body">
-            <ul class="list-group list-group-flush">
+            <ul class="list-group list-group-flush widget-categories">
                 {% for category in widget_categories %}
                     <li class="list-group-item">
                         <a href="{{ category.url }}" title="{{ 'newshub.archive.category_archive'|trans }}: {{ category.name }}">
@@ -40,7 +39,7 @@ function onEnd()
 
                             {% if config.counter %}
                                 {% set count = category.posts_count | default(0) %}
-                                <span class="position-absolute top-50 start-100 translate-middle badge rounded-pill{{ count == 0? ' bg-secondary': ' bg-danger' }}">
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">
                                     {{ count }}
                                 </span>
                             {% endif %}

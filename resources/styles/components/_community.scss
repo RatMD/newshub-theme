@@ -1,0 +1,345 @@
+// Community pages share a surface, type scale and focus treatment.
+:is(.page-cookies, .page-about, .page-about-imprint, .page-about-privacy-policy, .page-account, .page-account-remember, .page-contact, .page-contact-janvince, .page-forum, .page-forum-channel, .page-forum-topic, .page-forum-member) #pageContent {
+    --community-width: 60rem;
+    --community-accent: #484ac3;
+    --community-wash: rgba(var(--bs-primary-rgb), .09);
+    --community-pad: clamp(1.15rem, 3vw, 2.25rem);
+    background: linear-gradient(var(--bs-tertiary-bg), var(--bs-body-bg) 34rem);
+    overflow-wrap: anywhere;
+
+    .section-page > header.bg-light {
+        padding: clamp(2.5rem, 5vw, 5rem) 0 0 !important;
+        background: transparent !important;
+        border: 0;
+        text-align: center;
+        .breadcrumb { justify-content: center; }
+    }
+
+    h1 {
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: -.025em;
+        line-height: 1.12;
+        text-wrap: balance;
+        margin: 0;
+        &::before {
+            content: "";
+            display: block;
+            margin: 0 auto 1.25rem;
+            width: 3rem;
+            height: 3px;
+            background: var(--bs-primary);
+        }
+    }
+
+    .section-page > article {
+        padding-block: clamp(1.75rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem) !important;
+    }
+
+    .info-sheet, .account-panel, #scf-contactForm, [data-request="emptyForm::onFormSubmit"],
+    .recovery-panel, .forum-group, .forum-panel {
+        max-width: var(--community-width);
+        border: 1px solid var(--bs-border-color);
+        border-radius: 1rem;
+        background: var(--bs-body-bg);
+        box-shadow: 0 .8rem 2rem rgba(23, 28, 54, .055);
+        padding: var(--community-pad);
+        margin-inline: auto;
+    }
+
+    .info-sheet {
+        max-width: 52rem;
+        line-height: 1.75;
+
+        h2 {
+            font-weight: 700;
+            font-size: clamp(1.45rem, 3vw, 2rem);
+            letter-spacing: -.02em;
+            margin: 0 0 .65rem;
+        }
+        h2:not(:first-child), nav {
+            margin-top: 1.75rem;
+            border-top: 1px solid var(--bs-border-color);
+            padding-top: 1.5rem;
+        }
+        .info-note {
+            padding: 1rem 1.25rem;
+            border-radius: .75rem;
+            background: var(--community-wash);
+            strong { display: block; color: var(--community-accent); }
+        }
+        nav, .info-addresses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+        }
+        address { flex: 1 1 15rem; margin: 0; }
+        a:not(.btn-primary) {
+            color: var(--community-accent);
+            font-weight: 700;
+            text-decoration: none;
+            background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+            @include transition(background-size .3s ease);
+            &:is(:hover, :focus-visible) { background-size: 100% 2px; }
+        }
+    }
+
+    .form-credit {
+        max-width: var(--community-width);
+        margin: 1.25rem auto 0;
+        text-align: center;
+        font-size: .9rem;
+        line-height: 1.7;
+        color: var(--bs-secondary-color);
+        strong { color: var(--bs-body-color); }
+        a { color: var(--community-accent); font-weight: 700; text-underline-offset: .2em; }
+    }
+
+    .cookie-settings {
+        .cookies-manage__title { @include visually-hidden(); }
+        .form-check {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            column-gap: .75rem;
+            border-top: 1px solid var(--bs-border-color);
+            padding-block: 1.25rem;
+            padding-inline: 0;
+            margin: 0;
+        }
+        .form-check-input {
+            position: static;
+            margin: 0;
+            align-self: center;
+        }
+        .description { grid-column: 2; color: var(--bs-secondary-color); }
+        #cookies-manage .btn-primary { display: inline-block; text-decoration: none; background-image: none; }
+    }
+
+    #newsHubAccount > .row { margin-inline: 0; }
+    .account-panel .tab-pane > .mx-auto { width: 100%; }
+    .account-panel .tab-pane > .mx-auto:not(:first-child) {
+        border-top: 1px solid var(--bs-border-color);
+        margin-top: 2rem;
+        padding-top: 1rem;
+    }
+
+    .account-tabs {
+        padding: .3rem;
+        gap: .3rem;
+        background: var(--bs-tertiary-bg);
+        border: 1px solid var(--bs-border-color);
+        border-radius: .75rem;
+        margin-bottom: 1.65rem;
+        li { flex: 1 1 0; min-width: 0; }
+        .nav-link {
+            width: 100%;
+            height: 100%;
+            border-radius: .5rem;
+            color: var(--bs-secondary-color);
+            font-weight: 700;
+            line-height: 1.3;
+            padding: .8rem .35rem;
+            &:hover { color: var(--community-accent); background: var(--community-wash); }
+            &.active {
+                color: var(--community-accent);
+                background: var(--bs-body-bg);
+                box-shadow: 0 2px 6px #10142c1a, 0 0 0 1px var(--bs-border-color);
+            }
+            &:focus-visible { outline: 2px solid var(--community-accent); }
+        }
+    }
+
+    .account-recovery {
+        margin-top: 1.35rem;
+        text-align: center;
+    }
+
+    .form-group { margin-bottom: 1.15rem; }
+    form > .form-group:last-child { margin-bottom: 0; }
+    label:not(.form-check-label) {
+        font-weight: 600;
+        font-size: .95rem;
+        margin-bottom: .4rem;
+    }
+    .form-control, .form-select {
+        padding: .75rem .9rem;
+        border-radius: .5rem;
+        border: 1px solid var(--bs-border-color);
+        background-color: var(--bs-tertiary-bg);
+        color: var(--bs-body-color);
+        &:focus {
+            background-color: var(--bs-body-bg);
+            border-color: var(--community-accent);
+            box-shadow: 0 0 0 .22rem var(--community-wash);
+        }
+        &.is-invalid { border-color: var(--bs-form-invalid-border-color); }
+    }
+
+    textarea.form-control { min-height: 10rem; }
+    :is(.btn-primary, .btn-dark) {
+        border-radius: .5rem;
+        padding: .75rem 1.4rem;
+        background: var(--community-accent);
+        color: var(--bs-body-bg);
+        border-color: transparent;
+        font-weight: 700;
+        &:hover { background: var(--bs-emphasis-color); }
+        &:focus-visible { outline: 2px solid var(--community-accent); outline-offset: 3px; }
+    }
+    .account-panel button[type=submit], .recovery-panel button[type=submit] { width: 100%; }
+    #scf-contactForm button[type=submit] { display: block; margin-inline-start: auto; }
+    @include media-breakpoint-down(sm) {
+        button[type=submit] { width: 100%; }
+    }
+
+    .account-recovery a, .forum-entry a {
+        color: var(--community-accent);
+        text-decoration: none;
+        background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+        @include transition(background-size .3s ease);
+        &:is(:hover, :focus-visible) { background-size: 100% 2px; }
+    }
+
+    .forum-groups { max-width: var(--community-width); margin-inline: auto; }
+    .forum-group {
+        padding: 0;
+        overflow: hidden;
+        & + .forum-group { margin-top: 1.75rem; }
+        h2 {
+            padding: 1.1rem var(--community-pad);
+            background: var(--bs-tertiary-bg);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+    }
+
+    .forum-entry {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 1rem;
+        padding: 1.5rem var(--community-pad);
+        border-top: 1px solid var(--bs-border-color);
+        h3 { font-size: 1.35rem; margin-bottom: .25rem; }
+        h3 a { color: var(--bs-emphasis-color); }
+        p { color: var(--bs-secondary-color); margin: 0; }
+        ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0 0; list-style: none; padding: 0; }
+        li { font-size: .92rem; font-weight: 600; }
+    }
+
+    .forum-icon {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: .7rem;
+        color: var(--community-accent);
+        background: var(--community-wash);
+        &.has-new { background: var(--community-accent); color: var(--bs-body-bg); }
+    }
+
+    .forum-stats, .forum-recent { grid-column: 2; }
+    .forum-stats {
+        display: flex;
+        gap: 1.5rem;
+        margin: 0;
+        div { display: flex; flex-direction: column-reverse; text-align: center; }
+        dt { color: var(--bs-secondary-color); font-weight: 500; font-size: .88rem; }
+        dd { font-size: 1.2rem; font-weight: 700; margin: 0; }
+    }
+    .forum-recent small { display: block; color: var(--bs-secondary-color); }
+    @include media-breakpoint-up(md) {
+        .forum-entry { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; }
+        .forum-stats { grid-column: 3; }
+    }
+    @include media-breakpoint-up(lg) {
+        .forum-entry:has(.forum-recent) { grid-template-columns: auto minmax(0, 1fr) auto 22%; }
+        .forum-recent { grid-column: 4; }
+    }
+    .forum-page {
+        padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem);
+        h1 { max-width: var(--community-width); margin-inline: auto; }
+    }
+
+    .forum-panel {
+        margin-top: clamp(1.75rem, 3vw, 3rem);
+        .rainlab-forum > .alert-info.pb-0:not(:has(p)) { display: none; }
+        .row { row-gap: 1.5rem; }
+        .row > * { min-width: 0; }
+        .pagination { flex-wrap: wrap; }
+        .forum-post img, .forum-post video { max-width: 100%; height: auto; }
+        .rainlab-forum > h4:has(+ .row #topicControlPanel),
+        .rainlab-forum:not(:has(#postForm)) a[href="#postForm"] { display: none; }
+    }
+
+    .rainlab-forum {
+        --rainlab-forum-table-border: var(--bs-border-color);
+        --rainlab-forum-table-head-bg: var(--bs-tertiary-bg);
+        .forum-table {
+            width: 100%;
+            .topic-indicator {
+                width: .6rem;
+                height: .6rem;
+                border: 0;
+                border-radius: 50%;
+                background: var(--bs-secondary-color);
+                &.has-new { background: var(--community-accent); }
+            }
+            .counter-column {
+                width: 6rem;
+                white-space: nowrap;
+                overflow-wrap: normal;
+                text-align: center;
+            }
+            .activity-column { width: 28%; }
+            .indicator-column { width: 1.75rem; }
+            th, td { padding-block: .9rem; }
+            h5, td p { margin: 0; }
+            img { max-width: 100%; }
+        }
+        @include media-breakpoint-down(lg) {
+            .forum-table .activity-column { width: 40%; }
+        }
+        @include media-breakpoint-down(sm) {
+            .forum-table:has(.forum-topic) {
+                tr:first-child { @include visually-hidden(); }
+                .forum-topic {
+                    display: block;
+                    padding-block: 1rem;
+                    border-top: 1px solid var(--bs-border-color);
+                    td:not(.counter-column) {
+                        display: block;
+                        border: none;
+                        padding: .25rem 0;
+                        width: 100%;
+                        text-align: start;
+                    }
+                    td.indicator-column { float: left; width: 1.5rem; padding-top: .9rem; }
+                    .activity-column { font-size: .9rem; color: var(--bs-secondary-color); }
+                }
+            }
+        }
+        .forum-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            form { flex: 1 1 18rem; min-width: 0; margin: 0; }
+            a { color: var(--community-accent); font-weight: 600; }
+            .btn { flex: 0 0 auto; width: auto; }
+        }
+    }
+}
+
+@include color-mode(dark) {
+    :is(.page-cookies, .page-about, .page-about-imprint, .page-about-privacy-policy, .page-account, .page-account-remember, .page-contact, .page-contact-janvince, .page-forum, .page-forum-channel, .page-forum-topic, .page-forum-member) #pageContent {
+        --community-accent: #b5b6ff;
+    }
+}
+
+@include color-mode(dark) {
+    .rainlab-forum .forum-table th {
+        color: var(--bs-emphasis-color);
+        background-color: var(--bs-tertiary-bg);
+    }
+}

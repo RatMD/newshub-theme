@@ -10,9 +10,12 @@
     {% for post in posts %}
         <a href="{{ post.url }}" id="{{ prefix | default('post') }}-{{ post.id }}" class="post">
             {% if post.featured_images and post.featured_images|length > 0 %}
-                <img src="{{ post.featured_images.0.getPath() }}" alt="{{ post.title }}" class="post-thumbnail" />
+                <img src="{{ post.featured_images.0.getPath() }}" alt="" class="post-thumbnail" />
             {% else %}
-                <span class="post-no-thumbnail"></span>
+                <span class="post-no-thumbnail">
+                        {% partial 'icons/bootstrap/eye-slash' size=28 %}
+                        <span class="visually-hidden">{{ 'newshub.posts.no_thumbnail'|trans }}</span>
+                    </span>
             {% endif %}
             
             <div class="post-content">

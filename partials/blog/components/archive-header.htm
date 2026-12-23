@@ -1,0 +1,93 @@
+##
+==
+<?php
+function onEnd(): void
+{
+    $kind = $this['kind'];
+    if (!in_array($kind, ['magazine', 'category', 'tag'], true)) {
+        return;
+    }
+
+    $isTag = $kind === 'tag';
+    $items = $isTag ? RatMD\BlogHub\Models\Tag::query() : RainLab\Blog\Models\Category::query();
+    $options = $items
+        ->whereHas('posts', fn ($query) => $query->isPublished())
+        ->orderBy($isTag ? 'title' : 'name')
+        ->get();
+    $slug = $this->param('slug');
+    $this['archiveItems'] = $slug && $options->count() > 8
+        ? $options->sortByDesc(fn ($item) => $item->slug === $slug)->values()
+        : $options;
+}
+?>
+==
+<header class="archive-head archive-{{ kind }}">
+    <div class="container">
+        {% if kind == 'author' %}
+            {% partial 'blog/components/author' writer=writer archive=true %}
+        {% elseif kind == 'magazine' %}
+            <div class="archive-masthead">
+                <div>
+                    <div class="archive-label">{{ this.theme.site_name|default(this.site.name) }}</div>
+                    <h1>{{ 'newshub.archive.magazine'|trans }}</h1>
+                    <p>{{ 'newshub.archive.intro'|trans }}</p>
+                </div>
+                {% set covers = [] %}
+                {% for article in posts %}
+                    {% if covers|length < 3 and article.featured_images|length %}
+                        {% set covers = covers|merge([article.featured_images|first]) %}
+                    {% endif %}
+                {% endfor %}
+                {% if covers|length %}
+                    <div class="archive-covers" aria-hidden="true">
+                        {% for cover in covers %}<img src="{{ cover.getPath() }}" alt="">{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <a class="archive-label" href="{{ 'magazine'|page({page: null}) }}">{{ 'newshub.archive.magazine'|trans }}</a>
+            <h1>{{ heading }}</h1>
+        {% endif %}
+
+        {% if kind == 'search' %}
+            <form class="archive-controls" role="search" method="get" action="{{ 'blog/search'|page({page: null}) }}">
+                <input class="form-control" type="search" name="search" value="{{ searchTerm|e('html_attr') }}"
+                    aria-label="{{ 'newshub.archive.search'|trans }}" placeholder="{{ 'newshub.site.search.search_for_placeholder'|trans }}">
+                <button class="btn" type="submit">{% partial 'icons/bootstrap/search' %} {{ 'newshub.archive.search'|trans }}</button>
+                {% if searchTerm|length %}<a href="{{ 'blog/search'|page({page: null}) }}">{{ 'newshub.archive.reset'|trans }}</a>{% endif %}
+            </form>
+        {% elseif kind == 'date' %}
+            <form class="archive-controls" data-archive-picker method="get" action="{{ 'blog/date'|page({date: this.param.date, page: null}) }}">
+                <select class="form-select" name="period" aria-label="{{ 'newshub.archive.period'|trans }}">
+                    {% for period in ['year', 'month', 'day'] %}
+                        <option value="{{ period }}"{% if dateType == period or (dateType == 'week' and period == 'day') %} selected{% endif %}>{{ ('newshub.archive.' ~ period)|trans }}</option>
+                    {% endfor %}
+                </select>
+                <select class="form-select" hidden data-year aria-label="{{ 'newshub.archive.year'|trans }}">
+                    {% for year in ('now'|date('Y'))..1970 %}
+                        <option value="{{ year }}">{{ year }}</option>
+                    {% endfor %}
+                </select>
+                <select class="form-select" hidden data-month aria-label="{{ 'newshub.archive.month'|trans }}">
+                    {% for month in pickerMonths %}
+                        <option value="{{ '%02d'|format(loop.index) }}">{{ month }}</option>
+                    {% endfor %}
+                </select>
+                <input type="date" class="form-control" required name="pick" aria-label="{{ 'newshub.archive.date_archive'|trans }}"
+                    min="1970-01-01" max="{{ 'now'|date('Y-m-d') }}" value="{{ pickerDate }}">
+                <button class="btn" type="submit">{{ 'newshub.archive.show'|trans }}</button>
+            </form>
+        {% elseif archiveItems|length %}
+            {% set isTag = kind == 'tag' %}
+            {% set target = isTag ? 'blog/tag' : 'blog/category' %}
+            <nav class="archive-switch" aria-label="{{ (isTag ? 'newshub.sidebar.tags' : 'newshub.sidebar.categories')|trans }}">
+                <a href="{{ 'magazine'|page({page: null}) }}"{% if kind == 'magazine' %} aria-current="page"{% endif %}>{{ 'newshub.archive.all'|trans }}</a>
+                {% for item in archiveItems %}
+                    {% if loop.index == 9 %}<details><summary>{{ 'newshub.archive.more'|trans }}</summary><div>{% endif %}
+                    <a href="{{ target|page({slug: item.slug, page: null}) }}"{% if item.slug == this.param.slug %} aria-current="page"{% endif %}>{{ isTag ? '#' ~ (item.title|default(item.slug)) : item.name }}</a>
+                    {% if loop.last and loop.index >= 9 %}</div></details>{% endif %}
+                {% endfor %}
+            </nav>
+        {% endif %}
+    </div>
+</header>

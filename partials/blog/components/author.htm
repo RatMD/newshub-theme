@@ -1,0 +1,23 @@
+{% if writer %}
+    {% set profile = writer.bloghub %}
+    <div class="story-author{{ archive ? ' story-author-header' : '' }}">
+        {% if writer.avatar %}
+            <img class="author-portrait" src="{{ writer.avatar.path }}" alt="" width="96" height="96">
+        {% else %}
+            <span class="author-portrait" aria-hidden="true">{{ profile.display|first|upper }}{{ writer.last_name|first|upper }}</span>
+        {% endif %}
+        <div>
+            {% if archive %}
+                <a class="archive-label" href="{{ 'magazine'|page({page: null}) }}">{{ 'newshub.archive.magazine'|trans }}</a>
+                <h1>{{ profile.display }}</h1>
+            {% else %}
+                <h2><a rel="author" href="{{ 'blog/author'|page({slug: profile.slug, page: null}) }}">{{ profile.display }}</a></h2>
+            {% endif %}
+            {% if profile.about %}
+                <p>{{ profile.about|striptags }}</p>
+            {% else %}
+                <p>{{ 'newshub.posts.contributor'|trans }} {{ this.theme.site_name|default(this.site.name) }}</p>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}

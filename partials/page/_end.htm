@@ -1,10 +1,10 @@
 {% if legacy or this.theme.embed_jquery %}
-    <script src="{{ ['@jquery', '@framework']|theme }}"></script>
-{% else %}
-    {% framework %}
+    <script src="{{ 'modules/system/assets/js/vendor/jquery.min.js'|app }}"></script>
 {% endif %}
 {% if this.theme.embed_extras %}
-    <script src="{{ ['@framework.extras']|theme }}"></script>
+    {% framework extras %}
+{% else %}
+    {% framework %}
 {% endif %}
 {% if viteScripts == false %}
     <script type="module" src="{{ 'assets/js/newshub.min.js'|theme }}?ver={{ themeVersion }}"></script>

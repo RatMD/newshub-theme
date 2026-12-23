@@ -5,6 +5,7 @@
 
 .card {
     width: 100%;
+    max-width: 100%;
 
     .card-body,
     .card-text {
@@ -28,13 +29,7 @@
         }
     }
 }
-@include color-mode(dark) {
-    .card:not(.card-simple) {
-        --#{$prefix}card-border-color: #{$gray-700};
-        --#{$prefix}card-color: #{$card-color};
-        --#{$prefix}card-bg: #{$gray-900};
-    }
-}
+
 
 
 // ----------------------------------------
@@ -44,7 +39,7 @@
     border: 0;
     padding: $spacer * 2;
     margin-bottom: $spacer * 1.5;
-    background-color: $gray-100;
+    background-color: var(--bs-tertiary-bg);
 
     &:last-child {
         margin-bottom: 0;
@@ -97,16 +92,16 @@
         }
 
         a {
-            color: var(--#{$prefix}dark);
+            color: var(--bs-body-color);
             padding: var(--#{$prefix}list-group-item-padding-y) var(--#{$prefix}list-group-item-padding-x);
             display: block;
             text-decoration: none;
             transition: color 0.20s ease, background-color 0.20s ease;
-            background-color: $gray-300;
+            background-color: var(--bs-body-bg);
 
             &:hover {
-                color: var(--#{$prefix}light);
-                background-color: var(--#{$prefix}dark);
+                color: var(--bs-emphasis-color);
+                background-color: var(--bs-list-group-action-hover-bg);
             }
         }
     }
@@ -119,20 +114,4 @@
 }
 .card-group > .card.card-simple {
     margin-bottom: 0;
-}
-
-@include color-mode(dark) {
-    .card.card-simple {
-        background-color: $gray-900;
-
-        .card-title {
-            color: $gray-400;
-        }
-        .card-body .list-group-flush {
-            a {
-                color: var(--#{$prefix}light);
-                background-color: $gray-800;
-            }
-        }
-    }
 }

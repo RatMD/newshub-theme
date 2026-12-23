@@ -1,0 +1,19 @@
+<div class="share-links">
+    <div class="share-title">{{ 'newshub.posts.share_article'|trans }}</div>
+
+    <a href="https://twitter.com/intent/tweet?text={{ post.title|url_encode }}&url={{ post.url|url_encode }}" target="_blank" class="share-twitter" aria-label="Twitter">
+        {% partial 'icons/bootstrap/twitter' %}
+    </a>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ post.url|url_encode }}" target="_blank" class="share-facebook" aria-label="Facebook">
+        {% partial 'icons/bootstrap/facebook' %}
+    </a>
+
+    <a href="https://www.tumblr.com/share/link?url={{ post.url|url_encode }}" target="_blank" class="share-tumblr" aria-label="Tumblr">
+        {% partial 'icons/socials/tumblr' %}
+    </a>
+
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ post.url|url_encode }}" target="_blank" class="share-linkedin" aria-label="LinkedIn">
+        {% partial 'icons/bootstrap/linkedin' %}
+    </a>
+</div>

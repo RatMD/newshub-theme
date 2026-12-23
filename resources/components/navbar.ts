@@ -146,6 +146,24 @@ class Navbar {
             }
         });
 
+        this.root.addEventListener('keydown', (event: KeyboardEvent) => {
+            if (event.key !== 'Escape' || event.defaultPrevented) return;
+            const target = event.target as HTMLElement;
+            const item = target.closest<HTMLElement>('.nav-item.item-open')
+                ?? this.root.querySelector('.nav-item.item-open');
+            if (item) {
+                const button = item.querySelector('.navbar-subnav-toggler');
+                this.closeSubMenu(item, button);
+                button?.focus();
+                this.frozen = this.root.classList.contains('header-menu-active');
+            } else if (this.root.classList.contains('header-menu-active')) {
+                this.closeMenu();
+                this.frozen = false;
+                this.toggler?.focus();
+            } else return;
+            event.preventDefault();
+        });
+
         // Close on Resize
         window.addEventListener('resize', this.onResize.bind(this), {
             passive: true,
@@ -458,6 +476,7 @@ class Navbar {
         item.classList.add('item-open');
         if (button) {
             button.classList.remove('collapsed');
+            button.setAttribute('aria-expanded', 'true');
         }
     }
 
@@ -483,11 +502,9 @@ class Navbar {
         item.classList.remove('item-open');
         if (button) {
             button.classList.add('collapsed');
+            button.setAttribute('aria-expanded', 'false');
         }
 
-        if (document.activeElement === button || document.activeElement === item) {
-            (document.activeElement as HTMLButtonElement).blur();
-        }
     }
 
     /**

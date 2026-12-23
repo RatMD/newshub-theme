@@ -27,3 +27,7 @@ video {
     }
     margin-bottom: $spacer * 2;
 }
+
+@include color-mode(dark) {
+    .blockquote-footer, .figure-caption { color: var(--bs-secondary-color); }
+}

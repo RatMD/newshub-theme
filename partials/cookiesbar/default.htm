@@ -4,7 +4,7 @@
 {% endif %}
 {{ cookiesSettingsGet('custom_body_code')|raw }}
 {% partial '@run-scripts' position='body' %}
-<div class="janvince-smallgdpr" id="sg-{{ __SELF__ }}">
+<div role="region" aria-label="{{ cookiesSettingsGet('cookies_bar_title')|default('Cookies') }}" class="janvince-smallgdpr" id="sg-{{ __SELF__ }}">
     {% if not sgCookies.consent|default(false) and not viewBag.property('hideCookiesBar', false) and not page.viewBag.hideCookiesBar|default(false) %}
         {% partial __SELF__ ~ '::bar' %}
     {% endif %}

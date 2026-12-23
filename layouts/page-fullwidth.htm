@@ -104,7 +104,7 @@ function onStart() {
 ?>
 ==
 <!DOCTYPE html>
-<html lang="{{ currentLocale }}" class="no-js" data-bs-theme="{{ (this.theme.enable_dark_scheme ?? true) and this.theme.dark_scheme ? 'dark' : 'light' }}">
+<html lang="{{ currentLocale }}" class="no-js" data-bs-theme="{{ (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) and this.theme.dark_scheme ? 'dark' : 'light' }}">
 <head>
     {% component 'cookiesConfig' %}
     {% partial 'page/_meta' %}
@@ -122,7 +122,9 @@ function onStart() {
                 <header class="py-6 bg-light dark:bg-dark">
                     <div class="container">
                         <div class="post-header">
-                            {% component 'staticBreadcrumbs' skipLast=true %}
+                            {% if this.page.id not in ['contact-janvince', 'cookies', 'about', 'about-imprint', 'about-privacy-policy'] %}
+                                {% component 'staticBreadcrumbs' skipLast=true %}
+                            {% endif %}
                             <h1 class="post-title">{{ page.title | default(this.page.title) }}</h1>
                         </div>
                     </div>
@@ -141,13 +143,12 @@ function onStart() {
 
     <footer id="pageFooter"{% if this.theme.dark_footer %} data-bs-theme="dark"{% endif %} class="footer {{ this.theme.dark_footer ? 'bg-dark dark' : 'bg-light dark:bg-dark' }}">
         {% partial 'page/footer' %}
+        {% if this.theme.to_top_button %}
+            <a href="#top" aria-label="{{ 'newshub.alt.top'|trans }}" class="scroll-to-top" data-handle="scroll-to-top">
+                {% partial 'icons/bootstrap/arrow-up-short' %}
+            </a>
+        {% endif %}
     </footer>
-
-    {% if this.theme.to_top_button %}
-        <a href="#top" class="scroll-to-top" data-handle="scroll-to-top">
-            {% partial 'icons/bootstrap/arrow-up-short' %}
-        </a>
-    {% endif %}
 
     {% set offscreen = placeholder('offscreen') %}
     {{ offscreen | raw }}

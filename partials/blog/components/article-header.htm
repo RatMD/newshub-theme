@@ -1,0 +1,26 @@
+{% set cover = post.featured_images|first %}
+{% set mode = post.bloghub.meta.images %}
+{% set series = post.featured_images|length > 1 and mode in ['gallery', 'carousel'] %}
+{% set style = series and variant == 'default' ? mode : variant %}
+
+<header class="story-head story-{{ style }}{{ cover ? '' : ' story-text' }}">
+    <div class="container">
+        <div class="post-header">
+            <div class="story-meta">
+                {% if post.categories|length %}
+                    <a href="{{ post.categories[0].url }}">{{ post.categories[0].name }}</a>
+                {% endif %}
+                <time datetime="{{ post.published_at|date('c') }}">{{ post.published_at|date(this.theme.datetime_format) }}</time>
+            </div>
+            <h1 class="post-title">{{ post.title }}</h1>
+            {% if post.excerpt %}
+                <p>{{ post.excerpt|striptags }}</p>
+            {% endif %}
+        </div>
+        {% if series and variant == 'default' %}
+            {% partial ('blog/components/' ~ mode) images=post.featured_images post=post %}
+        {% elseif cover %}
+            <img class="story-cover" src="{{ cover.getPath() }}" alt="{{ cover.title|default('') }}" fetchpriority="high">
+        {% endif %}
+    </div>
+</header>

@@ -1,19 +1,20 @@
 ##
 ==
 <?
-function onEnd()
+function onEnd(): void
 {
     $config = $this['config'];
-    $limit = is_numeric($config['number'])? intval($config['number']): 5;
-    $showAvatar = $config['avatars'] === '1';
-
-    // Main Tags Query
-    $comments = RatMD\BlogHub\Models\Comment::where('status', 'approved')
-        ->orderBy('created_at', 'DESC')
-        ->limit($limit);
-
-    // Apply Query
-    $this['widget_comments'] = $comments->get()->all();
+    $limit = max(1, (int) ($config['number'] ?? 5));
+    $controller = Cms\Classes\Controller::getController();
+    $component = $controller->getLayout()->getComponentProperties('blogPosts');
+    $this['widget_comments'] = RatMD\BlogHub\Models\Comment::with('post')
+        ->where('status', 'approved')
+        ->whereHas('post', fn ($query) => $query->isPublished())
+        ->orderByDesc('created_at')
+        ->limit($limit)
+        ->get()->each(function ($comment) use ($controller, $component): void {
+            $comment->post->setUrl($component['postPage'] ?? 'blog/post', $controller);
+        })->all();
 }
 ?>
 ==

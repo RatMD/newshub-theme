@@ -1,28 +1,20 @@
 ##
 ==
 <?
-function onEnd()
+function onEnd(): void
 {
     $config = $this['config'];
-    $limit = is_numeric($config['number'])? intval($config['number']): 5;
-    $showAvatar = $config['avatars'] === '1';
-    $showCount = $config['counter'] === '1';
+    $limit = max(1, (int) ($config['number'] ?? 5));
+    $counts = RainLab\Blog\Models\Post::isPublished()
+        ->selectRaw('user_id, COUNT(*) AS posts_count')
+        ->groupBy('user_id');
 
-    // Main Tags Query
-    $authors = Backend\Models\User::with('avatar')
-        ->select('*', DB::raw('(
-            SELECT count(*) FROM "rainlab_blog_posts"
-        INNER JOIN "backend_users"
-                ON "backend_users"."id" = "rainlab_blog_posts"."user_id"
-             WHERE "rainlab_blog_posts"."published" IS NOT NULL
-        ) as posts_count'))
-        ->where('posts_count', '>', 0);
-
-    // Apply Query
-    $ctrl = Cms\Classes\Controller::getController();
-    $viewBag = $ctrl->getLayout()->getViewBag()->getProperties();
-
-    $this['widget_authors'] = $authors->get()->all();
+    $this['widget_authors'] = Backend\Models\User::with('avatar')
+        ->joinSub($counts, 'totals', 'totals.user_id', '=', 'backend_users.id')
+        ->select('backend_users.*', 'totals.posts_count')
+        ->orderByDesc('totals.posts_count')
+        ->limit($limit)
+        ->get()->all();
 }
 ?>
 ==

@@ -1,6 +1,5 @@
-
 {% set style = this.theme.oc_picker_style %}
-{% if this.theme.oc_picker_usage == 'sites' and style == 'switch' %}
+{% if style == 'switch' and (this.theme.oc_picker_usage == 'sites' or sitePicker.sites|length != 2) %}
     {% set style = 'dropdown' %}
 {% endif %}
 
@@ -15,8 +14,8 @@
     <div class="navbar-action action-sitepicker dropdown-center">
         <button type="button" class="navbar-action-button" aria-expanded="false" data-handle="dropdown" data-bs-display="dynamic" data-bs-auto-close="true">
             {% if this.theme.oc_picker_usage == 'locale' %}
-                {% set localeImage = activeSite.locale|split('-')|last %}
-                <img src="{{ ('assets/images/flags/' ~ localeImage ~ '.svg') | theme }}" alt="{{ site.name }}" class="rounded-circle" />
+                {% set localeImage = activeSite.locale|lower == 'en' ? 'gb' : activeSite.locale|split('-')|last|lower %}
+                <img src="{{ ('assets/images/flags/' ~ localeImage ~ '.svg') | theme }}" alt="{{ activeSite.name }}" class="rounded-circle" />
             {% else %}
                 {% partial 'icons/bootstrap/globe2' %}
             {% endif %}
@@ -27,7 +26,7 @@
                 {% for site in sitePicker.sites %}
                     <li><a href="{{ site.url }}" class="dropdown-item{% if activeSite.code == site.code %} active{% endif %}">
                         {% if this.theme.oc_picker_usage == 'locale' %}
-                            {% set localeImage = site.locale|split('-')|last %}
+                            {% set localeImage = site.locale|lower == 'en' ? 'gb' : site.locale|split('-')|last|lower %}
                             <img src="{{ ('assets/images/flags/' ~ localeImage ~ '.svg') | theme }}" alt="{{ site.name }}" class="rounded-circle" />
                         {% endif %}
                         <span>{{ site.name }}</span>
@@ -38,10 +37,10 @@
     </div>
 {% elseif style == 'modal' %}
     <div class="navbar-action action-sitepicker">
-        <button type="button" class="navbar-action-button" data-bs-toggle="modal" data-bs-target="#sitePickerModal">
+        <button type="button" class="navbar-action-button" data-bs-toggle="modal" data-bs-target="#sitePickerModal-{{ pickerPosition }}">
             {% if this.theme.oc_picker_usage == 'locale' %}
-                {% set localeImage = activeSite.locale|split('-')|last %}
-                <img src="{{ ('assets/images/flags/' ~ localeImage ~ '.svg') | theme }}" alt="{{ site.name }}" class="rounded-circle" />
+                {% set localeImage = activeSite.locale|lower == 'en' ? 'gb' : activeSite.locale|split('-')|last|lower %}
+                <img src="{{ ('assets/images/flags/' ~ localeImage ~ '.svg') | theme }}" alt="{{ activeSite.name }}" class="rounded-circle" />
             {% else %}
                 {% partial 'icons/bootstrap/globe2' %}
             {% endif %}
@@ -49,7 +48,7 @@
     </div>
 
     {% put offscreen %}
-        <div id="sitePickerModal" class="modal fade sitepicker-modal" tabindex="-1">
+        <div id="sitePickerModal-{{ pickerPosition }}" class="modal fade sitepicker-modal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-body p-5">
@@ -83,13 +82,13 @@
     <div class="navbar-action action-sitepicker sitepicker-toggle">
         <a href="{{ oppositeSite.url }}" type="button" class="navbar-action-toggle">
             <span>
-                {% set localeImage = activeSite.locale|split('-')|last %}
+                {% set localeImage = activeSite.locale|lower == 'en' ? 'gb' : activeSite.locale|split('-')|last|lower %}
                 <img src="{{ ('assets/images/flags/' ~ localeImage ~ '.svg') | theme }}" alt="{{ activeSite.name }}" class="rounded-circle" />
                 <span class="text-uppercase fw-semibold">{{ activeSite.locale|split('-')|first }}</span>
             </span>
 
             <span>
-                {% set localeImage = oppositeSite.locale|split('-')|last %}
+                {% set localeImage = oppositeSite.locale|lower == 'en' ? 'gb' : oppositeSite.locale|split('-')|last|lower %}
                 <img src="{{ ('assets/images/flags/' ~ localeImage ~ '.svg') | theme }}" alt="{{ oppositeSite.name }}" class="rounded-circle" />
                 <span class="text-uppercase fw-semibold">{{ oppositeSite.locale|split('-')|first }}</span>
             </span>

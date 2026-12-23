@@ -1,26 +1,14 @@
 <section class="section section-posts">
-    <header class="py-6 bg-light dark:bg-dark">
+    {% partial 'blog/components/article-header' post=post variant='fullwidth' %}
+
+    <article class="story-body">
         <div class="container">
-            <div class="post-header{% if post.featured_images and post.featured_images|length > 0 %} post-has-thumbnail{% endif %}">
-                <h1 class="post-title">{{ post.title }}</h1>
+            <div class="post-content">
+                {% if this.theme.share_post %}
+                    {% partial 'blog/components/share' post=post %}
+                {% endif %}
 
-                <time class="post-published" datetime="{{ post.published_at }}">
-                    {{ post.published_at | date(this.theme.datetime_format) }}
-                </time>
-            </div>
-
-            {% if post.featured_images and post.featured_images|length > 0 %}
-                <div class="post-thumbnail">
-                    <img src="{{ post.featured_images.0.getPath() }}" alt="{{ post.title }}" />
-                </div>
-            {% endif %}
-        </div>
-    </header>
-
-    <article class="py-6">
-        <div class="container">
-            <div class="post-content px-lg-6">
-                {{ post.content_html | raw }}
+                <div class="story-copy">{{ post.content_html | raw }}</div>
 
                 {% if post.bloghub.meta.images and post.featured_images|length > 1 %}
                     {% if post.bloghub.meta.images == 'carousel' %}
@@ -29,14 +17,19 @@
                         {% partial "blog/components/gallery" images=post.featured_images|slice(1) %}
                     {% endif %}
                 {% endif %}
+
+                {% partial 'blog/components/author' writer=post.user archive=false %}
+                {% component 'bloghubCommentSection' %}
             </div>
         </div>
 
+        {% if this.theme.sidebar_post|length %}
         <div class="container mt-4">
             <div class="row w-lg-100">
                 {% partial 'sidebars/post' wrap="col-12 col-md-6 col-lg-4 mt-5" %}
             </div>
         </div>
+        {% endif %}
     </article>
 
     {% if this.theme.similar_articles %}

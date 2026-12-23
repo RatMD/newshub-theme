@@ -8,6 +8,7 @@
     {% set id = config.id %}
 {% endif %}
 
+{% set galleryId = id|default('gallery-' ~ random()) %}
 {# Render Content Element #}
 <div class="{{ config_classes(group, config)|trim }}">
     <div{% if id|length > 0 %} id="{{ id }}"{% endif %} class="{{ classNames|trim }}">
@@ -15,8 +16,8 @@
             {% for item in config.children %}
                 <div class="col">
                     <figure class="figure">
-                        {% if config.lightbox %}<a href="{{ item.image | media }}" data-toggle="lightbox" data-caption="{{ item.caption }}" data-gallery="gallery">{% endif %}
-                            <img src="{{ item.image | media }}" class="figure-img img-fluid rounded" alt="{{ item.title }}" />
+                        {% if config.lightbox %}<a href="{{ item.image starts with 'theme:' ? (item.image|slice(6)|theme) : (item.image|media) }}" data-toggle="lightbox" data-caption="{{ item.caption }}" data-gallery="{{ galleryId }}">{% endif %}
+                            <img src="{{ item.image starts with 'theme:' ? (item.image|slice(6)|theme) : (item.image|media) }}" class="figure-img img-fluid rounded" alt="{{ item.title }}" />
                         {% if config.lightbox %}</a>{% endif %}
 
                         {% if item.caption|length > 0 %}

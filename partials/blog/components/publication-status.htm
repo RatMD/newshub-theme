@@ -1,0 +1,8 @@
+{% if not post.published %}
+    <span class="post-preview">{{ 'newshub.posts.preview'|trans }}</span>
+{% elseif post.published_at and post.published_at|date('U') > 'now'|date('U') %}
+    <span class="post-pending">
+        {% partial 'icons/bootstrap/clock' size=15 %}
+        {{ 'newshub.posts.pending'|trans }}
+    </span>
+{% endif %}

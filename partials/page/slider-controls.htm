@@ -1,13 +1,17 @@
-{% if controls %}
-    <div class="embla__controls">
-        <button type="button" data-embla-prev aria-label="{{ 'newshub.alt.carousel_previous'|trans }}">
-            {% partial 'icons/bootstrap/arrow-left-short' %}
-        </button>
-        <button type="button" data-embla-next aria-label="{{ 'newshub.alt.carousel_next'|trans }}">
-            {% partial 'icons/bootstrap/arrow-right-short' %}
-        </button>
+{% if indicators or controls %}
+    <div class="embla__navigation">
+        {% if indicators %}
+            <div class="embla__indicators" data-label="{{ 'newshub.alt.slide'|trans }}"></div>
+        {% endif %}
+        {% if controls %}
+            <div class="embla__controls">
+                <button type="button" data-embla-prev aria-label="{{ 'newshub.alt.carousel_previous'|trans }}">
+                    {% partial 'icons/bootstrap/arrow-left' size=20 %}
+                </button>
+                <button type="button" data-embla-next aria-label="{{ 'newshub.alt.carousel_next'|trans }}">
+                    {% partial 'icons/bootstrap/arrow-right' size=20 %}
+                </button>
+            </div>
+        {% endif %}
     </div>
-{% endif %}
-{% if indicators %}
-    <div class="embla__indicators" data-label="{{ 'newshub.alt.slide'|trans }}"></div>
 {% endif %}

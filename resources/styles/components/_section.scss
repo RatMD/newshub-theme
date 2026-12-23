@@ -2,7 +2,7 @@
 //  General Section Stylings
 // ----------------------------------------
 .section {
-    --#{$prefix}footer-text-color: #{$gray-600};
+    --#{$prefix}footer-text-color: #636b73;
     --#{$prefix}footer-link-color: #{$gray-800};
     --#{$prefix}footer-link-hover-color: var(--#{$prefix}primary);
     --#{$prefix}section-separator-color: #{$gray-400};
@@ -72,7 +72,7 @@
 
 @include color-mode(dark) {
     .section {
-        --#{$prefix}footer-text-color: #{$gray-600};
+        --#{$prefix}footer-text-color: #adb5bd;
         --#{$prefix}footer-link-color: #{$gray-500};
         --#{$prefix}footer-link-hover-color: var(--#{$prefix}primary);
         --#{$prefix}section-separator-color: #{$gray-700};
@@ -173,7 +173,8 @@
         }
         a {
             color: var(--#{$prefix}footer-link-color);
-            text-decoration: none;
+            text-decoration: underline;
+            text-underline-offset: .15em;
             transition: color 0.25s ease;
 
             &:hover {
@@ -181,4 +182,17 @@
             }
         }
     }
+}
+
+// Separate the main editorial regions without framing nested content elements.
+#pageHeader,
+#pageContent :is(.section-page, .section-posts) > header.bg-light { border-bottom: 1px solid var(--bs-border-color); }
+#pageFooter, #pageContent > .section + .section {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+#pageContent > .section-hero,
+#pageContent :is(.section-page, .section-posts) > header.bg-light,
+#pageFooter.bg-light {
+    background-color: color-mix(in srgb, var(--bs-body-bg), var(--bs-body-color) 6%) !important;
 }

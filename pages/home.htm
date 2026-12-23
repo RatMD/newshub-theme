@@ -21,14 +21,14 @@ categoryPage = "blog/category"
 postPage = "blog/post"
 ==
 {% if this.theme.hero_slider %}
-    <section class="section{% if this.theme.dark_header %} bg-dark{% else %} bg-light dark:bg-dark{% endif %}">
+    <section class="section section-hero{% if this.theme.dark_header %} bg-dark{% else %} bg-light dark:bg-dark{% endif %}"{% if this.theme.dark_header %} data-bs-theme="dark"{% endif %}>
         <div class="container-fluid py-0 py-md-4 py-lg-6 px-0 px-md-3 px-xl-8">
             {% partial 'page/hero-slider' %}
         </div>
     </section>
 {% endif %}
 
-<section class="section pt-6 pb-3">
+<section class="section pt-6 pb-4 pb-lg-5">
     <div class="container">
         {% if this.theme.notice_enable and (this.theme.notice_title|length > 0 or this.theme.notice_content|length > 0) %}
             {% if this.theme.notice_link|length > 0 %}
@@ -62,7 +62,7 @@ postPage = "blog/post"
     </div>
 </section>
 
-<section class="section section-with-sidebar pt-3 pb-6">
+<section class="section section-with-sidebar pt-4 pt-lg-5 pb-6">
     <div class="container">
         <div class="main-area">
             {% if latest.posts|length > 3 %}
@@ -74,8 +74,6 @@ postPage = "blog/post"
             {% endif %}
         </div>
 
-        <div class="sidebar-area">
-            {% partial 'sidebars/home' %}
-        </div>
+        {% partial 'sidebars/listing' area='home' %}
     </div>
 </section>

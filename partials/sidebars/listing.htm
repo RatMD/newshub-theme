@@ -1,0 +1,7 @@
+{% set widgets = area == 'home' ? this.theme.sidebar_home : this.theme.sidebar_archive %}
+{% if widgets|length or this.theme.default_sidebar_widgets is null or this.theme.default_sidebar_widgets %}
+    {% set sidebarContent %}{% partial ('sidebars/' ~ area) %}{% endset %}
+    {% if sidebarContent|trim %}
+        <aside class="sidebar-area listing-sidebar">{{ sidebarContent|raw }}</aside>
+    {% endif %}
+{% endif %}

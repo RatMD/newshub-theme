@@ -34,6 +34,10 @@
 //  @see https://codepen.io/ainalem/pen/LJYRxz
 // ----------------------------------------
 .navbar-toggler {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    color: var(--#{$prefix}body-color);
     margin-left: auto;
     padding: 0;
     display: inline-flex;
@@ -52,39 +56,20 @@
     }
 
     svg {
-        path {
-            fill: none;
-            stroke: var(--#{$prefix}gray-800);
-            stroke-width: 5.5;
-            stroke-linecap: round;
-            transition: stroke-dasharray 400ms, stroke-dashoffset 400ms, stroke 400ms;
-
-            &:nth-child(1) {
-                stroke-dasharray: 40 121;
-            }
-            &:nth-child(3) {
-                stroke-dasharray: 40 121;
-            }
+        position: absolute;
+        @media (prefers-reduced-motion: no-preference) {
+            transition: opacity .2s ease, transform .2s ease;
         }
     }
 
-    &:not(.collapsed) svg {
-        transform: rotate(45deg);
-
-        path {
-            stroke: var(--#{$prefix}danger);
-        }
-        &:nth-child(1) {
-            stroke-dashoffset: -68px;
-        }
-        &:nth-child(3) {
-            stroke-dashoffset: -68px;
-        }
+    &.collapsed .bi-x-lg,
+    &:not(.collapsed) .bi-list {
+        opacity: 0;
+        transform: rotate(-45deg) scale(.7);
     }
-}
-@include color-mode(dark) {
-    .navbar-toggler svg path {
-        stroke: var(--#{$prefix}gray-400);
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
     }
 }
 
@@ -102,8 +87,8 @@
     box-shadow: none;
 
     @include media-breakpoint-up(lg) {
-        padding-left: 0;
-        padding-right: 0;
+        min-width: 24px;
+        padding-inline: 0;
     }
 
     // Icons
@@ -379,7 +364,7 @@
             }
         }
         .nav-title {
-            color: var(--#{$prefix}gray-600);
+            color: var(--#{$prefix}secondary-color);
             padding: var(--#{$prefix}nav-link-padding-y) var(--#{$prefix}nav-link-padding-x);
 
             @include media-breakpoint-up(lg) {
@@ -427,19 +412,32 @@
         // Normal Sub-Navigation
         @include media-breakpoint-up(lg) {
             .navbar-subnav {
-                top: 100%;
+                --nh-menu-gap: 1.625rem;
+                top: calc(100% + var(--nh-menu-gap));
                 left: 50%;
-                width: auto;
+                width: max-content;
+                min-width: 12rem;
                 height: auto;
-                margin-top: 15px;
+                padding: .5rem;
+                gap: .125rem;
                 opacity: 0;
                 overflow: visible;
                 flex-direction: column;
-                background-color: var(--#{$prefix}white);
-                transform: translateX(-50%);
-                box-shadow: $box-shadow;
+                background-color: var(--bs-body-bg);
+                border: 1px solid var(--bs-border-color);
+                border-radius: .75rem;
+                box-shadow: 0 .75rem 2rem rgba(17, 24, 45, .13), 0 .125rem .375rem rgba(17, 24, 45, .06);
+                transform: translate(-50%, .4rem);
                 pointer-events: none;
-                transition: margin .15s ease, opacity .15s ease;
+                @include transition(transform .18s ease, opacity .18s ease);
+
+                // Keep the pointer inside the menu while crossing the header edge.
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: auto 0 100%;
+                    height: calc(var(--nh-menu-gap) + .5rem);
+                }
 
                 .nav-item {
                     width: auto;
@@ -448,98 +446,52 @@
                     position: relative;
                     flex-wrap: nowrap;
                     flex-direction: row;
-
-                    &:first-child::before {
-                        top: -10px;
-                        left: 50%;
-                        width: 20px;
-                        margin-left: -10px;
-                        height: 0;
-                        content: "";
-                        position: absolute;
-                        border-style: solid;
-                        border-width: 0 10px 10px 10px;
-                        border-color: transparent transparent  var(--#{$prefix}white) transparent;
-                        transition: border-color .15s ease-in-out;
-                    }
-
-                    &:hover {
-                        &:first-child::before {
-                            border-bottom-color: var(--#{$prefix}gray-100);
-                        }
-                    }
                 }
 
-                .nav-title,
-                .nav-link {
-                    padding: $spacer * 0.5 $spacer * 1.15;
-                }
-                .nav-link {
-                    font-weight: normal;
+                .nav-title, .nav-link {
+                    padding: .6rem 1.15rem;
+                    border-radius: .45rem;
                 }
 
-                .nav-item:hover > .nav-title,
-                .nav-item:hover > .nav-link {
-                    background-color: var(--#{$prefix}gray-100)
+                .nav-link { font-weight: normal; }
+
+                .nav-item:is(:hover, :focus-within, .item-current) > :is(.nav-title, .nav-link) {
+                    background-color: rgba(var(--bs-primary-rgb), .09);
+                    color: var(--bs-emphasis-color);
                 }
             }
-            .nav-item:hover > .navbar-subnav,
-            .nav-item.item-open > .navbar-subnav {
-                margin-top: 0;
+
+            > .nav-item > .navbar-subnav::after {
+                content: "";
+                position: absolute;
+                top: -1px;
+                left: 50%;
+                width: .75rem;
+                height: .75rem;
+                background: inherit;
+                border-top: inherit;
+                border-left: inherit;
+                transform: translate(-50%, -50%) rotate(45deg);
+                pointer-events: none;
+            }
+
+            .nav-item:is(:hover, .item-open) > .navbar-subnav {
                 opacity: 1;
-                pointer-events: fill;
+                pointer-events: auto;
+                transform: translateX(-50%);
             }
 
-            // Normal Sub-Sub Navigation
-            .navbar-subnav .navbar-subnav {
-                top: 0;
+            .navbar-subnav .nav-item > .navbar-subnav {
+                top: -.5rem;
                 left: 100%;
-                margin-top: 0;
-                margin-left: 15px;
-                transform: translateX(0);
-
-                .nav-item:first-child::before {
-                    display: none;
-                    content: none;
-                }
-            }
-            .navbar-subnav .nav-item:hover > .navbar-subnav,
-            .navbar-subnav .nav-item.item-open > .navbar-subnav {
-                margin-left: 0;
+                transform: none;
+                &::before { display: none; }
             }
 
-            // 2-Columns Sub Navigation
             .nav-item.columns-2 > .navbar-subnav {
                 display: grid;
-                grid-template-columns: 50% 50%;
-
-                .nav-item:nth-child(odd) {
-                    border-right: 1px solid $gray-300;
-                    margin-right: -1px;
-                }
-                .nav-item:nth-child(even) {
-                    border-left: 1px solid $gray-300;
-                    margin-left: -1px;
-                }
-                .nav-item:first-child::before {
-                    left: 100%;
-                    margin-left: -10px;
-                    border-color: transparent transparent var(--#{$prefix}white) transparent;
-                    transition: none;
-                }
-                .nav-item:first-child::after {
-                    top: 0;
-                    left: 100%;
-                    width: 20px;
-                    margin-left: -10px;
-                    height: 0;
-                    content: "";
-                    z-index: 50;
-                    position: absolute;
-                    border-style: solid;
-                    border-width: 10px 10px 0 10px;
-                    border-color: var(--#{$prefix}white) transparent transparent transparent;
-                }
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: .75rem;
             }
         }
 
@@ -559,7 +511,7 @@
                 .nav-title,
                 .nav-item:hover > .nav-title {
                     cursor: default;
-                    color: var(--#{$prefix}gray-600);
+                    color: var(--#{$prefix}secondary-color);
                 }
 
                 .nav-link {
@@ -573,7 +525,7 @@
         }
         @include media-breakpoint-up(lg) {
             .nav-item.item-open > .navbar-subnav-master {
-                box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.15);
+                box-shadow: 0 1px var(--bs-border-color), 0 16px 32px -16px rgba(12, 20, 32, .32);
             }
         }
     }
@@ -595,7 +547,7 @@
         &:hover {
             > .nav-item > .nav-title,
             > .nav-item > .nav-link {
-                color: var(--#{$prefix}gray-600);
+                color: var(--#{$prefix}secondary-color);
             }
             > .nav-item:hover > .nav-title,
             > .nav-item:hover > .nav-link {
@@ -607,12 +559,11 @@
             .navbar-subnav {
                 > .nav-item > .nav-title,
                 > .nav-item > .nav-link {
-                    color: var(--#{$prefix}gray-700);
+                    color: var(--bs-body-color);
                 }
 
-                > .nav-item:hover > .nav-title,
-                > .nav-item:hover > .nav-link {
-                    color: var(--#{$prefix}primary);
+                > .nav-item:is(:hover, :focus-within, .item-current) > :is(.nav-title, .nav-link) {
+                    color: var(--bs-emphasis-color);
                 }
             }
         }
@@ -909,7 +860,7 @@
 
     .navbar-action-toggle,
     .navbar-action-button {
-        color: var(--#{$prefix}gray-600);
+        color: var(--#{$prefix}secondary-color);
         cursor: pointer;
         width: 34px;
         height: 34px;
@@ -1120,4 +1071,108 @@
             padding-bottom: $spacer * 0.15;
         }
     }
+}
+
+@include media-breakpoint-up(lg) {
+    .header.header-static {
+        position: relative;
+        z-index: 200;
+    }
+
+    // Keep the backdrop outside the header so the existing outside-click handler closes the menu.
+    body:has(.header .master-menu)::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 190;
+        background: rgba(15, 23, 35, .18);
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        @media (prefers-reduced-motion: no-preference) {
+            transition: opacity .2s ease, visibility .2s;
+        }
+    }
+
+    body:has(.header .master-menu.item-open)::before {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
+
+/* Keep collapsed menu links out of the keyboard focus order. */
+@include media-breakpoint-down(lg) {
+    .header:not(.header-menu-active) .navbar-main .navbar-nav-main {
+        visibility: hidden;
+    }
+}
+.navbar-main .nav-item:not(.item-open) {
+    > .navbar-subnav-master { visibility: hidden; }
+    @include media-breakpoint-down(lg) {
+        > .navbar-subnav { visibility: hidden; }
+    }
+    @include media-breakpoint-up(lg) {
+        &:not(:hover) > .navbar-subnav { visibility: hidden; }
+    }
+}
+
+// Highlight the current page or its visible branch, including unlisted articles.
+.navbar-main .navbar-nav-main {
+    --nh-current: var(--bs-primary);
+
+    > .item-current,
+    > .nav-item:has(.item-current),
+    &:not(:has(.item-current)) > .item-section {
+        > .nav-link, > .nav-title {
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                pointer-events: none;
+                border-radius: 2px;
+                background-color: var(--nh-current);
+                inset-inline-start: -.625rem;
+                inset-block: .55rem;
+                width: 3px;
+
+                @include media-breakpoint-up(lg) {
+                    inset-inline: var(--bs-navbar-nav-link-padding-x);
+                    inset-block: auto 0;
+                    width: auto;
+                    height: 3px;
+                }
+            }
+        }
+    }
+
+    .navbar-nav .item-current > .nav-link {
+        position: relative;
+        font-weight: 700;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: -.8125rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: .4rem;
+            height: .4rem;
+            border-radius: 50%;
+            background-color: var(--nh-current);
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        .navbar-subnav .item-current > .nav-link::before {
+            inset-inline-start: .35rem;
+        }
+    }
+}
+
+@include color-mode(dark) {
+    .navbar-main .navbar-nav-main { --nh-current: var(--bs-link-color); }
 }

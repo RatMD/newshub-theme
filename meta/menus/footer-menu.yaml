@@ -58,7 +58,7 @@ items:
             -
                 title: Contact
                 nesting: 0
-                type: static-page
+                type: cms-page
                 code: ''
                 reference: contact
                 replace: 0
@@ -139,28 +139,11 @@ items:
             isExternal: '0'
         items:
             -
-                title: 'Archive Page'
-                nesting: 0
-                type: blog-category
+                title: Magazine
+                type: cms-page
                 code: ''
-                reference: '1'
-                cmsPage: blog/category
+                reference: magazine
                 replace: 0
-                viewBag:
-                    locale:
-                        de:
-                            title: ''
-                            url: ''
-                    isHidden: '0'
-                    cssClass: ''
-                    isExternal: '0'
-            -
-                title: Pages
-                type: category-blog-posts
-                code: ''
-                reference: '1'
-                cmsPage: blog/post
-                replace: 1
                 viewBag:
                     locale:
                         de:
@@ -183,5 +166,26 @@ items:
                             url: ''
                     isHidden: '0'
                     cssClass: ''
+                    isExternal: '0'
+            -
+                title: 'Bootstrap components'
+                type: cms-page
+                reference: bootstrap/components
+                viewBag:
+                    isHidden: '0'
+                    isExternal: '0'
+            -
+                title: 'Typography & HTML'
+                type: cms-page
+                reference: bootstrap/unit
+                viewBag:
+                    isHidden: '0'
+                    isExternal: '0'
+            -
+                title: 'Cookie preferences'
+                type: static-page
+                reference: cookies
+                viewBag:
+                    isHidden: '0'
                     isExternal: '0'
 name: 'Footer Menu'

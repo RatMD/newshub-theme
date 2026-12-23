@@ -19,10 +19,10 @@ fs.readdirSync(sourceDir).forEach(file => {
 
     // Read & Replace
     const svgContent = fs.readFileSync(sourcePath, 'utf8')
-        .replace(
+        .replace(/<svg\b[^>]*>/, tag => tag.replace(
             /(width|height)="[^"]*"/g,
             '$1="{{ size|default(16) }}"'
-        )
+        ))
         .replace(
             /fill="currentColor"/g,
             'fill="{{ color|default(\'currentColor\') }}"'

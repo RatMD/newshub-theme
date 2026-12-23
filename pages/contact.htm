@@ -1,7 +1,8 @@
 ##
 url = "/contact"
 layout = "default"
-title = "Contact (BlakeJones.MagicForms)"
+title = "Contact the editors"
+meta_description = "Contact the editorial team with questions or feedback."
 
 [emptyForm]
 rules[first_name] = "required"
@@ -24,7 +25,7 @@ emails_date_format = "Y-m-d"
 
 [viewBag]
 localeUrl[de] = "/kontakt"
-localeTitle[de] = "Kontakt (BlakeJones.MagicForms)"
+localeTitle[de] = "Redaktion kontaktieren"
 ==
 <section class="section section-page">
     <header class="py-6 bg-light dark:bg-dark">
@@ -40,39 +41,40 @@ localeTitle[de] = "Kontakt (BlakeJones.MagicForms)"
             <div class="page-content main-area">
                 <form data-request="emptyForm::onFormSubmit">
                     {{ form_token() }}
-                    
+
                     <div id="emptyForm_forms_flash"></div>
-                    
+
                     <div class="row">
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-sm-6">
                             <div class="form-group">
-                                <label for="first_name" class="form-label">Your First Name<span class="text-danger">*</span></label>
-                                <input type="text" id="first_name" name="first_name" class="form-control" placeholder="Your First Name" required />
+                                <label for="first_name" class="form-label">{{ 'newshub.site.user.first_name'|trans }}<span class="text-danger">*</span></label>
+                                <input type="text" id="first_name" name="first_name" autocomplete="given-name" class="form-control" required />
                             </div>
                         </div>
 
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-sm-6">
                             <div class="form-group">
-                                <label for="last_name" class="form-label">Your Last Name<span class="text-danger">*</span></label>
-                                <input type="text" id="last_name" name="last_name" class="form-control" placeholder="Your Last Name" required />
+                                <label for="last_name" class="form-label">{{ 'newshub.site.user.last_name'|trans }}<span class="text-danger">*</span></label>
+                                <input type="text" id="last_name" name="last_name" autocomplete="family-name" class="form-control" required />
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="form-group">
-                        <label for="email" class="form-label">Your E-Mail Address<span class="text-danger">*</span></label>
-                        <input type="email" id="email" name="email" class="form-control" placeholder="Your E-Mail Address" required />
+                        <label for="email" class="form-label">{{ 'newshub.site.user.email_label'|trans }}<span class="text-danger">*</span></label>
+                        <input type="email" id="email" name="email" autocomplete="email" class="form-control" required />
                     </div>
-                    
+
                     <div class="form-group">
-                        <label for="message" class="form-label">Your Message<span class="text-danger">*</span></label>
-                        <textarea id="message" name="message" class="form-control" rows="6" placeholder="Your Message" required></textarea>
+                        <label for="message" class="form-label">{{ 'newshub.contact.message'|trans }}<span class="text-danger">*</span></label>
+                        <textarea id="message" name="message" class="form-control" rows="6" required></textarea>
                     </div>
-                    
-                    <div class="form-group d-flex mt-5 justify-content-end">
-                        <button id="submitContactForm" type="submit" class="btn btn-primary">Submit Message</button>
+
+                    <div class="form-group d-flex mt-4 justify-content-end">
+                        <button id="submitContactForm" type="submit" class="btn btn-primary">{{ 'newshub.contact.send'|trans }}</button>
                     </div>
                 </form>
+                {% partial 'page/form-credit' legacyForm=true %}
             </div>
         </div>
     </article>

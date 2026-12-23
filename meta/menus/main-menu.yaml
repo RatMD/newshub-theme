@@ -34,7 +34,7 @@ items:
         nesting: null
         type: header
         url: null
-        code: ''
+        code: newshub-pages
         reference: null
         cmsPage: null
         replace: null
@@ -102,11 +102,11 @@ items:
                     -
                         title: 'Category Archive'
                         nesting: 0
-                        type: blog-category
-                        url: null
+                        type: url
+                        url: /magazine/category/articles
                         code: ''
-                        reference: '1'
-                        cmsPage: blog/category
+                        reference: null
+                        cmsPage: null
                         replace: 0
                         viewBag:
                             locale:
@@ -188,11 +188,11 @@ items:
                     -
                         title: 'Default Article'
                         nesting: null
-                        type: blog-post
-                        url: null
+                        type: url
+                        url: /magazine/post/default-article
                         code: ''
-                        reference: '3'
-                        cmsPage: blog/post
+                        reference: null
+                        cmsPage: null
                         replace: null
                         viewBag:
                             locale:
@@ -203,13 +203,13 @@ items:
                             cssClass: ''
                             isExternal: '0'
                     -
-                        title: 'Default Article w/ Gallery'
+                        title: 'Article with Gallery'
                         nesting: null
-                        type: blog-post
-                        url: null
+                        type: url
+                        url: /magazine/post/article-with-gallery
                         code: ''
-                        reference: '7'
-                        cmsPage: blog/post
+                        reference: null
+                        cmsPage: null
                         replace: null
                         viewBag:
                             locale:
@@ -220,13 +220,13 @@ items:
                             cssClass: ''
                             isExternal: '0'
                     -
-                        title: 'Default Article w/ Carousel'
+                        title: 'Article with Carousel'
                         nesting: null
-                        type: blog-post
-                        url: null
+                        type: url
+                        url: /magazine/post/article-carousel
                         code: ''
-                        reference: '10'
-                        cmsPage: blog/post
+                        reference: null
+                        cmsPage: null
                         replace: null
                         viewBag:
                             locale:
@@ -239,11 +239,11 @@ items:
                     -
                         title: 'Fullwidth Article'
                         nesting: null
-                        type: blog-post
-                        url: null
+                        type: url
+                        url: /magazine/post/fullwidth-article
                         code: ''
-                        reference: '8'
-                        cmsPage: blog/post
+                        reference: null
+                        cmsPage: null
                         replace: null
                         viewBag:
                             locale:
@@ -254,13 +254,13 @@ items:
                             cssClass: ''
                             isExternal: '0'
                     -
-                        title: 'HeroImage Article'
+                        title: 'Hero Image Article'
                         nesting: null
-                        type: blog-post
-                        url: null
+                        type: url
+                        url: /magazine/post/hero-image-article
                         code: ''
-                        reference: '9'
-                        cmsPage: blog/post
+                        reference: null
+                        cmsPage: null
                         replace: null
                         viewBag:
                             locale:
@@ -273,11 +273,11 @@ items:
                     -
                         title: 'Featured Article'
                         nesting: null
-                        type: blog-post
-                        url: null
+                        type: url
+                        url: /magazine/post/featured-article
                         code: ''
-                        reference: '18'
-                        cmsPage: blog/post
+                        reference: null
+                        cmsPage: null
                         replace: null
                         viewBag:
                             locale:
@@ -336,7 +336,7 @@ items:
                                     title: ''
                                     url: ''
                     -
-                        title: 'Contact (BJ)'
+                        title: 'Contact the editors'
                         nesting: null
                         type: cms-page
                         url: null
@@ -349,7 +349,7 @@ items:
                             cssClass: ''
                             isExternal: '0'
                     -
-                        title: 'Contact (JV)'
+                        title: 'Send a message'
                         nesting: 0
                         type: static-page
                         url: null
@@ -431,7 +431,7 @@ items:
                                     title: ''
                                     url: ''
                     -
-                        title: 'Under Constructions'
+                        title: 'Under construction'
                         nesting: null
                         type: url
                         url: /
@@ -444,7 +444,7 @@ items:
                                 de:
                                     title: ''
                                     url: ''
-                            isHidden: '0'
+                            isHidden: '1'
                             cssClass: ''
                             isExternal: '0'
     -
@@ -464,7 +464,7 @@ items:
         title: Documentation
         nesting: null
         type: url
-        url: /
+        url: 'https://docs.rat.md/newshub-theme/'
         code: ''
         reference: null
         cmsPage: null
@@ -499,7 +499,7 @@ items:
                 title: 'New in 1.3.0'
                 nesting: null
                 type: url
-                url: /
+                url: 'https://docs.rat.md/newshub-theme/changelog/overview.html#version-1-3-0-unreleased'
                 code: ''
                 reference: null
                 cmsPage: null
@@ -516,7 +516,7 @@ items:
                 title: 'New in 1.2.0'
                 nesting: null
                 type: url
-                url: /
+                url: 'https://docs.rat.md/newshub-theme/changelog/overview.html#version-1-2-0-stable'
                 code: ''
                 reference: null
                 cmsPage: null
@@ -533,7 +533,7 @@ items:
                 title: Changelog
                 nesting: null
                 type: url
-                url: /
+                url: 'https://docs.rat.md/newshub-theme/changelog/overview.html'
                 code: ''
                 reference: null
                 cmsPage: null

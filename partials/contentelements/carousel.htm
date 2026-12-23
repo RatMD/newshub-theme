@@ -52,7 +52,7 @@
                     <div class="carousel-item{{ loop.index0 == 0 ? ' active' : '' }}">
                 {% endif %}
 
-                    <img src="{{ slide.image|media }}" class="d-block w-100" alt="{{ slide.title }}" />
+                    <img src="{{ slide.image starts with 'theme:' ? (slide.image|slice(6)|theme) : (slide.image|media) }}" class="d-block w-100" alt="{{ slide.title }}" />
                     <div class="carousel-caption d-none d-md-block">
                         {% if slide.title and slide.title|length > 0 %}
                             <div class="carousel-title h5">

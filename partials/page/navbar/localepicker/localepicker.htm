@@ -1,5 +1,4 @@
-
-{% set style = this.theme.oc_picker_style %}
+{% set style = this.theme.oc_picker_style == 'switch' and localePicker.locales|length != 2 ? 'dropdown' : this.theme.oc_picker_style %}
 
 {% if style == 'dropdown' %}
     {{ form_open() }}
@@ -14,8 +13,8 @@
 
             <div class="dropdown-menu{{ dropdown_classes ? ' ' ~ dropdown_classes : '' }}">
                 <ul>
-                    {% for code, name in locales %}
-                        <li><a href="#" class="dropdown-item{% if code == activeLocale %} active{% endif %}"  data-request="onSwitchLocale" data-request-data="locale: '{{ code }}'">
+                    {% for code, name in localePicker.locales %}
+                        <li><a href="#" class="dropdown-item{% if code == localePicker.activeLocale %} active{% endif %}"  data-request="onSwitchLocale" data-request-data="locale: '{{ code }}'">
                             {% if code == 'en' %}
                                 {% set code = 'gb' %}
                             {% endif %}
@@ -30,7 +29,7 @@
     {{ form_close() }}
 {% elseif style == 'modal' %}
     <div class="navbar-action action-localepicker">
-        <button type="button" class="navbar-action-button" data-bs-toggle="modal" data-bs-target="#localePickerModal">
+        <button type="button" class="navbar-action-button" data-bs-toggle="modal" data-bs-target="#localePickerModal-{{ pickerPosition }}">
             {% if localePicker.activeLocale == 'en' %}
                 <img src="{{ ('assets/images/flags/gb.svg') | theme }}" alt="{{ localePicker.activeLocaleName }}" class="rounded-circle" />
             {% else %}
@@ -40,12 +39,12 @@
     </div>
 
     {% put offscreen %}
-        <div id="localePickerModal" class="modal fade localepicker-modal" tabindex="-1">
+        <div id="localePickerModal-{{ pickerPosition }}" class="modal fade localepicker-modal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-body p-5">
                         <ul class="list-group list-group-flush list-group-buttons">
-                            {% for code, name in locales %}
+                            {% for code, name in localePicker.locales %}
                                 <li class="list-group-item{{ code == localePicker.activeLocale ? ' active' : '' }}">
                                     <a href="#" class="list-group-button fw-semibold site-link" data-request="onSwitchLocale" data-request-data="locale: '{{ code }}'">
                                         {% if code == 'en' %}

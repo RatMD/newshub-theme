@@ -8,6 +8,14 @@
     cursor: not-allowed;
 }
 
+.nav-tabs, .nav-pills {
+    --bs-nav-link-font-weight: 600;
+
+    .nav-link:not(.active, .disabled, :disabled):hover {
+        background-color: rgba(var(--bs-primary-rgb), .08);
+    }
+}
+
 @include color-mode(dark) {
     .nav-tabs {
         --#{$prefix}nav-tabs-border-color: #{$gray-700};
@@ -37,6 +45,7 @@
 
             .nav-link {
                 text-align: left;
+                border-radius: var(--bs-border-radius) 0 0 var(--bs-border-radius);
                 margin-right: calc(var(--#{$prefix}nav-tabs-border-width)*-1);
                 z-index: 50;
 
@@ -59,5 +68,12 @@
             border-right: var(--#{$prefix}nav-tabs-border-width) solid var(--#{$prefix}nav-tabs-border-color);
             border-bottom: 0;
         }
+    }
+}
+
+@include color-mode(dark) {
+    .nav-tabs .nav-link:not(.active),
+    .nav[role="tablist"] a.nav-link {
+        color: var(--bs-link-color);
     }
 }

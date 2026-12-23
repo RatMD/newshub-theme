@@ -1,0 +1,42 @@
+{% set guides = [
+    {id: 'page-builder-headings', group: 'Writing and structure', icon: 'type-h1', title: 'Headings', copy: 'Build a clear reading order without giving every headline top billing.'},
+    {id: 'page-builder-text-teaser', group: '', icon: 'layout-text-sidebar', title: 'Text with Teaser', copy: 'Pair a short introduction with the rest of the story.'},
+    {id: 'page-builder-lists', group: '', icon: 'list-ul', title: 'Lists', copy: 'Turn notes into checklists, directions and compact fact sheets.'},
+    {id: 'page-builder-quotes', group: '', icon: 'quote', title: 'Quotes', copy: 'Pull a memorable line out of an interview and credit the speaker.'},
+    {id: 'page-builder-flexbox-container', group: 'Layout and cards', icon: 'columns-gap', title: 'Flexbox Container', copy: 'Combine different elements in one to four responsive columns.'},
+    {id: 'page-builder-separators', group: '', icon: 'hr', title: 'Separators', copy: 'Use spacing and rules to mark a change of subject.'},
+    {id: 'page-builder-card', group: '', icon: 'card-heading', title: 'Cards', copy: 'Combine an image, a title and a short piece of information.'},
+    {id: 'page-builder-card-group', group: '', icon: 'collection', title: 'Card Groups', copy: 'Present several related choices with the same visual weight.'},
+    {id: 'page-builder-images', group: 'Photography and motion', icon: 'image', title: 'Images', copy: 'Place a photograph above, below or beside your story.'},
+    {id: 'page-builder-gallery', group: '', icon: 'images', title: 'Gallery', copy: 'Arrange a photo essay and open individual images in a lightbox.'},
+    {id: 'page-builder-carousel', group: '', icon: 'play-btn', title: 'Carousels', copy: 'Show one large image at a time with captions and controls.'},
+    {id: 'page-builder-slider', group: '', icon: 'distribute-horizontal', title: 'Slider', copy: 'Build a draggable strip of images with Embla Carousel.'},
+    {id: 'page-builder-alerts', group: 'Notices and interaction', icon: 'exclamation-circle', title: 'Alerts & Callouts', copy: 'Choose how prominently to show a warning or an editorial note.'},
+    {id: 'page-builder-accordion', group: '', icon: 'view-list', title: 'Accordions', copy: 'Let readers open one answer or compare several at once.'},
+    {id: 'page-builder-tabs', group: '', icon: 'segmented-nav', title: 'Tabs', copy: 'Switch between different views of the same subject.'},
+    {id: 'page-builder-double-click', group: '', icon: 'mouse', title: 'Double-Click', copy: 'Let visitors decide when to connect to an external provider.'}
+] %}
+
+{% if overview %}
+    <nav class="builder-directory" aria-label="Component guides">
+        {% for guide in guides %}
+            {% if guide.group %}<h2>{{ guide.group }}</h2>{% endif %}
+            <div class="builder-card">
+                <span class="builder-icon" aria-hidden="true">{% partial ('icons/bootstrap/' ~ guide.icon) size=23 %}</span>
+                <h3><a class="stretched-link" href="{{ guide.id|staticPage }}">{{ guide.title }}</a></h3>
+                <p>{{ guide.copy }}</p>
+                {% partial 'icons/bootstrap/arrow-right' size=19 %}
+            </div>
+        {% endfor %}
+    </nav>
+{% else %}
+    {% for guide in guides %}
+        {% if guide.id == this.page.id %}
+            {% set next = guides[loop.index]|default(guides[0]) %}
+            <nav class="builder-pager" aria-label="Component guides">
+                <a href="{{ 'page-builder'|staticPage }}">{% partial 'icons/bootstrap/grid-3x2-gap' %} All components</a>
+                <a href="{{ next.id|staticPage }}">{{ next.title }} {% partial 'icons/bootstrap/arrow-right' %}</a>
+            </nav>
+        {% endif %}
+    {% endfor %}
+{% endif %}

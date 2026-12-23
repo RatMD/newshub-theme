@@ -6,4 +6,9 @@
             Widget {{ widget._group }} not found.
         {% endif %}
     {% endfor %}
+{% elseif not wrap and (this.theme.default_sidebar_widgets is null or this.theme.default_sidebar_widgets) %}
+    {% partial 'sidebars/widgets/current_author' config={title: 'newshub.sidebar.author'|trans, avatar: true, aboutme: true} %}
+    {% partial 'sidebars/widgets/current_tags' config={title: 'newshub.sidebar.tags'|trans} %}
+    {% partial 'sidebars/widgets/blog_posts' widget='blog_posts'
+        config={title: 'newshub.sidebar.most_read'|trans, number: 3, list_type: 'by_views'} %}
 {% endif %}

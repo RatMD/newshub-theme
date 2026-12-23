@@ -261,3 +261,9 @@
         @include font-size(0.8rem);
     }
 }
+
+// Keep controls legible when plugin styles use fixed light colours.
+#cookies-bar .buttons .btn-accept-all[data-sg-action] {
+    color: #fff;
+    background-color: #4547b9;
+}

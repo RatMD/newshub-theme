@@ -1,0 +1,83 @@
+##
+description = "Error and maintenance pages"
+
+[staticMenu socialMenu]
+code = "social-menu"
+==
+<?php
+function onInit(): void
+{
+    $this['octoberVersion'] = \System::VERSION;
+    $this['currentLocale'] = app()->getLocale();
+    $this['reloadUrl'] = request()->fullUrl();
+    $this['hexToRgb'] = fn (string $hex): string => implode(', ', sscanf($hex, '#%02x%02x%02x'));
+}
+
+function onStart(): void
+{
+    $active = \Cms\Classes\Theme::getActiveTheme();
+    $source = $active->getParentTheme() ?? $active;
+    $theme = $source->getDirName();
+
+    // Get version (ThemeManager::latestVersion() had a bug prior 2025/11/23)
+    // @see https://github.com/octobercms/october/issues/5983
+    $versions = \Cms\Classes\ThemeManager::instance()->getVersionHistory($theme);
+    $version = array_key_first($versions);
+    if ($version === null) {
+        $version = '0.0.0';
+    }
+    $this['themeVersion'] = (string) $version;
+
+    // Vite Bundle (dev only)
+    $isProduction = app()->isProduction();
+    $viteClass = class_exists(\Illuminate\Foundation\Vite::class);
+    $hotFile = $source->getPath().'/assets/.hot';
+    if (!$isProduction && $viteClass && file_exists($hotFile)) {
+        $vite = new \Illuminate\Foundation\Vite;
+        $vite->useBuildDirectory("themes/{$theme}/assets");
+        $vite->useHotFile($hotFile);
+        $this['viteScripts'] = $vite(['resources/theme.ts'])->toHtml();
+    } else {
+        $this['viteScripts'] = false;
+    }
+}
+?>
+==
+<!DOCTYPE html>
+<html lang="{{ currentLocale }}" class="no-js" data-bs-theme="{{ (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) and this.theme.dark_scheme ? 'dark' : 'light' }}">
+<head>
+    {% partial 'page/_meta' %}
+</head>
+<body class="theme-{{ this.theme.id }} page-{{ this.page.id }} layout-status">
+    {% partial 'page/_start' %}
+    {% from "page/macros.htm" import social_builder %}
+    <header class="status-bar">
+        <div class="container">
+            <a href="{{ 'home'|page }}" class="status-brand">
+                {% if this.theme.site_logo %}
+                    <img class="hide-on-dark" src="{{ this.theme.site_logo.getPath() }}" alt="{{ this.theme.site_name }}">
+                    <img class="show-on-dark" src="{{ (this.theme.site_logo_inverted ?: this.theme.site_logo).getPath() }}" alt="{{ this.theme.site_name }}">
+                {% else %}
+                    {{ this.theme.site_name }}
+                {% endif %}
+            </a>
+            {% if socialMenu.menuItems|length %}
+                {{ social_builder(socialMenu.menuItems, {ul_class: 'status-socials'}) }}
+            {% endif %}
+        </div>
+    </header>
+    <main id="pageContent" class="main">
+        {% page %}
+    </main>
+    <footer class="status-footer">
+        {% set tokens = {'{year}': 'now'|date('Y'), '{site_name}': this.theme.site_name} %}
+        <div class="container">
+            <div class="text-center text-lg-start">{{ this.theme.copyright_text_left|default('© {year} {site_name}')|replace(tokens)|raw|md|nl2br }}</div>
+            {% if this.theme.copyright_text_right %}
+                <div class="text-center text-lg-end">{{ this.theme.copyright_text_right|replace(tokens)|raw|md|nl2br }}</div>
+            {% endif %}
+        </div>
+    </footer>
+    {% partial 'page/_end' %}
+</body>
+</html>

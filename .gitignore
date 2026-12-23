@@ -3,8 +3,8 @@ composer.phar
 bootstrap/ssr
 node_modules/
 dist/
-docs/.vitepress/cache/
-docs/.vitepress/dist/
+/.vitepress/cache/
+/.vitepress/dist/
 /favicon.svg
 /public/*
 public/fonts-manifest.dev.json

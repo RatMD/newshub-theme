@@ -34,3 +34,14 @@
         }
     }
 }
+
+.btn-primary {
+    --bs-btn-bg: #{$component-active-bg};
+    --bs-btn-border-color: #{$component-active-bg};
+    --bs-btn-hover-bg: #{shade-color($component-active-bg, 12%)};
+    --bs-btn-hover-border-color: #{shade-color($component-active-bg, 12%)};
+}
+
+@include color-mode(dark) {
+    .btn-outline-primary { --bs-btn-color: #a7abff; }
+}

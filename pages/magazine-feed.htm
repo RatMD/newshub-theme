@@ -2,12 +2,15 @@
 url = "/feed"
 layout = "default"
 title = "RSS Feed"
+meta_description = "Latest articles from the magazine."
 
 [viewBag]
 localeUrl[de] = "/feed"
 localeTitle[de] = "RSS Feed"
 
 [blogRssFeed]
+blogPage = "magazine"
+postPage = "blog/post"
 postsPerPage = 10
 ==
 {% component "blogRssFeed" %}

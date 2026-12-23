@@ -5,7 +5,7 @@
         <ul class="pagination">
             {% for page in 1..posts.lastPage %}
                 <li class="page-item {{ posts.currentPage == page ? 'active' : null }}">
-                    <a href="{{ target | page({ page: page }) }}" class="page-link">{{ page }}</a>
+                    <a href="{{ target | page({ page: page }) }}{% if query is defined and query|length %}?search={{ query|url_encode }}{% endif %}" class="page-link"{% if posts.currentPage == page %} aria-current="page"{% endif %}>{{ page }}</a>
                 </li>
             {% endfor %}
         </ul>

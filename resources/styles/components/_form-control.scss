@@ -1,39 +1,9 @@
 
 // ----------------------------------------
-//  Form Control Stylings
-// ----------------------------------------
-.form-control {
-    border-color: $gray-200;
-    background-color: $gray-200;
-
-    &:hover,
-    &:focus {
-        box-shadow: none;
-    }
-    &:focus {
-        border-color: var(--#{$prefix}primary);
-        background-color: $gray-200;
-    }
-}
-@include color-mode(dark) {
-    .form-control {
-        color: $gray-300;
-        border-color: $gray-600;
-        background-color: $gray-900;
-
-        &:focus {
-            border-color: var(--#{$prefix}primary);
-            background-color: $gray-900;
-        }
-    }
-}
-
-
-// ----------------------------------------
 //  Form Group Stylings
 // ----------------------------------------
 .form-group {
-    margin-bottom: $spacer;y
+    margin-bottom: $spacer;
 
     &:last-child {
         margin-bottom: 0;

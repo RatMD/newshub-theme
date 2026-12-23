@@ -1,0 +1,154 @@
+.archive-head {
+    --archive-accent: #484ac3;
+    background: var(--bs-tertiary-bg);
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--bs-border-color);
+    overflow-wrap: anywhere;
+
+    .archive-label {
+        display: inline-flex;
+        align-items: center;
+        gap: .75rem;
+        color: var(--archive-accent);
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        text-decoration: none;
+
+        &::before { content: ""; width: 2rem; height: 2px; background: currentColor; }
+    }
+
+    a.archive-label:hover { text-decoration: underline; }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 4rem); margin: .6rem 0 0; line-height: 1.1; }
+}
+
+@include color-mode(dark) {
+    .archive-head { --archive-accent: #b5b6ff; }
+}
+
+.archive-magazine {
+    background: radial-gradient(ellipse at 82% 25%, rgba(var(--bs-primary-rgb), .12), transparent 60%), var(--bs-tertiary-bg);
+    overflow: hidden;
+    padding-bottom: 2rem;
+
+    h1 { font-size: clamp(3.6rem, 7.5vw, 7.5rem); font-weight: 800; letter-spacing: -.05em; }
+    p { font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 40ch; margin: .85rem 0 0; }
+    .archive-switch { padding-top: 1.5rem; border-top: 1px solid var(--bs-border-color); }
+}
+
+.archive-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1rem;
+
+    @include media-breakpoint-down(md) {
+        flex-direction: column;
+        align-items: stretch;
+        padding-bottom: 0;
+    }
+}
+
+.archive-covers {
+    display: flex;
+    justify-content: center;
+    width: 46%;
+    flex-shrink: 0;
+    padding-block: 1rem;
+
+    img {
+        width: 36%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border: .3rem solid var(--bs-body-bg);
+        border-radius: .75rem;
+        box-shadow: 0 .75rem 1.5rem #14173926;
+        &:first-child:not(:only-child) { transform: rotate(-9deg); }
+        &:last-child:not(:only-child) { transform: rotate(9deg); }
+        &:nth-child(2):not(:last-child) { transform: translateY(-6%); z-index: 1; }
+        & + img { margin-left: -9%; }
+    }
+
+    @include media-breakpoint-down(md) {
+        width: 100%;
+        img { aspect-ratio: 1.15; }
+    }
+}
+
+.archive-switch, .archive-switch details > div, .archive-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    margin-top: 1.75rem;
+}
+
+.archive-switch {
+    a, summary {
+        color: var(--bs-emphasis-color);
+        background: var(--bs-body-bg);
+        border: 1px solid var(--bs-border-color);
+        border-radius: 2rem;
+        padding: .55rem 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        @include transition(background-color .2s, border-color .2s);
+
+        &:is(:hover, :focus-visible) {
+            border-color: var(--archive-accent);
+            background: rgba(var(--bs-primary-rgb), .08);
+        }
+    }
+
+    a[aria-current] {
+        color: var(--bs-body-bg);
+        background: var(--archive-accent);
+        border-color: transparent;
+    }
+
+    details[open] { flex-basis: 100%; }
+    summary { width: fit-content; }
+    details > div { margin-top: .75rem; }
+}
+
+.archive-controls {
+    max-width: 48rem;
+
+    &[data-archive-picker] {
+        .form-select { flex-basis: 8rem; }
+        @include media-breakpoint-down(sm) {
+            .form-select[name="period"] { flex-basis: 100%; }
+        }
+    }
+
+    .form-control, .form-select, .btn {
+        border-radius: .45rem;
+        padding-block: .8rem;
+        min-width: 0;
+    }
+
+    .form-control, .form-select {
+        flex: 1 1 10rem;
+        background-color: var(--bs-body-bg);
+        border: 1px solid var(--bs-border-color);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .65rem;
+        background: var(--archive-accent);
+        color: var(--bs-body-bg);
+        font-weight: 700;
+        padding-inline: 1.5rem;
+        &:hover { background: var(--bs-emphasis-color); }
+    }
+
+    a { color: var(--archive-accent); padding: .5rem; }
+    @include media-breakpoint-down(sm) {
+        .form-control, .btn { flex-basis: 100%; }
+    }
+}

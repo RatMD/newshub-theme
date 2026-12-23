@@ -2,6 +2,7 @@
 url = "/magazine/:page?"
 layout = "default"
 title = "Articles"
+meta_description = "Browse the latest stories by date, author, category and tag."
 
 [viewBag]
 localeUrl[de] = "/magazin/:page?"
@@ -9,16 +10,15 @@ localeTitle[de] = "Beiträge"
 
 [blogPosts]
 pageNumber = "{{ :page }}"
-categoryFilter = "{{ this.theme.hero_slider_category }}"
 postsPerPage = 10
 noPostsMessage = "No posts found"
 sortOrder = "published_at desc"
 ==
-<section class="section section-posts py-6">
+{% partial 'blog/components/archive-header' kind='magazine' %}
+<section class="section section-with-sidebar section-posts py-5 py-lg-6">
     <div class="container">
-        <h1 class="mb-5">{{ 'newshub.posts.recent'|trans }}</h1>
-
-        <div class="post-list">
+        <div class="main-area post-list">
+            <h2 class="mb-5">{{ 'newshub.posts.recent'|trans }}</h2>
             {% if posts | length > 0 %}
                 {% partial 'blog/sections/posts-list' posts=posts %}
                 {% partial 'blog/components/pagination' posts=posts %}
@@ -26,5 +26,7 @@ sortOrder = "published_at desc"
                 {% partial 'blog/components/empty' %}
             {% endif %}
         </div>
+
+        {% partial 'sidebars/listing' area='archive' %}
     </div>
 </section>

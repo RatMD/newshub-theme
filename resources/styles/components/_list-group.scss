@@ -39,8 +39,6 @@
 }
 
 .list-group.list-group-buttons {
-    --#{$prefix}list-group-action-hover-bg: var(--#{$prefix}gray-200);
-
     .list-group-item {
         padding: 0;
         border: 0;

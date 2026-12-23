@@ -1,0 +1,19 @@
+.carousel-inner {
+    border-radius: var(--bs-border-radius-lg);
+}
+
+.carousel:not(.story-slider) {
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background-color: rgba(17, 24, 45, .72);
+        background-size: 50%;
+        @include transition(box-shadow .2s ease);
+    }
+
+    :is(.carousel-control-prev, .carousel-control-next):is(:hover, :focus-visible) > span:first-child {
+        box-shadow: 0 .25rem .75rem rgba(17, 24, 45, .25);
+    }
+}

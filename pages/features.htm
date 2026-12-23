@@ -2,195 +2,113 @@
 url = "/features"
 layout = "default"
 title = "NewsHub Features"
+meta_description = "Explore article layouts, customisation options and plugin integrations in NewsHub."
 
 [staticBreadcrumbs]
 
 [viewBag]
 localeUrl[de] = "/featured"
-localeTitle[de] = "NewsHub Features"
+localeTitle[de] = "NewsHub-Funktionen"
+localeMeta_description[de] = "Entdecke die Beitragslayouts, Designoptionen und Plugin-Integrationen von NewsHub."
 ==
-{% put stylesheets %}
-<style>
-    @media (min-width: 1024px) {
-        #page-features .card-header {
-            height: 128px;
-        }
-    }
-    @keyframes pointy {
-        0% {
-            margin-top: 0px;
-        }
-        50% {
-            margin-top: 25px;
-        }
-        100% {
-            margin-top: 0px;
-        }
-    }
-    .post-header-readmore {
-        margin: 5rem auto 0 auto;
-        display: flex;
-        position: relative;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-    .post-header-readmore svg {
-        top: 100%;
-        left: 50%;
-        width: 32px;
-        height: 32px;
-        position: absolute;
-        margin-left: -16px;
-        animation: 1.75s ease-in-out 0s infinite running pointy;
-    }
-</style>
-{% endput %}
-
-<section class="section section-page">
-    <header class="py-6 bg-light dark:bg-dark">
-        <div class="container">
-            <div class="page-header">
-                <h1 class="d-flex align-items-center">
-                    <span>NEWSHUB</span>
-                    <span class="badge ms-3 fs-6 text-white bg-october rounded">v1.3.0</span>
-                </h1>
-
-                <div class="row align-items-center">
-                    <div class="col-12 col-lg-10 col-xl-9">
-                        {% content "features-intro" %}
-                    </div>
-                    <div class="col-12 text-end">
-                        <a href="https://octobercms.com/theme/ratmd-newshub" target="_blank" class="btn btn-lg btn-outline-october btn-icon">
-                            {% partial "icons/october-icon" %}
-                            <span>Visit NewsHub on the October CMS Marketplace</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="page-header-readmore">
-                <span class="fw-light fs-5">Read more about NewsHub</span>
-                {% partial "icons/bootstrap/chevron-down" %}
+<section class="section nh-intro" aria-labelledby="features-title">
+    <div class="container nh-intro-grid">
+        <div>
+            <div class="nh-brand">{% partial 'icons/october-icon' %} October CMS 3 &amp; 4</div>
+            <h1 id="features-title">NewsHub <span>v1.3.0</span></h1>
+            {% content 'features-intro' %}
+            <div class="nh-actions">
+                <a class="btn btn-primary" href="{{ 'magazine'|page }}">
+                    {{ 'newshub.features.read'|trans }} {% partial 'icons/bootstrap/arrow-right' size=18 %}
+                </a>
+                <a class="btn btn-outline-secondary" href="https://octobercms.com/theme/ratmd-newshub">
+                    {{ 'newshub.features.market'|trans }} {% partial 'icons/bootstrap/box-arrow-up-right' %}
+                </a>
             </div>
         </div>
-    </header>
-</section>
 
-<section class="section">
-    <div class="container py-6">
-        <h2>Prominent Features</h2>
-        <div class="row mt-5">
-            <div class="col-12 col-lg-6 mb-5 mb-lg-0">
-                <div class="card card-simple">
-                    <div class="card-header d-flex flex-wrap justify-content-center flex-lg-nowrap">
-                        <img src="{{ 'assets/images/example/bootstrap-logo.png' | theme }}" alt="Bootstrap Logo" class="flex-shrink-0 flex-grow-0" width="155" height="100%" />
-
-                        <h3 class="px-1 px-xl-5 py-4 h2">Bootstrap v5.3<br />w\ Bootstrap Icons</h3>
-                    </div>
-
-                    <div class="card-body">
-                        <p class="lead mt-3">
-                            <b>NewsHub</b> uses Bootstrap v5.3 with the awesome Bootstrap Icons,
-                            which can be implemented into any CMS Page using the following partial
-                            syntax:
-                        </p>
-
-                        <p>
-                            {% partial 'icons/bootstrap/check' size="24" color="green" %}
-                            <code>{% verbatim %}{% partial 'icons/bootstrap/&lt;iconname&gt;' size="16" color="currentColor" %}{% endverbatim %}</code>
-                        </p>
-                    </div>
-
-                    <div class="card-footer d-flex flex-column flex-lg-row justify-content-center justify-lg-content-end">
-                        <a href="https://icons.getbootstrap.com/" target="_blank" class="btn btn-secondary me-lg-2 mb-2 mb-lg-0">Visit Bootstrap Icons</a>
-                        <a href="https://getbootstrap.com" target="_blank" class="btn btn-primary">Visit Bootstrap 5.3</a>
-                    </div>
+        <div class="nh-preview">
+            <div class="nh-preview-bar">
+                <strong>NEWSHUB</strong>
+                <label class="nh-preview-switch">
+                    <input type="checkbox" id="colour-preview" role="switch" class="visually-hidden" aria-label="{{ 'newshub.features.preview'|trans }}">
+                    {% partial 'icons/bootstrap/sun-fill' size=14 %}
+                    {% partial 'icons/bootstrap/moon-stars-fill' size=14 %}
+                </label>
+            </div>
+            <div class="nh-cover">
+                <img src="{{ 'assets/demo/hafenlicht.png'|theme }}" alt="">
+                <div>
+                    <span>{{ 'newshub.features.city'|trans }}</span>
+                    <strong>{{ 'newshub.features.cover'|trans }}</strong>
                 </div>
             </div>
-
-            <div class="col-12 col-lg-6">
-                <div class="card card-simple">
-                    <div class="card-header d-flex px-4" style="height: 128px">
-                        <span class="h2 m-auto">Embla Carousel</span>
+            <div class="nh-teasers">
+                {% for story in [{image: 'gratweg', section: 'travel', title: 'mountain'}, {image: 'blaue-stunde', section: 'culture', title: 'blue'}] %}
+                    <div>
+                        <img src="{{ ('assets/demo/' ~ story.image ~ '.png')|theme }}" alt="">
+                        <div>
+                            <span>{{ ('newshub.features.' ~ story.section)|trans }}</span>
+                            <strong>{{ ('newshub.features.' ~ story.title)|trans }}</strong>
+                        </div>
                     </div>
-
-                    <div class="card-body">
-                        <p class="lead mt-3">
-                            <b>NewsHub</b> uses Embla Carousel for responsive galleries with drag,
-                            swipe, autoplay and optional slide controls.
-                        </p>
-                    </div>
-
-                    <div class="card-footer d-flex flex-column flex-lg-row justify-content-center justify-lg-content-end">
-                        <a href="https://www.embla-carousel.com/" target="_blank" class="btn btn-primary">Visit Embla Carousel</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 my-5">
-                <div class="card card-simple d-flex flex-column flex-lg-row p-0 bg-transparent border dark:border-dark">
-                    <div class="card-body p-2 p-lg-5 col-12 col-lg-6">
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item p-3 fs-5 border-0">Responsive Design (Mobile First)</li>
-                            <li class="list-group-item p-3 fs-5 border-0">4 Menu Locations (Main, Socials, 2x Footer)</li>
-                            <li class="list-group-item p-3 fs-5 border-0">4 Post Layouts (Default, Fullwidth, Hero, Slider)</li>
-                            <li class="list-group-item p-3 fs-5 border-0">2 Page Layouts (Default, Fullwidth)</li>
-                            <li class="list-group-item p-3 fs-5 border-0">Additional SEO-related Meta Fields</li>
-                        </ul>
-                    </div>
-
-                    <div class="card-body p-2 p-lg-5 col-12 col-lg-6">
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item p-3 fs-5 border-0">Promotable Tags (with Tag Archive)</li>
-                            <li class="list-group-item p-3 fs-5 border-0">Author & Date -related Archives</li>
-                            <li class="list-group-item p-3 fs-5 border-0">Similar & Random Post Promotions</li>
-                            <li class="list-group-item p-3 fs-5 border-0">Partial & Layout Set, ready to be used</li>
-                            <li class="list-group-item p-3 fs-5 border-0">Many Theme Configurations</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12">
-                <div class="card card-simple d-flex flex-column flex-lg-row p-0">
-                    <div class="card-body col-12 col-lg-6 p-3 p-lg-5 bg-light text-dark">
-                        <h3 class="text-center">Light Mode</h3>
-                        <p class="lead mt-4 mb-0">
-                            The <b>NewsHub</b> OctoberCMS Template is available in two color schemes:
-                            Light and Dark. You can either decide which color scheme should be used,
-                            or you enable the color switch button (on the header or footer) and let
-                            your visitors decide!
-                        </p>
-                    </div>
-                    <div class="card-body col-12 col-lg-6 p-3 p-lg-5 bg-dark text-light">
-                        <h3 class="text-center">Dark Mode</h3>
-                        <p class="lead mt-4 mb-0">
-                            The <b>NewsHub</b> OctoberCMS Template is available in two color schemes:
-                            Dark and Light. You can either decide which color scheme should be used,
-                            or you enable the color switch button (on the header or footer) and let
-                            your visitors decide!
-                        </p>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </div>
 </section>
 
-<section class="bg-light dark:bg-dark">
-    <div class="container py-6">
-        <div class="col-12 mt-4">
-            <h2>Bootstrap Demonstration</h2>
-
+{% set links = [
+    {id: 'layouts', icon: 'layout-text-window-reverse', url: 'blog/post'|page({slug: 'featured-article'})},
+    {id: 'builder', icon: 'grid-1x2', url: 'page-builder'|staticPage},
+    {id: 'widgets', icon: 'layout-sidebar-reverse', url: 'blog/post'|page({slug: 'default-article'})},
+    {id: 'media', icon: 'images', url: 'page-builder-slider'|staticPage},
+    {id: 'archives', icon: 'calendar3', url: 'blog/date'|page({date: '2022-08'})},
+    {id: 'design', icon: 'circle-half', url: '#colour-preview'}
+] %}
+<section class="section nh-overview" aria-labelledby="features-overview">
+    <div class="container">
+        <h2 id="features-overview">{{ 'newshub.features.section'|trans }}</h2>
+        <div class="nh-feature-grid">
+            {% for link in links %}
+                <article class="nh-feature">
+                    <div class="nh-feature-icon" aria-hidden="true">{% partial ('icons/bootstrap/' ~ link.icon) size=25 %}</div>
+                    <h3>{{ ('newshub.features.' ~ link.id)|trans }}</h3>
+                    <p>{{ ('newshub.features.' ~ link.id ~ '_copy')|trans }}</p>
+                    <a class="btn stretched-link" href="{{ link.url }}">
+                        {{ ('newshub.features.' ~ link.id ~ '_link')|trans }}
+                        {% partial 'icons/bootstrap/arrow-right' %}
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+        <div class="nh-more">
+            <h3>{{ 'newshub.features.more'|trans }}</h3>
+            <a href="{{ 'blog/search'|page({page: null}) }}">{{ 'newshub.features.seo'|trans }}</a>
+            <a href="{{ 'bootstrap/components'|page }}#navigation">{{ 'newshub.features.menus'|trans }}</a>
+            <a href="{{ 'forum'|page }}">{{ 'newshub.features.forum'|trans }}</a>
+            <a href="{{ 'magazine-feed'|page }}">{{ 'newshub.features.feed'|trans }}</a>
         </div>
     </div>
 </section>
 
-<section>
-    <div class="container py-6">
-        <div class="col-12 mt-4">
-            <h2>Template Examples</h2>
-
+<section class="section nh-toolkit" aria-labelledby="features-tech">
+    <div class="container">
+        <div>
+            <h2 id="features-tech">{{ 'newshub.features.tech'|trans }}</h2>
+            <p>{{ 'newshub.features.tech_copy'|trans }}</p>
+            <div class="nh-actions">
+                <a href="https://getbootstrap.com/docs/5.3/">Bootstrap</a>
+                <a href="https://icons.getbootstrap.com/">{{ 'newshub.features.icons'|trans }}</a>
+                <a href="https://www.embla-carousel.com/">Embla Carousel</a>
+            </div>
+        </div>
+        <div>
+            <div class="nh-example">
+                {% partial 'icons/bootstrap/check-circle' size=24 %}
+                <code>{% verbatim %}{% partial 'icons/bootstrap/check-circle' size=24 %}{% endverbatim %}</code>
+            </div>
+            <a href="https://docs.rat.md/newshub-theme/">{{ 'newshub.features.docs'|trans }} {% partial 'icons/bootstrap/arrow-right' %}</a>
         </div>
     </div>
 </section>

@@ -17,6 +17,7 @@
     padding: var(--#{$prefix}callout-padding-y) var(--#{$prefix}callout-padding-x);
     position: relative;
     background-color: var(--#{$prefix}callout-bg);
+    border-radius: var(--bs-border-radius-lg);
     border-left: var(--#{$prefix}callout-border);
 
     hr {
@@ -120,4 +121,12 @@
     .callout-dark {
         border-color: $gray-900;
     }
+}
+
+@include color-mode(dark) {
+    .callout-dark .callout-link { color: #edeef0; }
+}
+@include color-mode(light) {
+    .callout-warning { --bs-callout-color: #774810; }
+    .callout:not([role]) > a:not(.callout-link) { color: #4a4bca; }
 }

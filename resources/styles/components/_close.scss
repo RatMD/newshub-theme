@@ -4,6 +4,7 @@
 
 @include color-mode(dark) {
     .btn-close {
+        --bs-btn-close-filter: none;
         --#{$prefix}btn-close-bg: #{ escape-svg($btn-close-dark-bg) };
         background: transparent var(--#{$prefix}btn-close-bg) center / $btn-close-width auto no-repeat;
     }

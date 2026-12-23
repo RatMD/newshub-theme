@@ -4,6 +4,7 @@ import './vendors/bootstrap';
 import './vendors/bootstrap-lightbox';
 import './vendors/embla';
 
+import './components/archive-picker';
 import invokeAnchors from './components/anchors';
 import invokeBootstrap from './components/bootstrap';
 import invokeColorPicker from './components/color-picker';

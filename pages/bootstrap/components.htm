@@ -1,7 +1,8 @@
 ##
 url = "/bootstrap/components"
-layout = "page-default"
+layout = "page-fullwidth"
 title = "Bootstrap Components"
+meta_description = "Try the Bootstrap components styled for NewsHub."
 
 [staticBreadcrumbs]
 
@@ -9,108 +10,135 @@ title = "Bootstrap Components"
 localeUrl[de] = "/bootstrap/components"
 localeTitle[de] = "Bootstrap components"
 ==
-{% put styles %}
-    <link rel="stylesheet" href="{{ 'assets/css/github.min.css?ver=11.6.0' | theme }}" />
-{% endput %}
-{% put scripts %}
-    <script src="{{ 'assets/js/highlight.min.js?ver=11.6.0' | theme }}"></script>
-    <script>
-        hljs.highlightAll();
-    </script>
-{% endput %}
 
-<p>
-    You can use all native Bootstrap Components, as described and documented on the
-    <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank">official Bootstrap documentation</a>,
-    make sure you've selected the right version: v5.3! However, this page does not describe all
-    provided components, moreover it will show all <b>NewsHub</b> native and modified ones.
-</p>
 
-<div class="text-center my-5">
-    <a href="https://getbootstrap.com/docs/5.3" target="_blank" class="btn btn-dark">View all native Components</a>
-</div>
-
-<h2>Callouts</h2>
-<p>
-    We highly dislike Bootstrap's native alert design, thus <b>NewsHub</b> provides an own one
-    using an own class name - so you can still use the native stylings as well: <code>callout</code>.
-</p>
-
+<div class="info-sheet showcase">
+<p class="lead">Try Bootstrap 5.3 with the NewsHub palette. Switch between light and dark mode to compare each example, then use the markup below it in your own pages.</p>
+<nav aria-label="Reference"><a href="{{ 'bootstrap/unit'|page }}">Typography &amp; HTML</a> <a href="{{ 'page-builder'|staticPage }}">Page Builder</a> <a href="https://getbootstrap.com/docs/5.3/">Bootstrap documentation</a></nav>
+<h2>Buttons and badges</h2>
+<p>Use a solid button for the main action and a lighter one for a second choice.</p>
 {% set content %}
-<div class="callout callout-primary" role="alert">
-    A simple primary alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
+<a class="btn btn-primary" href="{{ 'magazine'|page }}">Read the magazine</a>
+<a class="btn btn-outline-secondary" href="{{ 'bootstrap/unit'|page }}">Typography <span class="badge text-bg-secondary">HTML</span></a>
+{% endset %}
+{% partial 'example' content=content %}
+
+<h2>Forms</h2>
+<p>Try the focus styles and compare them with the validation message. Nothing is submitted.</p>
+{% set content %}
+<label class="form-label" for="sampleEmail">E-Mail</label>
+<input id="sampleEmail" type="email" class="form-control is-invalid" aria-invalid="true" aria-describedby="sampleError" placeholder="reader@example.org">
+<div class="invalid-feedback" id="sampleError">Enter a complete E-Mail address.</div>
+<label class="form-label mt-3" for="sampleIssue">Edition</label>
+<select id="sampleIssue" class="form-select"><option>Weekend</option><option>Weekly</option></select>
+<div class="form-check form-switch mt-3"><input type="checkbox" class="form-check-input" role="switch" id="sampleDigest"><label for="sampleDigest" class="form-check-label">Include the weekly digest</label></div>
+{% endset %}
+{% partial 'example' content=content %}
+
+<h2 id="navigation">Navigation and overlays</h2>
+<p>Switch sections, open the menu or try the reading list. Press Escape to return.</p>
+{% set content %}
+<div class="nav nav-pills mb-3" role="tablist">
+    <button class="nav-link active" id="seaTab" data-bs-toggle="pill" data-bs-target="#sea" role="tab" aria-controls="sea" aria-selected="true">Coast</button>
+    <button class="nav-link" id="hillTab" data-bs-toggle="pill" data-bs-target="#hill" role="tab" aria-controls="hill" aria-selected="false">Hills</button>
 </div>
-<div class="callout callout-secondary" role="alert">
-    A simple secondary alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
+<div class="tab-content mb-3">
+    <div class="tab-pane active" id="sea" role="tabpanel" aria-labelledby="seaTab">A walk to the lighthouse</div>
+    <div class="tab-pane" id="hill" role="tabpanel" aria-labelledby="hillTab">A night above the clouds</div>
 </div>
-<div class="callout callout-success" role="alert">
-    A simple success alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
+<div class="d-flex flex-wrap gap-2">
+    <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Explore</button>
+        <div class="dropdown-menu"><a class="dropdown-item" href="{{ 'features'|page }}">Features</a><a class="dropdown-item" href="{{ 'forum'|page }}">Forum</a></div>
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#readingList">Reading list</button>
+    <button class="btn btn-outline-secondary" data-bs-toggle="popover" data-bs-content="New stories appear every Friday.">Next issue</button>
 </div>
-<div class="callout callout-danger" role="alert">
-    A simple danger alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
-</div>
-<div class="callout callout-warning" role="alert">
-    A simple warning alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
-</div>
-<div class="callout callout-info" role="alert">
-    A simple info alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
-</div>
-<div class="callout callout-light" role="alert">
-    A simple light alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
-</div>
-<div class="callout callout-dark" role="alert">
-    A simple dark alert with <a href="#" class="callout-link">an example link</a>. Give it a click if you like.
+<div class="modal fade" id="readingList" tabindex="-1" aria-labelledby="readingTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h3 id="readingTitle" class="modal-title">Reading list</h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body"><a href="{{ 'blog/post'|page({slug: 'article-with-gallery'}) }}">Six frames, one story</a></div>
+    </div></div>
 </div>
 {% endset %}
 {% partial 'example' content=content %}
 
-<h2>Simple Cards</h2>
-<p>
-    Instead of overriding the default Cards design, <b>NewsHub</b> provides an additional class name
-    to apply our own stylings.
-</p>
+<h2>Feedback</h2>
+<p>Keep the message short and give the reader a useful next step.</p>
+{% set content %}
+<div class="alert alert-success">Your draft is ready to preview.</div>
+<div class="progress" role="progressbar" aria-label="Reading progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 65%"></div></div>
+{% endset %}
+{% partial 'example' content=content %}
 
+<h2 id="callouts">Callouts</h2>
+<p>Use a callout for an editorial note alongside a story. Choose a colour that suits its purpose.</p>
+{% set content %}
+<div class="callout callout-primary" role="alert">
+    A simple primary alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+<div class="callout callout-secondary" role="alert">
+    A simple secondary alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+<div class="callout callout-success" role="alert">
+    A simple success alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+<div class="callout callout-danger" role="alert">
+    A simple danger alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+<div class="callout callout-warning" role="alert">
+    A simple warning alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+<div class="callout callout-info" role="alert">
+    A simple info alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+<div class="callout callout-light" role="alert">
+    A simple light alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+<div class="callout callout-dark" role="alert">
+    A simple dark alert with <a href="#callouts" class="callout-link">an example link</a>. Give it a click if you like.
+</div>
+{% endset %}
+{% partial 'example' content=content %}
+
+<h2>Simple cards</h2>
+<p>Add <code>card-simple</code> for a quieter background behind a short summary.</p>
 {% set content %}
 <div class="card card-simple">
     <div class="card-body">
-        <p class="mb-0">Card Content</p>
+        <p class="mb-0">Follow the harbour wall to the old signal box.</p>
     </div>
 </div>
 
 <div class="card card-simple">
     <div class="card-header">
-        <div class="card-title">Card Title</div>
+        <div class="card-title">The coastal path</div>
     </div>
 
     <div class="card-body">
-        <p class="mb-0">Card Content</p>
+        <p class="mb-0">Follow the harbour wall to the old signal box.</p>
     </div>
 </div>
 
 <div class="card card-simple">
     <div class="card-header">
-        <div class="card-title">Card Title</div>
+        <div class="card-title">The coastal path</div>
     </div>
 
     <div class="card-body">
-        <p>Card Content</p>
+        <p>Follow the harbour wall to the old signal box.</p>
     </div>
 
     <div class="card-footer">
-        Card Footer
+        3 km · 45 minutes
     </div>
 </div>
 {% endset %}
 {% partial 'example' content=content %}
 
 
-<h2>Double Click Partial</h2>
-<p>
-    The double click partial can be used on any CMS Page and provides a GDPR friendly way to embed
-    external content into your website. It relies only on a really small JavaScript snippet. You
-    can override the title, description and button text using the additional arguments as shown below.
-</p>
-
+<h2>Embedded media</h2>
+<p>Load the external player only after a reader chooses to watch. The second example uses a custom prompt.</p>
 {% set media %}
 <iframe width="100%" height="450px" src="https://www.youtube-nocookie.com/embed/fmuQiOORysY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 {% endset %}
@@ -132,7 +160,7 @@ localeTitle[de] = "Bootstrap components"
 <iframe width="100%" height="450px" src="https://www.youtube-nocookie.com/embed/fmuQiOORysY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 {% endset %}
 {% set preview %}
-    {% partial "double-click" external_content=media privacy_title="Custom Title" privacy_description="Custom Description" privacy_button_label="Custom Button" %}
+    {% partial "double-click" external_content=media privacy_title="A film from the coast" privacy_description="Playing this video connects to YouTube." privacy_button_label="Load video" %}
 {% endset %}
 
 {% set content %}
@@ -142,10 +170,11 @@ localeTitle[de] = "Bootstrap components"
 {% endset %}
 {% partial "double-click"
     external_content=media
-    privacy_title="Custom Title"
-    privacy_description="Custom Description"
-    privacy_button_label="Custom Button"
+    privacy_title="A film from the coast"
+    privacy_description="Playing this video connects to YouTube."
+    privacy_button_label="Load video"
 %}
 {% endverbatim %}
 {% endset %}
 {% partial 'example' content=content preview=preview %}
+</div>

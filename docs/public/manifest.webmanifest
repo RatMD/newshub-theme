@@ -1,0 +1,29 @@
+{
+    "name": "NewsHub",
+    "short_name": "NewsHub",
+    "description": "NewsHub documentation",
+    "lang": "en-GB",
+    "start_url": "./",
+    "scope": "./",
+    "display": "browser",
+    "theme_color": "#202628",
+    "background_color": "#ff994f",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icon-mask.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

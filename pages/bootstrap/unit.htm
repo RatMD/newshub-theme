@@ -1,26 +1,20 @@
 ##
 url = "/bootstrap/unit"
-layout = "page-default"
-title = "Bootstrap HTML Unit"
+layout = "page-fullwidth"
+title = "Typography & HTML"
+meta_description = "Compare the default styles for headings, lists, tables and inline text."
 
 [staticBreadcrumbs]
 
 [viewBag]
 localeUrl[de] = "/bootstrap/unit"
-localeTitle[de] = "Bootstrap HTML Unit"
+localeTitle[de] = "Typography & HTML"
 ==
-{% put styles %}
-    <link rel="stylesheet" href="{{ 'assets/css/github.min.css?ver=11.6.0' | theme }}" />
-{% endput %}
-{% put scripts %}
-    <script src="{{ 'assets/js/highlight.min.js?ver=11.6.0' | theme }}"></script>
-    <script>hljs.highlightAll();</script>
-{% endput %}
 
-<div class="callout callout-secondary mb-5">
-    The following examples and demo-content are provided by the <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank">official Bootstrap documentation</a>.
-</div>
 
+<div class="info-sheet showcase">
+<p class="lead">See how an article reads on a phone or a wide screen. Start with the heading scale, then compare quotations, lists and inline text.</p>
+<nav aria-label="Reference"><a href="{{ 'bootstrap/components'|page }}">Bootstrap components</a> <a href="{{ 'page-builder'|staticPage }}">Page Builder</a> <a href="https://getbootstrap.com/docs/5.3/content/typography/">Bootstrap typography</a></nav>
 <h2>Headings</h2>
 <p>
     All HTML headings, <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>, are available.
@@ -34,7 +28,7 @@ localeTitle[de] = "Bootstrap HTML Unit"
         <tbody>
             <tr>
                 <td><code>&lt;h1&gt;&lt;/h1&gt;</code></td>
-                <td><h1><!-- notoc -->h1. Heading</h1></td>
+                <td><span class="h1">h1. Heading</span></td>
             </tr>
 
             <tr>
@@ -81,7 +75,7 @@ localeTitle[de] = "Bootstrap HTML Unit"
 
 <h3>Display Headings</h3>
 <p>
-Traditional heading elements are designed to work best in the meat of your page content. When you need a heading to stand out, consider using a <b>display heading</b>—a larger, slightly more opinionated heading style.
+Use a display heading for a short opening line. Keep longer headings at the regular size.
 </p>
 {% set content %}
 <p class="display-1 mb-3">h1. Heading</p>
@@ -95,18 +89,13 @@ Traditional heading elements are designed to work best in the meat of your page 
 
 
 <h2>Paragraphs</h2>
-<p>
-    Easily realign text to components with text alignment classes. For start, end, and center alignment, responsive classes are available that use the same viewport width breakpoints as the grid system.
-</p>
+<p>Choose alignment to suit the length and purpose of the text.</p>
 {% set content %}
-<p class="text-start">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-<p class="text-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-<p class="text-end">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-<p class="text-justify">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<p class="text-start">The last ferry leaves at dusk. From the upper deck you can see the lights come on along the promenade, one shop at a time.</p>
+<p class="text-center">Half an hour from shore</p>
+<p class="text-end">From the log of the evening crossing</p>
 {% endset %}
 {% partial 'example' content=content %}
-
-
 <h3>Lead Paragraphs</h3>
 <p>
 Make a paragraph stand out by adding <code>.lead</code>.
@@ -128,7 +117,7 @@ For quoting blocks of content from another source within your document. Wrap <co
 </p>
 {% set content %}
 <blockquote class="blockquote mb-0">
-    <p>A well-known quote, contained in a blockquote element.</p>
+    <p>The sea was so still that the lighthouse had a twin.</p>
 </blockquote>
 {% endset %}
 {% partial 'example' content=content %}
@@ -138,10 +127,10 @@ For quoting blocks of content from another source within your document. Wrap <co
 {% set content %}
 <figure>
     <blockquote class="blockquote">
-        <p>A well-known quote, contained in a blockquote element.</p>
+        <p>The sea was so still that the lighthouse had a twin.</p>
     </blockquote>
     <figcaption class="blockquote-footer">
-        Someone famous in <cite title="Source Title">Source Title</cite>
+        Ada Reed in <cite>Harbour notes</cite>
     </figcaption>
 </figure>
 {% endset %}
@@ -152,19 +141,19 @@ For quoting blocks of content from another source within your document. Wrap <co
 {% set content %}
 <figure class="text-center mb-5">
     <blockquote class="blockquote">
-        <p>A well-known quote, contained in a blockquote element.</p>
+        <p>The sea was so still that the lighthouse had a twin.</p>
     </blockquote>
     <figcaption class="blockquote-footer">
-        Someone famous in <cite title="Source Title">Source Title</cite>
+        Ada Reed in <cite>Harbour notes</cite>
     </figcaption>
 </figure>
 
 <figure class="text-end">
     <blockquote class="blockquote">
-        <p>A well-known quote, contained in a blockquote element.</p>
+        <p>The sea was so still that the lighthouse had a twin.</p>
     </blockquote>
     <figcaption class="blockquote-footer">
-        Someone famous in <cite title="Source Title">Source Title</cite>
+        Ada Reed in <cite>Harbour notes</cite>
     </figcaption>
 </figure>
 {% endset %}
@@ -314,3 +303,4 @@ To edit settings, press <kbd><kbd>ctrl</kbd> + <kbd>,</kbd></kbd>
 <samp>This text is meant to be treated as sample output from a computer program.</samp>
 {% endset %}
 {% partial 'example' content=content %}
+</div>

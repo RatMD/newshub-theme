@@ -8,26 +8,32 @@
     margin-bottom: $spacer * 2;
     display: flex;
     align-items: center;
-    justify-content: center; 
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: .75rem;
 
     .pagination-label {
-        color: var(--#{$prefix}gray-600);
+        color: var(--#{$prefix}secondary-color);
         margin-right: $spacer;
         padding-right: $spacer;
-        border-right: 1px solid var(--#{$prefix}gray-600);
+        border-right: 1px solid var(--#{$prefix}border-color);
     }
 
     .pagination {
         margin: 0;
+        flex-wrap: wrap;
 
         .page-item {
             .page-link {
-                color: var(--#{$prefix}primary);
+                color: var(--#{$prefix}link-color);
                 border: 0;
                 position: relative;
-                box-shadow: none !important;
                 font-weight: 600;
-                background-color: transparent !important;
+                background-color: transparent;
+
+                &:focus-visible {
+                    outline: 2px solid var(--bs-primary);
+                }
 
                 &::after {
                     left: 2px;
@@ -44,11 +50,11 @@
 
             &.active > .page-link {
                 cursor: default;
-                color: var(--#{$prefix}secondary);
+                color: var(--#{$prefix}body-color);
                 background-color: transparent;
 
                 &::after {
-                    background-color: var(--#{$prefix}secondary);
+                    background-color: var(--#{$prefix}primary);
                 }
             }
         }

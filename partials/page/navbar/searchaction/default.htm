@@ -1,4 +1,3 @@
-
 <div class="navbar-action action-search">
     <button type="button" class="navbar-action-button" data-bs-toggle="modal" data-bs-target="#searchModal">
         {% partial 'icons/bootstrap/search' %}
@@ -11,7 +10,7 @@
         <div class="modal-content">
             <div class="modal-body">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'newshub.alt.close'|trans }}"></button>
-                <form method="POST" action="https://themes.rat.md/newshub/magazine/search">
+                <form method="GET" action="{{ 'blog/search'|page({page: null}) }}">
                     <div class="form-floating form-control-icon-group">
                         <input id="searchModalInput" type="search" name="search" value="" class="form-control"
                             placeholder="{{ 'newshub.site.search.search_for_placeholder'|trans }}">

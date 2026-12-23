@@ -1,65 +1,40 @@
-<div class="rainlab-forum">
-    <table class="forum-table">
-        {% for channel in channels %}
-            <tr class="root-channel">
-                <th colspan="2">{{ channel.title }}</th>
-                <th class="counter-column">{{ 'newshub.forum.table.topics'|trans }}</th>
-                <th class="counter-column">{{ 'newshub.forum.table.posts'|trans }}</th>
-                <th class="activity-column">{{ 'newshub.forum.table.recent'|trans }}</th>
-            </tr>
-
-            {% if channel.relations.children %}
-                {% for channel in channel.children %}
-                    <tr class="forum-channel">
-                        <td class="indicator-column">
-                            <div class="topic-indicator {{ channel.hasNew ? 'has-new' }}"></div>
-                        </td>
-                        <td>
-                            <h2 class="h6"><a href="{{ channel.url }}">{{ channel.title }}</a></h2>
-                            <p>{{ channel.description }}</p>
-
-                            {% if channel.children|length %}
-                                <div class="forum-subchannel">
-                                    <ul>
-                                        <li><span>{{ 'newshub.forum.table.subforum'|trans }}</span></li>
-                                        {% for channel in channel.children %}
-                                            <li>
-                                                <a href="{{ channel.url }}" title="{{ channel.description }}">
-                                                    {{ channel.title }}
-                                                </a>
-                                            </li>
-                                        {% endfor %}
-                                    </ul>
-                                </div>
-                            {% endif %}
-                        </td>
-                        <td class="counter-column">
-                            <p>{{ channel.count_topics }}</p>
-                        </td>
-                        <td class="counter-column">
-                            <p>{{ channel.count_posts }}</p>
-                        </td>
-                        <td class="activity-column">
-                            {% if channel.first_topic %}
-                                <p>
-                                    <a href="{{ channel.first_topic.url }}?page=last#post-{{ channel.first_topic.last_post_id }}">
-                                        {{ channel.first_topic.subject }}
-                                    </a>
-                                    <small>
-                                        {% partial __SELF__ ~ "::timestamp" date=channel.first_topic.last_post_at %}
-                                    </small>
-                                </p>
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% endfor %}
-
+<div class="forum-groups">
+    {% for group in channels %}
+        <section class="forum-group">
+            <h2>{{ group.title }}</h2>
+            {% for channel in group.children %}
+                <article class="forum-entry">
+                    <div class="forum-icon{{ channel.hasNew ? ' has-new' : '' }}" aria-hidden="true">
+                        {% partial 'icons/bootstrap/chat-left-text' size=22 %}
+                    </div>
+                    <div class="forum-description">
+                        <h3><a href="{{ channel.url }}">{{ channel.title }}</a></h3>
+                        {% if channel.description %}<p>{{ channel.description }}</p>{% endif %}
+                        {% if channel.children|length %}
+                            <ul aria-label="{{ 'newshub.forum.table.subforum'|trans }}">
+                                {% for child in channel.children %}
+                                    <li><a href="{{ child.url }}" title="{{ child.description }}">{{ child.title }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                    <dl class="forum-stats">
+                        <div><dt>{{ 'newshub.forum.table.topics'|trans }}</dt><dd>{{ channel.count_topics }}</dd></div>
+                        <div><dt>{{ 'newshub.forum.table.posts'|trans }}</dt><dd>{{ channel.count_posts }}</dd></div>
+                    </dl>
+                    {% if channel.first_topic %}
+                        <div class="forum-recent">
+                            <small>{{ 'newshub.forum.table.recent'|trans }}</small>
+                            <a href="{{ channel.first_topic.url }}?page=last#post-{{ channel.first_topic.last_post_id }}">{{ channel.first_topic.subject }}</a>
+                            <small>{% partial __SELF__ ~ "::timestamp" date=channel.first_topic.last_post_at %}</small>
+                        </div>
+                    {% endif %}
+                </article>
             {% else %}
-                <tr>
-                    <td colspan="100"><p>{{ 'newshub.forum.table.empty'|trans }}</p></td>
-                </tr>
-            {% endif %}
-
-        {% endfor %}
-    </table>
+                <p class="p-4 mb-0">{{ 'newshub.forum.table.empty'|trans }}</p>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p>{{ 'newshub.forum.table.empty'|trans }}</p>
+    {% endfor %}
 </div>

@@ -1,0 +1,280 @@
+.page-features {
+    --nh-ink: #484ac3;
+    --nh-tint: color-mix(in srgb, var(--bs-body-bg), var(--bs-primary) 8%);
+    --nh-space: clamp(3rem, 6vw, 6rem);
+
+    .nh-intro, .nh-overview, .nh-toolkit {
+        padding-block: var(--nh-space);
+        overflow-wrap: anywhere;
+
+        h2 {
+            font-size: clamp(2.2rem, 3.2vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -.025em;
+        }
+
+        a:not(.btn) {
+            color: var(--nh-ink);
+            font-weight: 700;
+            text-underline-offset: .25em;
+        }
+    }
+
+    .nh-actions, .nh-more {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .nh-intro-grid, .nh-toolkit .container {
+        display: grid;
+        gap: 3rem;
+        align-items: center;
+
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+            gap: 5%;
+        }
+    }
+
+    .nh-intro {
+        background: radial-gradient(ellipse at 82% 55%, var(--nh-tint), transparent 65%), var(--bs-tertiary-bg);
+
+        h1 {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0 1.25rem;
+            font-size: clamp(3.4rem, 7.6vw, 7rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -.05em;
+
+            span {
+                font: 700 .9rem/1.2 var(--bs-body-font-family);
+                letter-spacing: normal;
+                color: var(--nh-ink);
+                background: var(--nh-tint);
+                padding: .35rem .7rem;
+                border-radius: 2rem;
+            }
+        }
+
+        .lead {
+            max-width: 47ch;
+            font-size: clamp(1.13rem, 1.5vw, 1.35rem);
+            line-height: 1.6;
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            gap: .75rem;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            padding: .85rem 1.2rem;
+
+            @include media-breakpoint-down(sm) { width: 100%; }
+        }
+
+        .btn-outline-secondary {
+            --bs-btn-color: var(--bs-body-color);
+            --bs-btn-border-color: var(--bs-secondary-color);
+            --bs-btn-hover-bg: var(--bs-body-color);
+            --bs-btn-hover-color: var(--bs-body-bg);
+        }
+    }
+
+    .nh-brand {
+        display: flex;
+        gap: .75rem;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .nh-preview {
+        --paper: #fff;
+        --print: #19202c;
+        --accent: #4746ab;
+        --wash: #eef0f6;
+        container-type: inline-size;
+        width: 100%;
+        max-width: 42rem;
+        margin-inline: auto;
+        padding: clamp(.85rem, 1.7vw, 1.6rem);
+        border-radius: 1rem;
+        background: var(--paper);
+        color: var(--print);
+        box-shadow: 0 1.6rem 3.5rem -1rem rgba(22, 27, 62, .23), 0 0 0 1px rgba(100, 105, 145, .18);
+
+        &:has(input:checked) {
+            --paper: #191c24;
+            --print: #f0f3f9;
+            --accent: #b7b9ff;
+            --wash: #333847;
+        }
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+        span {
+            font-size: clamp(.625rem, 2cqi, .78rem);
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-weight: 800;
+        }
+
+        strong { font-family: $font-family-special; }
+    }
+
+    .nh-preview-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3cqi;
+        font-size: clamp(1rem, 4cqi, 1.55rem);
+    }
+
+    .nh-preview-switch {
+        display: flex;
+        padding: 3px;
+        border-radius: 2rem;
+        background: var(--wash);
+        cursor: pointer;
+
+        svg { box-sizing: content-box; padding: 8px; border-radius: 50%; }
+        input:not(:checked) + svg, input:checked ~ svg:last-child {
+            background: var(--paper);
+            color: var(--accent);
+            box-shadow: 0 1px 5px #0002;
+        }
+        &:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+    }
+
+    .nh-cover {
+        position: relative;
+        aspect-ratio: 2;
+        border-radius: .55rem;
+        overflow: hidden;
+        color: white;
+
+        img { position: absolute; inset: 0; }
+        > div {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: flex-end;
+            flex-direction: column;
+            padding: 5%;
+            background: linear-gradient(transparent 25%, rgba(12, 14, 33, .92));
+        }
+
+        strong {
+            margin-top: .2em;
+            max-width: 17ch;
+            font-size: 6.5cqi;
+            line-height: 1.04;
+        }
+    }
+
+    .nh-teasers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4cqi;
+        margin-top: 4cqi;
+        > div { display: flex; gap: 2.5cqi; align-items: center; }
+        img { width: 14cqi; height: 12cqi; border-radius: .35rem; }
+        span { display: block; color: var(--accent); }
+        strong { display: block; font-size: clamp(.95rem, 3.35cqi, 1.35rem); line-height: 1.15; }
+        @container (width < 380px) {
+            img { display: none; }
+        }
+    }
+
+    .nh-feature-grid {
+        display: grid;
+        gap: 1.5rem;
+        margin-block: 2rem;
+        @include media-breakpoint-up(md) { grid-template-columns: repeat(2, 1fr); }
+        @include media-breakpoint-up(lg) { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .nh-feature {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: clamp(1.25rem, 2.2vw, 2rem);
+        border: 1px solid var(--bs-border-color);
+        border-radius: .85rem;
+
+        h3 { font-weight: 700; font-size: 1.65rem; }
+        p { line-height: 1.65; margin-bottom: 1.5rem; }
+        .btn {
+            --bs-btn-color: var(--nh-ink);
+            --bs-btn-hover-color: var(--nh-ink);
+            --bs-btn-active-color: var(--nh-ink);
+            --bs-btn-font-weight: 700;
+            --bs-btn-border-radius: .45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            margin-top: auto;
+            padding: .6rem .85rem;
+            max-width: 100%;
+            svg { flex-shrink: 0; }
+            &:focus-visible { outline: 2px solid var(--nh-ink); outline-offset: 2px; }
+        }
+
+        &:is(:hover, :focus-within) .btn { background-color: var(--nh-tint); }
+        @media (prefers-reduced-motion: no-preference) {
+            .btn svg { transition: transform .2s ease; }
+            &:is(:hover, :focus-within) .btn svg { transform: translateX(.25rem); }
+        }
+    }
+
+    .nh-feature-icon {
+        display: grid;
+        place-items: center;
+        width: 3.15rem;
+        height: 3.15rem;
+        border-radius: .75rem;
+        margin-bottom: 1.25rem;
+        background: var(--nh-tint);
+        color: var(--nh-ink);
+    }
+
+    .nh-more {
+        column-gap: 1.75rem;
+        h3 { margin: 0 auto 0 0; font-size: 1.4rem; }
+    }
+
+    .nh-more a, .nh-toolkit a {
+        text-decoration: none;
+        background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+        &:is(:hover, :focus-visible) { background-size: 100% 2px; }
+        @media (prefers-reduced-motion: no-preference) {
+            transition: background-size .3s ease;
+        }
+    }
+
+    .nh-toolkit { background: var(--bs-tertiary-bg); }
+    .nh-example {
+        display: flex;
+        align-items: center;
+        padding: 1.5rem;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        background: #20233a;
+        border-radius: .6rem;
+        svg { flex-shrink: 0; color: #89e0c3; }
+        code { color: #f0efff; }
+    }
+}
+
+@include color-mode(dark) {
+    .page-features { --nh-ink: #b5b6ff; }
+}

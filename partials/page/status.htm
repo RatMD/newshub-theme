@@ -1,0 +1,20 @@
+{% set key = 'newshub.page.' ~ message ~ '.' %}
+{% set maintenance = code == '503' %}
+<section class="status-scene status-{{ code }}">
+    <div class="container">
+        <div class="status-number" aria-hidden="true">
+            {% for digit in code|split('') %}<span>{{ digit }}</span>{% endfor %}
+            <div class="status-stamp">{% partial ('icons/bootstrap/' ~ icon) size=40 %}</div>
+        </div>
+        <h1><span class="visually-hidden">{{ code }} – </span>{{ (key ~ 'subtitle')|trans }}</h1>
+        <p>{{ (key ~ (maintenance ? 'description' : 'comment'))|trans }}</p>
+        <a class="btn status-action" href="{{ maintenance ? reloadUrl : ('home'|page) }}">
+            {% if maintenance %}
+                {% partial 'icons/bootstrap/arrow-clockwise' size=20 %}
+            {% else %}
+                {% partial 'icons/bootstrap/house-door' size=19 %}
+            {% endif %}
+            {{ (key ~ 'button')|trans }}
+        </a>
+    </div>
+</section>

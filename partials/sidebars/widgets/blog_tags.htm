@@ -1,15 +1,14 @@
 ##
 ==
 <?
-function onEnd()
+function onEnd(): void
 {
     $config = $this['config'];
-    $limit = is_numeric($config['number'])? intval($config['number']): 5;
-    $showCount = $config['counter'] === '1';
-    $showPromoted = $config['promoted'] === '1';
+    $limit = max(1, (int) ($config['number'] ?? 5));
+    $showPromoted = !empty($config['promoted']);
 
     // Main Tags Query
-    $tags = RatMD\BlogHub\Models\Tag::withCount('posts')
+    $tags = RatMD\BlogHub\Models\Tag::withCount(['posts' => fn ($query) => $query->isPublished()])
         ->orderBy('posts_count', 'DESC')
         ->limit($limit);
     if ($showPromoted) {

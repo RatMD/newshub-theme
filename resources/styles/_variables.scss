@@ -50,7 +50,7 @@ $grays: (
 //----------------------------------------
 //  Theme Colors
 //----------------------------------------
-$primary:                                   #6A6CF7;
+$primary:                                   #6062E5;
 $secondary:                                 #6c757d;
 $success:                                   #198754;
 $info:                                      #0dcaf0;
@@ -99,11 +99,11 @@ $spacers: (
 //----------------------------------------
 //  Border Radius
 //----------------------------------------
-$border-radius:                             3px;
-$border-radius-sm:                          2px;
-$border-radius-lg:                          5px;
-$border-radius-xl:                          8px;
-$border-radius-2xl:                         15px;
+$border-radius:                             .5rem;
+$border-radius-sm:                          .375rem;
+$border-radius-lg:                          .75rem;
+$border-radius-xl:                          1rem;
+$border-radius-2xl:                         1.25rem;
 $border-radius-pill:                        50rem;
 
 
@@ -182,7 +182,7 @@ $font-sizes: (
 // ----------------------------------------
 //  Badge Variables
 // ----------------------------------------
-$badge-border-radius:                       0;
+$badge-border-radius:                       $border-radius-sm;
 
 
 // ----------------------------------------
@@ -231,7 +231,7 @@ $social-networks: (
 // ----------------------------------------
 //  Alert Variables
 // ----------------------------------------
-$alert-border-radius:                       .375rem;
+$alert-border-radius:                       $border-radius-lg;
 
 
 // ----------------------------------------
@@ -249,18 +249,44 @@ $callout-dismissible-padding-r:             $callout-padding-x * 3;
 
 
 // ----------------------------------------
-//  Dropdown Variables
+//  Bootstrap component defaults
 // ----------------------------------------
-$dropdown-border-width: 0;
-$dropdown-border-color: transparent;
-$dropdown-border-radius: 0;
-$dropdown-inner-border-radius: 0;
+$component-active-bg:                       shade-color($primary, 16%);
+$focus-ring-width:                          .2rem;
+$focus-ring-opacity:                        .2;
+$input-bg:                                  var(--bs-tertiary-bg);
+$input-focus-bg:                            var(--bs-body-bg);
+$input-focus-border-color:                  var(--bs-primary);
+$btn-font-weight:                           600;
 
+$card-border-radius:                        $border-radius-lg;
+$card-border-color:                         var(--bs-border-color);
+$card-cap-bg:                               var(--bs-tertiary-bg);
+$card-spacer-x:                             1.25rem;
+$card-spacer-y:                             1.25rem;
+$accordion-border-radius:                   $border-radius-lg;
+$accordion-button-active-bg:                rgba(var(--bs-primary-rgb), .08);
+$list-group-item-padding-y:                 .75rem;
+$list-group-hover-bg:                       rgba(var(--bs-primary-rgb), .08);
+$table-cell-padding-y:                      .75rem;
+$table-cell-padding-x:                      .875rem;
+$progress-height:                           .75rem;
+$progress-border-radius:                    $border-radius-pill;
 
-// ----------------------------------------
-//  Modal Variables
-// ----------------------------------------
-$modal-content-border-color: transparent;
-$modal-content-border-width: 0;
-$modal-content-border-radius: 0;
-$modal-content-inner-border-radius: 0;
+$dropdown-border-color:                     var(--bs-border-color);
+$dropdown-border-radius:                    $border-radius-lg;
+$dropdown-padding-x:                        .375rem;
+$dropdown-padding-y:                        .375rem;
+$dropdown-item-padding-y:                   .5rem;
+$dropdown-link-hover-bg:                    $list-group-hover-bg;
+$modal-content-border-color:                var(--bs-border-color);
+$modal-content-border-radius:               $border-radius-xl;
+$modal-inner-padding:                       1.5rem;
+$popover-border-color:                      var(--bs-border-color);
+$toast-border-color:                        var(--bs-border-color);
+$toast-border-radius:                       $border-radius-lg;
+$offcanvas-border-color:                    var(--bs-border-color);
+$offcanvas-padding-x:                       1.25rem;
+$offcanvas-padding-y:                       1.25rem;
+$nh-overlay-shadow:                         0 .75rem 2rem rgba(17, 24, 45, .12);
+$toast-box-shadow:                          $nh-overlay-shadow;

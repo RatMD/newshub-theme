@@ -10,7 +10,7 @@
     ],
     "private": true,
     "type": "module",
-    "homepage": "https://rat.md/projetcs/newshub-theme",
+    "homepage": "https://docs.rat.md/newshub-theme/",
     "license": "MIT",
     "author": "Sam <sam@rat.md> (https://rat.md)",
     "bugs": {
@@ -23,6 +23,10 @@
     },
     "main": "resources/js/theme.js",
     "scripts": {
+        "docs:typecheck": "vue-tsc --noEmit -p .vitepress/tsconfig.json",
+        "docs:dev": "vitepress dev",
+        "docs:build": "vitepress build",
+        "docs:preview": "vitepress preview",
         "dev": "vite dev --host --cors",
         "build": "vite build",
         "typecheck": "tsc --noEmit",
@@ -40,12 +44,19 @@
         "embla-carousel-fade": "^8.6.0"
     },
     "devDependencies": {
+        "@rat.md/fur": "^0.2.1",
+        "@rat.md/vitepress-theme": "^0.2.1",
+        "@tabler/icons-vue": "^3.59.0",
         "@types/node": "^24.19.5",
         "laravel-vite-plugin": "^3.2.2",
         "sass": "^1.109.0",
         "sass-embedded": "^1.109.0",
         "tslib": "^2.9.1",
         "typescript": "^5.9.3",
-        "vite": "^8.4.5"
+        "vite": "^8.4.5",
+        "vitepress": "^2.0.0-alpha.21",
+        "vue": "^3.5.48",
+        "vue-tsc": "^3.3.14",
+        "yaml": "^2.9.1"
     }
 }

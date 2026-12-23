@@ -1,0 +1,20 @@
+@import 'tailwindcss/utilities.css' source(none);
+@reference 'tailwindcss/theme.css';
+@source './components';
+
+html:root {
+    --color-primary: #ff994f;
+    --color-primary-hover: #ffb176;
+    --color-rat-teal: var(--color-primary);
+    --rat-teal: var(--color-primary);
+    --vp-c-brand-1: #a63e0e;
+    --vp-c-brand-2: #94360c;
+    --vp-c-brand-3: #b9470f;
+    --vp-c-brand-soft: #ff994f20;
+}
+
+html:root.dark {
+    --vp-c-brand-1: #ffac70;
+    --vp-c-brand-2: #ffc499;
+    --vp-c-brand-3: #ff994f;
+}

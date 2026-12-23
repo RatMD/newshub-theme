@@ -1,4 +1,4 @@
-<div class="mx-auto col-12 col-md-8 col-lg-6">
+<div class="mx-auto col-12">
     {% if __SELF__.hasToken or user %}
         <form method="post" data-request="{{ __SELF__ }}::{{ __SELF__.hasInvite ? 'onConfirmPassword' : (__SELF__.hasToken ? 'onResetPassword' : 'onChangePassword') }}" data-request-flash>
             <input type="hidden" name="redirect" value="{{ 'account'|page({code: null}) }}?tab=login">

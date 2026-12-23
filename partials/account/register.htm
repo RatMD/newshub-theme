@@ -1,4 +1,3 @@
-
 {% if awaitingActivation or awaitingApproval %}
     <p>{{ (awaitingActivation ? 'newshub.site.user.awaiting_activation' : 'newshub.site.user.awaiting_approval')|trans }}</p>
 {% elseif canRegister %}
@@ -9,13 +8,15 @@
                 placeholder="{{ 'newshub.site.user.email_placeholder'|trans }}" autocomplete="email" required />
         </div>
 
-        <div class="form-group">
-            <label for="accountRegisterName">{{ 'newshub.site.user.first_name'|trans }}</label>
-            <input id="accountRegisterName" type="text" name="first_name" class="form-control" autocomplete="given-name" required />
-        </div>
-        <div class="form-group">
-            <label for="accountRegisterLastName">{{ 'newshub.site.user.last_name'|trans }}</label>
-            <input id="accountRegisterLastName" type="text" name="last_name" class="form-control" autocomplete="family-name" />
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label for="accountRegisterName">{{ 'newshub.site.user.first_name'|trans }}</label>
+                <input id="accountRegisterName" type="text" name="first_name" class="form-control" autocomplete="given-name" required />
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="accountRegisterLastName">{{ 'newshub.site.user.last_name'|trans }}</label>
+                <input id="accountRegisterLastName" type="text" name="last_name" class="form-control" autocomplete="family-name" />
+            </div>
         </div>
 
         <div class="form-group">

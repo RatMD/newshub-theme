@@ -34,11 +34,10 @@ function onEnd()
 }
 ?>
 ==
-<section class="section section-with-sidebar section-posts py-6">
+{% partial 'blog/components/archive-header' kind='category' heading=('newshub.archive.category_archive'|trans ~ ': ' ~ category.name) %}
+<section class="section section-with-sidebar section-posts py-5 py-lg-6">
     <div class="container">
         <div class="main-area">
-            <h1 class="mb-5">{{ 'newshub.archive.category_archive'|trans }}: {{ category.name }}</h1>
-
             {% if posts|length > 0 %}
                 {% partial 'blog/sections/posts-list'
                     posts=posts
@@ -51,10 +50,6 @@ function onEnd()
             {% endif %}
         </div>
 
-        {% if this.theme.sidebar_archive is defined and this.theme.sidebar_archive|length > 0 %}
-            <div class="sidebar-area">
-                {% partial 'sidebars/archive' %}
-            </div>
-        {% endif %}
+        {% partial 'sidebars/listing' area='archive' %}
     </div>
 </section>

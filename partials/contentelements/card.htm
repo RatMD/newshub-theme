@@ -43,7 +43,7 @@
 {% endif %}
     <div{% if id|length > 0 %} id="{{ id }}"{% endif %} class="{{ classNames|trim }}">
         {% if config.image and config.image|length > 0 %}
-            <img src="{{ config.image|media }}" class="card-img-top" alt="{{ title }}" />
+            <img src="{{ config.image starts with 'theme:' ? (config.image|slice(6)|theme) : (config.image|media) }}" class="card-img-top" alt="{{ title }}" />
         {% endif %}
 
         <div class="card-body">

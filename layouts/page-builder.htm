@@ -89,7 +89,7 @@ function onStart() {
 ?>
 ==
 <!DOCTYPE html>
-<html lang="{{ currentLocale }}" class="no-js" data-bs-theme="{{ (this.theme.enable_dark_scheme ?? true) and this.theme.dark_scheme ? 'dark' : 'light' }}">
+<html lang="{{ currentLocale }}" class="no-js" data-bs-theme="{{ (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) and this.theme.dark_scheme ? 'dark' : 'light' }}">
 <head>
     {% component 'cookiesConfig' %}
     {% partial 'page/_meta' %}
@@ -135,7 +135,11 @@ function onStart() {
         tab="theme.ratmd-newshub::lang.builder.tab.page_configuration"
         span="right"}1{/variable}
 
-    <main id="pageContent" class="main">
+    {% set overview = content_elements[0].class_names == 'builder-welcome' %}
+    {% set demo = content_elements[0].details.classes == 'builder-intro' %}
+    {% set widgets = use_container == '1' and show_sidebar == '1' and this.theme.sidebar_page|length %}
+    {% set contents = demo and use_container == '1' and show_sidebar == '1' %}
+    <main id="pageContent" class="main{{ overview or demo ? ' builder-guide' : '' }}">
         <div class="post-single page-single">
             <section class="section section-page">
                 <header class="py-6 bg-light dark:bg-dark">
@@ -143,11 +147,14 @@ function onStart() {
                         <div class="post-header">
                             {% component 'staticBreadcrumbs' skipLast=true %}
                             <h1 class="post-title">{{ page.title | default(this.page.title) }}</h1>
+                            {% if overview %}
+                                <p>18 elements, 16 practical guides and one weekend by the sea.</p>
+                            {% endif %}
                         </div>
                     </div>
                 </header>
 
-                <article class="section py-6{{ use_container == '1' and show_sidebar == '1' ? ' section-with-sidebar' : '' }}">
+                <article class="section py-6{{ widgets or contents ? ' section-with-sidebar' : '' }}">
                     {% if use_container == '1' %}<div class="container">{% endif %}
                         <div id="pageContentMain" class="post-content main-area">
                             {% for element in content_elements %}
@@ -157,11 +164,25 @@ function onStart() {
                                     Content Element "{{ element._group }}" not found
                                 {% endif %}
                             {% endfor %}
+                            {% if overview or demo %}
+                                {% partial 'page/builder-guides' overview=overview %}
+                            {% endif %}
                         </div>
 
-                        {% if use_container == '1' and show_sidebar == '1' %}
+                        {% if widgets or contents %}
                             <aside class="post-aside sidebar-area">
-                                {% partial 'sidebars/page' %}
+                                {% if contents %}
+                                    <nav class="builder-toc" aria-label="On this page">
+                                        <h2>On this page</h2>
+                                        {% for block in content_elements %}
+                                            {% if block._group == 'header' and block.details.id %}
+                                                <a href="#{{ block.details.id }}">{{ block.title.label }}</a>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <a href="{{ 'page-builder'|staticPage }}">All components {% partial 'icons/bootstrap/arrow-right' %}</a>
+                                    </nav>
+                                {% endif %}
+                                {% if widgets %}{% partial 'sidebars/page' %}{% endif %}
                             </aside>
                         {% endif %}
                     {% if use_container == '1' %}</div>{% endif %}
@@ -172,13 +193,12 @@ function onStart() {
 
     <footer id="pageFooter"{% if this.theme.dark_footer %} data-bs-theme="dark"{% endif %} class="footer {{ this.theme.dark_footer ? 'bg-dark dark' : 'bg-light dark:bg-dark' }}">
         {% partial 'page/footer' %}
+        {% if this.theme.to_top_button %}
+            <a href="#top" aria-label="{{ 'newshub.alt.top'|trans }}" class="scroll-to-top" data-handle="scroll-to-top">
+                {% partial 'icons/bootstrap/arrow-up-short' %}
+            </a>
+        {% endif %}
     </footer>
-
-    {% if this.theme.to_top_button %}
-        <a href="#top" class="scroll-to-top" data-handle="scroll-to-top">
-            {% partial 'icons/bootstrap/arrow-up-short' %}
-        </a>
-    {% endif %}
 
     {% set offscreen = placeholder('offscreen') %}
     {{ offscreen | raw }}

@@ -3,6 +3,6 @@
         {{ preview | default(content | raw) }}
     </div>
     <div class="card-body bg-light dark:bg-dark border-top dark:border-gray rounded-bottom">
-        <pre class="mb-0 bg-transparent"><code class="language-html bg-transparent">{{ content | escape }}</code></pre>
+        <pre tabindex="0" role="group" aria-label="{{ 'newshub.alt.code'|trans }}" class="mb-0 bg-transparent"><code class="language-html bg-transparent">{{ content | escape }}</code></pre>
     </div>
 </div>

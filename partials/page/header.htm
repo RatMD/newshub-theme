@@ -14,7 +14,7 @@ code = "meta-menu"
 {% set withMetaMenu = (this.theme.header_style ?? 'condensed') == 'extended' and metaMenu and metaMenu.menuItems and metaMenu.menuItems|length > 0 %}
 {% set withSocialMenu = socialMenu and socialMenu.menuItems and socialMenu.menuItems|length > 0 %}
 {% if (this.theme.header_style ?? 'condensed') == 'extended' and (withMetaMenu or withSocialMenu) %}
-    <nav class="navbar navbar-topbar">
+    <nav aria-label="{{ 'newshub.alt.utility'|trans }}" class="navbar navbar-topbar">
         <div class="container-fluid">
             {% if withMetaMenu %}
                 {{ menu_builder(metaMenu.menuItems, 1, {
@@ -36,10 +36,10 @@ code = "meta-menu"
 {% endif %}
 
 {# Main Navbar #}
-<nav class="navbar navbar-main navbar-expand-lg{{ withMetaMenu ? ' with-meta-menu': '' }}{{ withSocialMenu ? ' with-social-menu': '' }}">
+<nav aria-label="{{ 'newshub.alt.main'|trans }}" class="navbar navbar-main navbar-expand-lg{{ withMetaMenu ? ' with-meta-menu': '' }}{{ withSocialMenu ? ' with-social-menu': '' }}">
         {% set innerClass = '' %}
         {% if (this.theme.header_style ?? 'condensed') == 'condensed' %}
-            {% if this.theme.site_picker_top or ((this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true)) %}
+            {% if this.theme.site_picker_top or ((this.theme.color_switch_top is null or this.theme.color_switch_top) and (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme)) %}
                 {% set innerClass = 'has-actions' %}
             {% endif %}
         {% endif %}
@@ -64,19 +64,20 @@ code = "meta-menu"
         {% if mainMenu and mainMenu.menuItems != null and mainMenu.menuItems|length > 0 %}
             {{ menu_builder(mainMenu.menuItems, 3, {
                 ul_id: 'pageHeaderMainMenu',
-                ul_class: 'navbar-nav-main'
+                ul_class: 'navbar-nav-main',
+                section: this.page.id starts with 'blog-' or this.page.id starts with 'forum-' or this.page.id in ['magazine', 'account-remember'] ? 'newshub-pages' : ''
             }) }}
         {% endif %}
 
         {# Site Picker | Color Picker (Condensed) #}
         {% if (this.theme.header_style ?? 'condensed') == 'condensed' %}
-            {% if this.theme.site_picker_top or ((this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true)) %}
+            {% if this.theme.site_picker_top or ((this.theme.color_switch_top is null or this.theme.color_switch_top) and (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme)) %}
                 <div class="navbar-actions">
                     {% if this.theme.site_picker_top %}
                         {% partial 'page/navbar/localepicker/default' %}
                     {% endif %}
 
-                    {% if (this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true) %}
+                    {% if (this.theme.color_switch_top is null or this.theme.color_switch_top) and (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) %}
                         {% partial 'page/navbar/colorpicker/default' %}
                     {% endif %}
                 </div>
@@ -95,7 +96,7 @@ code = "meta-menu"
         {# Action Toolbar (Extended) #}
         {% if (this.theme.header_style ?? 'condensed') == 'extended' %}
             {% set actions = 0 %}
-            {% if (this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true) %}
+            {% if (this.theme.color_switch_top is null or this.theme.color_switch_top) and (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) %}
                 {% set actions = actions + 1 %}
             {% endif %}
             {% if this.theme.site_picker_top %}
@@ -104,7 +105,7 @@ code = "meta-menu"
             {% if this.theme.search_button %}
                 {% set actions = actions + 1 %}
             {% endif %}
-            {% if this.theme.user_button %}
+            {% if this.theme.user_button and session is not null %}
                 {% set actions = actions + 1 %}
             {% endif %}
 
@@ -113,7 +114,7 @@ code = "meta-menu"
                     {% partial 'page/navbar/localepicker/default' %}
                 {% endif %}
 
-                {% if (this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true) %}
+                {% if (this.theme.color_switch_top is null or this.theme.color_switch_top) and (this.theme.enable_dark_scheme is null or this.theme.enable_dark_scheme) %}
                     {% partial 'page/navbar/colorpicker/default' %}
                 {% endif %}
 
@@ -121,7 +122,7 @@ code = "meta-menu"
                     {% partial 'page/navbar/searchaction/default' %}
                 {% endif %}
 
-                {% if this.theme.user_button %}
+                {% if this.theme.user_button and session is not null %}
                     {% partial 'page/navbar/useraction/default' %}
                 {% endif %}
 
@@ -135,11 +136,8 @@ code = "meta-menu"
 
         {# Navbar Toggler (Condensed & Extended) #}
         <button class="navbar-toggler collapsed" type="button" aria-expanded="false" aria-label="{{ 'newshub.alt.navbar_toggle'|trans }}">
-            <svg class="close-button" viewBox="0 0 100 100" width="40" onclick="this.classList.toggle('active')">
-                <path d="m 70,33 h -40 c 0,0 -8.5,-0.149796 -8.5,8.5 0,8.649796 8.5,8.5 8.5,8.5 h 20 v -20" />
-                <path d="m 70,50 h -40" />
-                <path d="m 30,67 h 40 c 0,0 8.5,0.149796 8.5,-8.5 0,-8.649796 -8.5,-8.5 -8.5,-8.5 h -20 v 20" />
-            </svg>
+            {% partial 'icons/bootstrap/list' size=24 %}
+            {% partial 'icons/bootstrap/x-lg' size=18 %}
         </button>
     </div>
 </nav>

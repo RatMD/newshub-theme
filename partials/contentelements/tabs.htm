@@ -28,7 +28,7 @@
 {% if config.children | length > 0 %}
     <div class="{{ config_classes(group, config)|trim }}">
         <div id="{{ id }}" class="{{ classNames|trim }}">
-            <nav>
+            <div>
                 <div class="nav nav-tabs {{ config.position == 'vertical' ? 'flex-md-column' : 'justify-content-' ~ config.alignment }}" role="tablist">
                     {% for tab in config.children %}
                         {% set tabId = tab.details.id is defined and tab.details.id|length > 0 ? tab.details.id : '' %}
@@ -52,10 +52,7 @@
                                 id="{{ tabId }}"
                                 type="button" 
                                 class="nav-link disabled" 
-                                data-bs-toggle="tab" 
-                                data-bs-target="#{{ paneId }}" 
-                                role="tab" 
-                                aria-controls="{{ paneId }}" 
+                                role="tab"
                                 aria-selected="false"
                                 disabled>{{ tab.title }}</button>
                         {% else %}
@@ -74,7 +71,7 @@
                         {% endif %}
                     {% endfor %}
                 </div>
-            </nav>
+            </div>
 
             <div class="tab-content">
                 {% for tab in config.children %}

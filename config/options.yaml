@@ -136,6 +136,34 @@ tabs:
             comment: theme.ratmd-newshub::lang.option.meta_tags.robots_tag.comment
             default: true
             span: right
+        canonical_tag:
+            tab: theme.ratmd-newshub::lang.option.tabs.meta
+            type: switch
+            label: theme.ratmd-newshub::lang.option.meta_tags.canonical_tag.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.canonical_tag.comment
+            default: true
+            span: auto
+        social_tags:
+            tab: theme.ratmd-newshub::lang.option.tabs.meta
+            type: switch
+            label: theme.ratmd-newshub::lang.option.meta_tags.social_tags.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.social_tags.comment
+            default: true
+            span: auto
+        article_schema:
+            tab: theme.ratmd-newshub::lang.option.tabs.meta
+            type: switch
+            label: theme.ratmd-newshub::lang.option.meta_tags.article_schema.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.article_schema.comment
+            default: true
+            span: auto
+        rss_link:
+            tab: theme.ratmd-newshub::lang.option.tabs.meta
+            type: switch
+            label: theme.ratmd-newshub::lang.option.meta_tags.rss_link.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.rss_link.comment
+            default: true
+            span: auto
         color_scheme_tag:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: switch
@@ -165,6 +193,8 @@ tabs:
         favicon_path:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
+            label: theme.ratmd-newshub::lang.option.meta_tags.favicon_path.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.favicon_path.comment
             default: '/favicon.ico'
             placeholder: '/favicon.ico'
             span: right
@@ -182,6 +212,8 @@ tabs:
         vector_icon_path:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
+            label: theme.ratmd-newshub::lang.option.meta_tags.vector_icon_path.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.vector_icon_path.comment
             default: '/icon.svg'
             placeholder: '/icon.svg'
             span: right
@@ -199,6 +231,8 @@ tabs:
         apple_touch_path:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
+            label: theme.ratmd-newshub::lang.option.meta_tags.apple_touch_path.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.apple_touch_path.comment
             default: '/apple-touch-icon.png'
             placeholder: '/apple-touch-icon.png'
             span: right
@@ -216,6 +250,8 @@ tabs:
         manifest_path:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
+            label: theme.ratmd-newshub::lang.option.meta_tags.manifest_path.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.manifest_path.comment
             default: '/webmanifest.manifest'
             placeholder: '/webmanifest.manifest'
             span: right
@@ -262,21 +298,25 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
             label: theme.ratmd-newshub::lang.option.meta_tags.google_site_verification.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.google_site_verification.comment
             span: left
         bing_site_verification:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
             label: theme.ratmd-newshub::lang.option.meta_tags.bing_site_verification.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.bing_site_verification.comment
             span: right
         yandex_site_verification:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
             label: theme.ratmd-newshub::lang.option.meta_tags.yandex_site_verification.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.yandex_site_verification.comment
             span: left
         facebook_domain_verification:
             tab: theme.ratmd-newshub::lang.option.tabs.meta
             type: text
             label: theme.ratmd-newshub::lang.option.meta_tags.facebook_domain_verification.label
+            comment: theme.ratmd-newshub::lang.option.meta_tags.facebook_domain_verification.comment
             span: right
 
         __snippets_section:
@@ -288,18 +328,21 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.snippets
             type: codeeditor
             label: theme.ratmd-newshub::lang.option.snippets.snippet_header.label
+            comment: theme.ratmd-newshub::lang.option.snippets.snippet_header.comment
             size: large
             language: html
         snippet_body_start:
             tab: theme.ratmd-newshub::lang.option.tabs.snippets
             type: codeeditor
             label: theme.ratmd-newshub::lang.option.snippets.snippet_body_start.label
+            comment: theme.ratmd-newshub::lang.option.snippets.snippet_body_start.comment
             size: large
             language: html
         snippet_body_end:
             tab: theme.ratmd-newshub::lang.option.tabs.snippets
             type: codeeditor
             label: theme.ratmd-newshub::lang.option.snippets.snippet_body_end.label
+            comment: theme.ratmd-newshub::lang.option.snippets.snippet_body_end.comment
             size: large
             language: html
 
@@ -361,6 +404,7 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.appearance
             type: colorpicker
             label: theme.ratmd-newshub::lang.option.color_primary.label
+            comment: theme.ratmd-newshub::lang.option.color_primary.comment
             allowEmpty: false
             default: '#0d6efd'
             availableColors:
@@ -383,6 +427,7 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.appearance
             type: colorpicker
             label: theme.ratmd-newshub::lang.option.color_secondary.label
+            comment: theme.ratmd-newshub::lang.option.color_secondary.comment
             allowEmpty: false
             default: '#6c757d'
             availableColors:
@@ -405,6 +450,7 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.appearance
             type: colorpicker
             label: theme.ratmd-newshub::lang.option.color_success.label
+            comment: theme.ratmd-newshub::lang.option.color_success.comment
             allowEmpty: false
             default: '#198754'
             availableColors:
@@ -427,6 +473,7 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.appearance
             type: colorpicker
             label: theme.ratmd-newshub::lang.option.color_info.label
+            comment: theme.ratmd-newshub::lang.option.color_info.comment
             allowEmpty: false
             default: '#0dcaf0'
             availableColors:
@@ -449,6 +496,7 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.appearance
             type: colorpicker
             label: theme.ratmd-newshub::lang.option.color_warning.label
+            comment: theme.ratmd-newshub::lang.option.color_warning.comment
             allowEmpty: false
             default: '#ffc107'
             availableColors:
@@ -471,6 +519,7 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.appearance
             type: colorpicker
             label: theme.ratmd-newshub::lang.option.color_danger.label
+            comment: theme.ratmd-newshub::lang.option.color_danger.comment
             allowEmpty: false
             default: '#dc3545'
             availableColors:
@@ -518,7 +567,6 @@ tabs:
             type: balloon-selector
             label: theme.ratmd-newshub::lang.option.header_style.label
             comment: theme.ratmd-newshub::lang.option.header_style.comment
-            commentAbove: theme.ratmd-newshub::lang.option.header_style.commentAbove
             default: condensed
             showSearch: false
             options:
@@ -529,7 +577,6 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.layout
             type: balloon-selector
             label: theme.ratmd-newshub::lang.option.header_position.label
-            commentAbove: theme.ratmd-newshub::lang.option.header_position.commentAbove
             comment: theme.ratmd-newshub::lang.option.header_position.comment
             default: static
             showSearch: false
@@ -658,6 +705,7 @@ tabs:
         hero_slider_number:
             tab: theme.ratmd-newshub::lang.option.tabs.homepage
             type: number
+            min: 1
             label: theme.ratmd-newshub::lang.option.hero_slider_number.label
             comment: theme.ratmd-newshub::lang.option.hero_slider_number.comment
             default: 6
@@ -773,6 +821,12 @@ tabs:
             tab: theme.ratmd-newshub::lang.option.tabs.sidebars
             type: section
             label: theme.ratmd-newshub::lang.option.sections.sidebar
+        default_sidebar_widgets:
+            tab: theme.ratmd-newshub::lang.option.tabs.sidebars
+            type: switch
+            label: theme.ratmd-newshub::lang.option.default_sidebar_widgets.label
+            comment: theme.ratmd-newshub::lang.option.default_sidebar_widgets.comment
+            default: true
         _sidebar:
             tab: theme.ratmd-newshub::lang.option.tabs.sidebars
             type: dropdown

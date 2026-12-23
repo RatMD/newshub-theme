@@ -9,18 +9,15 @@
 <div class="posts-list posts-columns">
     {% for post in posts %}
         <div id="{{ prefix | default('post') }}-{{ post.id }}" class="post">
-            {% if not post.published %}
-                <span class="post-preview">{{ 'newshub.posts.preview'|trans }}</span>
-            {% endif %}
-            {% if post.published_at | date('Y-m-d H:i:s') > 'now' | date('Y-m-d H:i:s') %}
-                <span class="post-pending">{{ 'newshub.posts.pending'|trans }}</span>
-            {% endif %}
-
             <a href="{{ post.url }}" title="{{ post.title }}" class="post-thumbnail{% if post.featured_images and post.featured_images|length > 0 %} post-has-thumbnail{% endif %}{{ this.theme.view_counter? ' with-view-counter': '' }}">
+                {% partial 'blog/components/publication-status' post=post %}
                 {% if post.featured_images and post.featured_images|length > 0 %}
                     <img src="{{ post.featured_images.0.getPath() }}" alt="{{ post.title }}" />
                 {% else %}
-                    <span class="post-no-thumbnail bg-light dark:bg-dark">{{ 'newshub.posts.no_thumbnail'|trans }}</span>
+                    <span class="post-no-thumbnail">
+                        {% partial 'icons/bootstrap/eye-slash' size=28 %}
+                        <span class="visually-hidden">{{ 'newshub.posts.no_thumbnail'|trans }}</span>
+                    </span>
                 {% endif %}
 
                 {% if this.theme.view_counter or this.theme.comment_counter %}
@@ -54,7 +51,7 @@
                     {% if post.user %}
                     <address class="post-author">
                         <span>{{ 'newshub.posts.by_author'|trans }}</span>
-                        <a href="{{ ('magazine/author/' ~ post.user.bloghub.slug) | app }}" rel="author">{{ post.user.bloghub.display }}</a>
+                        <a href="{{ 'blog/author'|page({slug: post.user.bloghub.slug, page: null}) }}" rel="author">{{ post.user.bloghub.display }}</a>
                     </address>
                     {% endif %}
                 </div>

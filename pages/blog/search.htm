@@ -4,13 +4,13 @@ layout = "default"
 title = "Search"
 description = "Magazine - Search"
 meta_title = "Search"
-meta_description = "NewsHub provides an own page to search you Blog / Magazine posts."
+meta_description = "Search the magazine for articles."
 
 [viewBag]
-localeUrl[de] = "/magazin/suche/:search/:page?"
+localeUrl[de] = "/magazin/suche/:page?"
 localeTitle[de] = "Suche"
 localeMeta_title[de] = "Suche"
-localeMeta_description[de] = "NewsHub bietet eine eigene Sichseite für deine Blog / Magazin Beiträge."
+localeMeta_description[de] = "Suche nach Beiträgen im Magazin."
 
 [blogPosts]
 pageNumber = "{{ :page }}"
@@ -31,31 +31,26 @@ function onEnd()
             $this->page->meta_title .= ': ' . $search;
         }
     }
-    $this['searchTerm'] = htmlspecialchars($search);
+    $this['searchTerm'] = (string) $search;
 }
 ?>
 ==
-<section class="section section-with-sidebar section-posts py-6">
+{% partial 'blog/components/archive-header' kind='search' heading=('newshub.archive.search'|trans) %}
+<section class="section section-with-sidebar section-posts py-5 py-lg-6">
     <div class="container">
         <div class="main-area">
-            <h1 class="mb-5">{{ 'newshub.archive.search'|trans }}: {{ searchTerm }}</h1>
-
             {% if posts|length > 0 %}
                 {% partial 'blog/sections/posts-list'
                     posts=posts
                     prefix='search'
                     datetime='short'
                 %}
-                {% partial 'blog/components/pagination' posts=posts %}
+                {% partial 'blog/components/pagination' posts=posts target='blog/search' query=searchTerm %}
             {% else %}
                 {% partial 'blog/components/empty' %}
             {% endif %}
         </div>
 
-        {% if this.theme.sidebar_archive is defined and this.theme.sidebar_archive|length > 0 %}
-            <div class="sidebar-area">
-                {% partial 'sidebars/archive' %}
-            </div>
-        {% endif %}
+        {% partial 'sidebars/listing' area='archive' %}
     </div>
 </section>

@@ -1,19 +1,19 @@
 {% set uniqueId = 'single-post-carousel-' ~ post.id %}
 
-<div id="{{ uniqueId }}" class="carousel slide" data-bs-ride="true">
+<div id="{{ uniqueId }}" class="carousel slide story-slider" data-bs-interval="false">
     <div class="carousel-indicators">
         {% for image in images %}
-            <button type="button" data-bs-target="#{{ uniqueId }}" data-bs-slide-to="{{ loop.index0 }}"{% if loop.first %} class="active" aria-current="true"{% endif %}></button>
+            <button type="button" data-bs-target="#{{ uniqueId }}" aria-label="{{ 'newshub.alt.slide'|trans }} {{ loop.index }}" data-bs-slide-to="{{ loop.index0 }}"{% if loop.first %} class="active" aria-current="true"{% endif %}></button>
         {% endfor %}
     </div>
 
     <div class="carousel-inner">
         {% for image in images %}
             <div class="carousel-item{% if loop.first %} active{% endif %}">
-                <img src="{{ image.getPath() }}" class="d-block w-100" alt="{{ image.title }}" />
+                <img src="{{ image.getPath() }}" class="d-block w-100" alt="{{ image.title|default(post.title ~ ' – ' ~ loop.index) }}" />
 
                 {% if image.title or image.description %}
-                    <div class="carousel-caption d-none d-md-block">
+                    <div class="carousel-caption">
                         {% if image.title %}
                             <div class="fs-3 fw-600">{{ image.title }}</div>
                         {% endif %}

@@ -1,6 +1,6 @@
 {% set uniqueId = 'single-post-gallery-' ~ post.id %}
 
-<div id="{{ uniqueId }}" class="gallery row">
+<div id="{{ uniqueId }}" class="gallery story-grid">
     {% for image in images %}
         {% set caption = '' %}
 
@@ -15,9 +15,9 @@
             {% set caption = caption ~ image.description %}
         {% endif %}
 
-        <a href="{{ image.getPath() }}" class="col-12 col-md-6 col-lg-4" data-handle="lightbox" data-gallery="{{ uniqueId }}" 
-            title="{{ image.title }}"{% if caption %} data-caption="{{ caption }}"{% endif %}>
-            <img src="{{ image.getPath() }}" class="img-fluid" alt="{{ image.title }}" />
+        <a href="{{ image.getPath() }}" data-handle="lightbox" data-gallery="{{ uniqueId }}"
+            aria-label="{{ caption|default('newshub.alt.slide'|trans ~ ' ' ~ loop.index) }}"{% if caption %} data-caption="{{ caption }}"{% endif %}>
+            <img src="{{ image.getPath() }}" loading="{{ loop.first ? 'eager' : 'lazy' }}" alt="{{ image.title }}" />
         </a>
     {% endfor %}
 </div>

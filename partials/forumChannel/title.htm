@@ -1,20 +1,16 @@
-<div class="row">
-
-    <div class="col-md-9">
-        {{ form_open({ method: 'get' })}}
-            <div class="search-box">
-                <input type="text" name="search" class="form-control" placeholder="Search topics" value="{{ input('search')|e }}">
-            </div>
-        {{ form_close() }}
-    </div>
-    <div class="col-md-3 text-right">
-        {% if isGuest %}
-            <p>Log in to Post a new topic</p>
-        {% else %}
-            <a href="{{ topicPage|page }}?channel={{ channel.id }}" class="btn btn-primary btn-block">
-                Post a new topic
-            </a>
-        {% endif %}
-    </div>
-
+<div class="forum-tools">
+    {{ form_open({ method: 'get' }) }}
+        <div class="d-flex gap-2">
+            <input type="search" name="search" class="form-control" placeholder="{{ 'newshub.forum.search'|trans }}"
+                aria-label="{{ 'newshub.forum.search'|trans }}" value="{{ input('search')|e }}">
+            <button type="submit" class="btn btn-primary" aria-label="{{ 'newshub.archive.search'|trans }}">
+                {% partial 'icons/bootstrap/search' %}
+            </button>
+        </div>
+    {{ form_close() }}
+    {% if isGuest %}
+        <a href="{{ 'account'|page({code: null}) }}?tab=login">{{ 'newshub.forum.login'|trans }}</a>
+    {% else %}
+        <a href="{{ topicPage|page }}?channel={{ channel.id }}">{{ 'newshub.forum.new'|trans }}</a>
+    {% endif %}
 </div>

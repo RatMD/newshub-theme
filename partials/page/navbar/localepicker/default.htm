@@ -1,16 +1,9 @@
+{% set hasSites = sitePicker is not null and sitePicker.isEnabled and sitePicker.sites|length > 1 %}
+{% set hasLocales = localePicker is not null and localePicker.locales|length > 1 %}
+{% set position = pickerPosition|default('header') %}
 
-{% set partialFile = null %}
-
-{% if sitePicker is not null and (localePicker is null or (localePicker is not null and this.theme.prefer_sitepicker)) %}
-    {% if sitePicker.isEnabled and sitePicker.sites and sitePicker.sites|length > 1 %}
-        {% set partialFile = 'sitepicker' %}
-    {% endif %}
-{% elseif localePicker is not null %}
-    {% if localePicker.locales|length > 1 %}
-        {% set partialFile = 'localepicker' %}
-    {% endif %}
-{% endif %}
-
-{% if partialFile is not null %}
-    {% partial ('page/navbar/localepicker/' ~ partialFile) %}
+{% if hasSites and (this.theme.prefer_sitepicker or not hasLocales) %}
+    {% partial 'page/navbar/localepicker/sitepicker' pickerPosition=position %}
+{% elseif hasLocales %}
+    {% partial 'page/navbar/localepicker/localepicker' pickerPosition=position %}
 {% endif %}
