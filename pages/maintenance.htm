@@ -64,11 +64,11 @@ function onStart() {
 ?>
 ==
 <!DOCTYPE html>
-<html lang="{{ currentLocale }}" class="no-js">
+<html lang="{{ currentLocale }}" class="no-js" data-bs-theme="{{ (this.theme.enable_dark_scheme ?? true) and this.theme.dark_scheme ? 'dark' : 'light' }}">
 <head>
     {% partial 'page/_meta' %}
 </head>
-<body class="vh-100 theme-{{ this.theme.id }} {{ 'page-' ~ this.page.id }} layout-{{ this.layout.id }} {{ this.theme.enable_dark_scheme and this.theme.dark_scheme ? 'dark' : 'light' }}{{ bodyClasses is defined ? ' ' ~ bodyClasses: '' }}">
+<body class="vh-100 theme-{{ this.theme.id }} {{ 'page-' ~ this.page.id }} layout-{{ this.layout.id }}{{ bodyClasses is defined ? ' ' ~ bodyClasses: '' }}">
     {% partial 'page/_start' %}
 
     <div class="vh-100 d-flex flex-column">

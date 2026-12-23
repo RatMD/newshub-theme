@@ -962,7 +962,7 @@
         }
 
         input[type="checkbox"] {
-            display: none;
+            @include visually-hidden();
 
             &:not(:checked) + span {
                 margin-top: 0;
@@ -970,6 +970,11 @@
             &:checked + span {
                 margin-top: -34px;
             }
+        }
+
+        &:has(input:focus-visible) {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
         }
 
         &:hover span:first-child {

@@ -119,14 +119,18 @@ code = "social-menu"
         </div>
     </section>
 
-    {% if this.theme.color_switch_bottom or this.theme.site_picker_bottom %}
+    {% if (this.theme.enable_dark_scheme ?? true) and this.theme.color_switch_bottom or this.theme.site_picker_bottom %}
         <section class="section section-footer-settings d-flex justify-content-center mt-4 gap-4">
             {% if this.theme.site_picker_bottom %}
                 {% component 'localePicker' %}
             {% endif %}
 
-            {% if this.theme.color_switch_bottom %}
-                {% partial 'colorpicker/default' %}
+            {% if (this.theme.enable_dark_scheme ?? true) and this.theme.color_switch_bottom %}
+                <div class="navbar p-0">
+                    <div class="navbar-actions bg-transparent">
+                        {% partial 'page/navbar/colorpicker/default' %}
+                    </div>
+                </div>
             {% endif %}
         </section>
     {% endif %}

@@ -597,7 +597,7 @@ return [
     "builder.separator.hr.comment" => "Add a colored horizontal rule to the separator",
 
     "builder.slider.label" => "Slider",
-    "builder.slider.comment" => "A slider component using Keen Slider.",
+    "builder.slider.comment" => "A slider component using Embla Carousel.",
     "builder.slider.animation.label" => "Slider Animation",
     "builder.slider.slides.label" => "Number of Slides",
     "builder.slider.slides.comment" => "The number of slides per view.",
@@ -609,8 +609,8 @@ return [
     "builder.slider.autoplay.comment" => "Automatically sliding the items (unless the mouse cursor is over the slider).",
     "builder.slider.autoplay_interval.label" => "Autoplay Interval",
     "builder.slider.autoplay_interval.comment" => "The amount of time to delay between automatically sliding an item.",
-    "builder.slider.interval.label" => "Animation Interval",
-    "builder.slider.interval.comment" => "The animation interval when the user slides to the next or previous slide.",
+    "builder.slider.interval.label" => "Playback Interval (ms)",
+    "builder.slider.interval.comment" => "Delay between automatic slides. Larger values slow down the marquee.",
 
     "builder.tabs.label" => "Tabs",
     "builder.tabs.comment" => "A tabbed-content container.",

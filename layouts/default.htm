@@ -92,15 +92,15 @@ function onStart() {
 ?>
 ==
 <!DOCTYPE html>
-<html lang="{{ currentLocale }}" class="no-js">
+<html lang="{{ currentLocale }}" class="no-js" data-bs-theme="{{ (this.theme.enable_dark_scheme ?? true) and this.theme.dark_scheme ? 'dark' : 'light' }}">
 <head>
     {% component 'cookiesConfig' %}
     {% partial 'page/_meta' %}
 </head>
-<body class="theme-{{ this.theme.id }} {{ 'page-' ~ this.page.id }} layout-{{ this.layout.id }} {{ this.theme.enable_dark_scheme and this.theme.dark_scheme ? 'dark' : 'light' }}{{ bodyClasses is defined ? ' ' ~ bodyClasses: '' }}">
+<body class="theme-{{ this.theme.id }} {{ 'page-' ~ this.page.id }} layout-{{ this.layout.id }}{{ bodyClasses is defined ? ' ' ~ bodyClasses: '' }}">
     {% partial 'page/_start' %}
 
-    <header id="pageHeader" class="header header-{{ this.theme.header_style }} header-{{ this.theme.header_position }} {{ this.theme.dark_header ? 'bg-dark dark' : 'bg-light dark:bg-dark' }}" data-handle="header">
+    <header id="pageHeader"{% if this.theme.dark_header %} data-bs-theme="dark"{% endif %} class="header header-{{ (this.theme.header_style ?? 'condensed') }} header-{{ (this.theme.header_position ?? 'static') }} {{ this.theme.dark_header ? 'bg-dark dark' : 'bg-light dark:bg-dark' }}" data-handle="header">
         {% partial 'page/header' %}
     </header>
 
@@ -108,7 +108,7 @@ function onStart() {
         {% page %}
     </main>
 
-    <footer id="pageFooter" class="footer {{ this.theme.dark_footer ? 'bg-dark dark' : 'bg-light dark:bg-dark' }}">
+    <footer id="pageFooter"{% if this.theme.dark_footer %} data-bs-theme="dark"{% endif %} class="footer {{ this.theme.dark_footer ? 'bg-dark dark' : 'bg-light dark:bg-dark' }}">
         {% partial 'page/footer' %}
     </footer>
 

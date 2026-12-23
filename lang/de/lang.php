@@ -161,6 +161,8 @@ return [
     "option.header_position.static" => "Statisch",
     "option.header_position.sticky" => "Sticky",
     "option.header_position.slide" => "Slide",
+    "option.color_switch_bottom.comment" => "Zeigt den Farbschalter in der Fußzeile an.",
+    "option.site_picker_bottom.comment" => "Zeigt die Sprachauswahl in der Fußzeile an.",
     "option.color_switch.label" => "Farbschema Switch",
     "option.color_switch.comment" => "Zeige einen Farbschema Switch Button im Header an.",
     "option.site_picker.label" => "Seiten Switch",
@@ -597,7 +599,7 @@ return [
     "builder.separator.hr.comment" => "Füge eine farbliche Trennlinie hinzu.",
 
     "builder.slider.label" => "Slider",
-    "builder.slider.comment" => "Ein Sliderelement auf Basis von Keen Slider.",
+    "builder.slider.comment" => "Ein Sliderelement auf Basis von Embla Carousel.",
     "builder.slider.animation.label" => "Slider Animation",
     "builder.slider.slides.label" => "Anzahl der Slides",
     "builder.slider.slides.comment" => "Passe die Anzahl der Slides pro Ansicht an.",
@@ -609,8 +611,8 @@ return [
     "builder.slider.autoplay.comment" => "Spiel die Slider Elemente automatisch ab (außer der Cursor befindet sich über dem Slider).",
     "builder.slider.autoplay_interval.label" => "Interval",
     "builder.slider.autoplay_interval.comment" => "Passe die Dauer zwischen den Slide-Elementen an.",
-    "builder.slider.interval.label" => "Animationsinterval",
-    "builder.slider.interval.comment" => "Der Animationsinvterval der verwendet werden soll, wenn der Nutzer zum nächsten / vorherigen Element slidet.",
+    "builder.slider.interval.label" => "Wiedergabeintervall (ms)",
+    "builder.slider.interval.comment" => "Pause zwischen automatischen Wechseln. Im Laufbandmodus bremsen größere Werte die Bewegung.",
 
     "builder.tabs.label" => "Tabs",
     "builder.tabs.comment" => "A Tab-Unterteilter Inahltscontainer.",

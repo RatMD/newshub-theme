@@ -1,7 +1,14 @@
 {
+  "_rolldown-runtime.min.js": {
+    "file": "js/rolldown-runtime.min.js",
+    "name": "rolldown-runtime"
+  },
   "_vendors.min.js": {
     "file": "js/vendors.min.js",
-    "name": "vendors"
+    "name": "vendors",
+    "imports": [
+      "_rolldown-runtime.min.js"
+    ]
   },
   "resources/theme.ts": {
     "file": "js/newshub.min.js",
@@ -9,6 +16,7 @@
     "src": "resources/theme.ts",
     "isEntry": true,
     "imports": [
+      "_rolldown-runtime.min.js",
       "_vendors.min.js"
     ]
   },

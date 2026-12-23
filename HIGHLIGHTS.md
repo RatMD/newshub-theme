@@ -17,7 +17,7 @@ support.
 - Reworked nearly every content element (accordion, cards, carousel, gallery, slider, tabs, etc.) to a modernized structure.
 - Migrated Sidebar to a widget-based environment across all page types.
 - Massive UI/UX redesigns: dropdowns, search modal, navbar JS rewrite, color palette injection, dark/light scheme improvements.
-- Updated core libraries such as Bootstrap 5.3.0-alpha2, Keen Slider and the bundling system (rollup → esbuild).
+- Updated to Bootstrap 5.3.9, Embla Carousel 8.6 and Vite.
 
 ## v1.2.0
 A feature-rich update centered around an expanded Page Builder, introducing more than 18 Bootstrap

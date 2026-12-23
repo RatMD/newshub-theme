@@ -17,7 +17,7 @@
 {% endif %}
 
 {# Render Content Element #}
-{% set title = config.title.label is defined ? config.title.label : config.title %}
+{% set title = config.title is iterable ? config.title.label|default('') : config.title|default('') %}
 {% set layout = config.title.layout is defined ? config.title.layout : config.layout %}
 
 <div class="{{ config_classes(type, config)|trim }}">

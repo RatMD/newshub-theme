@@ -30,7 +30,7 @@
 
             @include media-breakpoint-up(xl) {
                 flex: 1 1 auto;
-                max-width: auto;
+                min-width: 0;
             }
         }
 

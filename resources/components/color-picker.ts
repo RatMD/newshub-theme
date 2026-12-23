@@ -1,51 +1,35 @@
-import query from '../utilities/query';
 import ready from '../utilities/ready';
 
-/**
- * Invoke Scroll-To-Top Button
- * @param {*} element
- */
-function invokeColorPicker(element)
-{
-    const defaultScheme = window['newshub'].defaultScheme;
+export default async function invokeColorPicker() {
+    await ready();
+    const root = document.documentElement;
+    const controls = document.querySelectorAll<HTMLInputElement>('[data-handle="color-picker"]');
+    const key = 'newshub-color-scheme';
+    const settings = window['newshub'];
+    if (!settings?.enableDarkScheme) return;
 
-    function onLoad() {
-        query('[data-handle="color-picker"]', (el: HTMLInputElement) => {
-            let style = localStorage.getItem('newshub-color-scheme') || defaultScheme;
-            if(style === 'light') {
-                el.checked = false;
-            } else {
-                el.checked = true;
-            }
-        });
+    function apply(mode: string) {
+        const prev = root.dataset.bsTheme;
+        root.dataset.bsTheme = mode;
+        controls.forEach(control => control.checked = mode === 'dark');
+        if (prev !== mode) {
+            document.dispatchEvent(new CustomEvent('newshub:scheme', { detail: { prev, now: mode } }));
+        }
     }
-    onLoad();
 
-    element.addEventListener('change', (event) => {
-        let style = localStorage.getItem('newshub-color-scheme') || defaultScheme;
-        let newStyle = style === 'light'? 'dark': 'light';
-        localStorage.setItem('newshub-color-scheme', newStyle);
-
-        // Set Styling for a smooth change
-        let styling = document.createElement('style');
-        styling.innerText = '*,*::before,*::after{ transition: all 0.25s ease 0ms !important; }';
-        document.head.appendChild(styling);
-
-        // Change Class Names
-        document.body.dataset.bsTheme = newStyle;
-
-        // Remove Styling
-        setTimeout(() => styling.remove(), 500);
-        onLoad();
-
-        // Trigger Event
-        const customEvent = new CustomEvent('newshub:scheme', { detail: { prev: style, now: newStyle } });
-        document.dispatchEvent(customEvent);
+    apply(root.dataset.bsTheme || settings.defaultScheme);
+    controls.forEach(control => control.addEventListener('change', () => {
+        const mode = control.checked ? 'dark' : 'light';
+        apply(mode);
+        try {
+            localStorage.setItem(key, mode);
+        } catch {
+            // The switch still works when storage is disabled.
+        }
+    }));
+    window.addEventListener('storage', event => {
+        if (event.key !== key && event.key !== null) return;
+        const mode = event.newValue;
+        apply(mode === 'light' || mode === 'dark' ? mode : settings.defaultScheme);
     });
 }
-
-// Export Ready Handler
-export default async function () {
-    await ready();
-    query('[data-handle="color-picker"]', invokeColorPicker);
-};

@@ -543,7 +543,7 @@ tabs:
             type: switch
             label: theme.ratmd-newshub::lang.option.color_switch.label
             comment: theme.ratmd-newshub::lang.option.color_switch.comment
-            default: false
+            default: true
             trigger:
                 action: enable
                 field: enable_dark_scheme

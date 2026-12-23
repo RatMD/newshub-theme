@@ -1,6 +1,8 @@
 {
     "newshub.site.plugin_missing": "This feature is currently unavailable.",
     "newshub.alt.avatar": "Avatar",
+    "newshub.alt.slide": "Slide",
+    "newshub.alt.dark_mode": "Dark mode",
     "newshub.alt.carousel_previous": "Previous Slide",
     "newshub.alt.carousel_next": "Next Slide",
     "newshub.alt.close": "Close",

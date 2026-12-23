@@ -10,7 +10,11 @@
             @if $link-shade-percentage != 0 {
                 &:hover,
                 &:focus {
-                    color: if(color-contrast($value) == $color-contrast-light, shade-color($value, $link-shade-percentage), tint-color($value, $link-shade-percentage)) !important;
+                    @if color-contrast($value) == $color-contrast-light {
+                        color: shade-color($value, $link-shade-percentage) !important;
+                    } @else {
+                        color: tint-color($value, $link-shade-percentage) !important;
+                    }
                 }
             }
         }

@@ -11,9 +11,9 @@ code = "meta-menu"
 {% from "page/macros.htm" import menu_builder, social_builder %}
 
 {# TopBar (used on Extended Header Style) #}
-{% set withMetaMenu = this.theme.header_style == 'extended' and metaMenu and metaMenu.menuItems and metaMenu.menuItems|length > 0 %}
+{% set withMetaMenu = (this.theme.header_style ?? 'condensed') == 'extended' and metaMenu and metaMenu.menuItems and metaMenu.menuItems|length > 0 %}
 {% set withSocialMenu = socialMenu and socialMenu.menuItems and socialMenu.menuItems|length > 0 %}
-{% if this.theme.header_style == 'extended' and (withMetaMenu or withSocialMenu) %}
+{% if (this.theme.header_style ?? 'condensed') == 'extended' and (withMetaMenu or withSocialMenu) %}
     <nav class="navbar navbar-topbar">
         <div class="container-fluid">
             {% if withMetaMenu %}
@@ -38,8 +38,8 @@ code = "meta-menu"
 {# Main Navbar #}
 <nav class="navbar navbar-main navbar-expand-lg{{ withMetaMenu ? ' with-meta-menu': '' }}{{ withSocialMenu ? ' with-social-menu': '' }}">
         {% set innerClass = '' %}
-        {% if this.theme.header_style == 'condensed' %}
-            {% if this.theme.site_picker_top or this.theme.color_switch_top %}
+        {% if (this.theme.header_style ?? 'condensed') == 'condensed' %}
+            {% if this.theme.site_picker_top or ((this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true)) %}
                 {% set innerClass = 'has-actions' %}
             {% endif %}
         {% endif %}
@@ -69,14 +69,14 @@ code = "meta-menu"
         {% endif %}
 
         {# Site Picker | Color Picker (Condensed) #}
-        {% if this.theme.header_style == 'condensed' %}
-            {% if this.theme.site_picker_top or (this.theme.color_switch_top and this.theme.enable_dark_scheme) %}
+        {% if (this.theme.header_style ?? 'condensed') == 'condensed' %}
+            {% if this.theme.site_picker_top or ((this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true)) %}
                 <div class="navbar-actions">
                     {% if this.theme.site_picker_top %}
                         {% partial 'page/navbar/localepicker/default' %}
                     {% endif %}
 
-                    {% if this.theme.color_switch_top and this.theme.enable_dark_scheme %}
+                    {% if (this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true) %}
                         {% partial 'page/navbar/colorpicker/default' %}
                     {% endif %}
                 </div>
@@ -84,7 +84,7 @@ code = "meta-menu"
         {% endif %}
 
         {# Social Navigation (Condensed) #}
-        {% if this.theme.header_style == 'condensed' %}
+        {% if (this.theme.header_style ?? 'condensed') == 'condensed' %}
             {% if socialMenu and socialMenu.menuItems and socialMenu.menuItems | length > 0 %}
                 {{ social_builder(socialMenu.menuItems, {
                     ul_class: 'navbar-nav-socials'
@@ -93,9 +93,9 @@ code = "meta-menu"
         {% endif %}
 
         {# Action Toolbar (Extended) #}
-        {% if this.theme.header_style == 'extended' %}
+        {% if (this.theme.header_style ?? 'condensed') == 'extended' %}
             {% set actions = 0 %}
-            {% if this.theme.color_switch_top and this.theme.enable_dark_scheme %}
+            {% if (this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true) %}
                 {% set actions = actions + 1 %}
             {% endif %}
             {% if this.theme.site_picker_top %}
@@ -113,7 +113,7 @@ code = "meta-menu"
                     {% partial 'page/navbar/localepicker/default' %}
                 {% endif %}
 
-                {% if this.theme.color_switch_top %}
+                {% if (this.theme.color_switch_top ?? true) and (this.theme.enable_dark_scheme ?? true) %}
                     {% partial 'page/navbar/colorpicker/default' %}
                 {% endif %}
 

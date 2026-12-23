@@ -32,9 +32,9 @@
 {% endif %}
 
 {# Set Data #}
-{% set title = config.title.label is defined ? config.title.label : config.title %}
+{% set title = config.title is iterable ? config.title.label|default('') : config.title|default('') %}
 {% set layout = config.title.layout is defined ? config.title.layout : config.layout %}
-{% set subtitle = config.subtitle.label is defined ? config.subtitle.label : config.subtitle %}
+{% set subtitle = config.subtitle is iterable ? config.subtitle.label|default('') : config.subtitle|default('') %}
 {% set sublayout = config.subtitle.layout is defined ? config.subtitle.layout : config.sublayout %}
 
 {# Render content Element #}

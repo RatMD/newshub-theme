@@ -1,203 +1,87 @@
-import EmblaCarousel from "embla-carousel";
-import { boolean } from '../utilities/boolean';
-import parseJson from "../utilities/json";
-import query from "../utilities/query";
-import ready from "../utilities/ready";
+import EmblaCarousel, { type EmblaPluginType } from 'embla-carousel';
+import Autoplay from 'embla-carousel-autoplay';
+import AutoScroll from 'embla-carousel-auto-scroll';
+import Fade from 'embla-carousel-fade';
+import ready from '../utilities/ready';
 
-export interface NewsHub_EmblaOptions {
-    /**
-     * Whether the slider moves horizontally or vertically.
-     */
-    axis: 'x' | 'y';
+function mount(root: HTMLElement) {
+    const viewport = root.querySelector<HTMLElement>('.embla__viewport');
+    const track = viewport?.querySelector<HTMLElement>('.embla__container');
+    if (!viewport || !track || !track.childElementCount || root.dataset.ready) return;
 
-    /**
-     * The animation style used between slides.
-     */
-    animation: 'slide' | 'fade' | 'scale';
+    const data = root.dataset;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const effect = reduced ? 'slide' : data.emblaAnimation;
+    const fade = effect === 'zoom' || effect === 'fade';
+    const marquee = effect === 'marquee';
+    const count = fade ? 1 : Math.min(track.childElementCount, Math.max(1, Number(data.emblaAmount) || 1));
+    const gap = Math.max(0, Number(data.emblaSpacing) || 0);
+    const interval = Math.max(0, Number(data.emblaInterval) || 0);
+    const sizes: [number, number, number][] = [
+        [768, count <= 5 ? Math.max(count - 2, 1) : Math.floor(count / 3), 0.5],
+        [1024, count <= 5 ? Math.max(count - 1, 1) : Math.floor(count / 2), 0.75],
+        [1400, count, 1],
+    ];
+    for (const [width, slides, ratio] of sizes) {
+        root.style.setProperty('--slides-' + width, String(slides));
+        root.style.setProperty('--gap-' + width, (slides > 1 ? gap * ratio : 0) + 'px');
+    }
 
-    /**
-     * Whether to enable or disable automatic slide transitions.
-     */
-    autoplay: boolean;
+    const plugins: EmblaPluginType[] = [];
+    const play = { stopOnMouseEnter: true, stopOnInteraction: false, stopOnFocusIn: true };
+    if (fade) plugins.push(Fade());
+    if (marquee) {
+        plugins.push(AutoScroll({ ...play, startDelay: 0, speed: interval ? 1000 / interval : 2 }));
+    } else if (!reduced && data.emblaAutoplay === 'true' && interval > 0) {
+        plugins.push(Autoplay({ ...play, delay: interval }));
+    }
 
-    /**
-     * The duration (in milliseconds) each slide remains visible.
-     * Use 0 or 'marquee' for continuous auto-scrolling.
-     */
-    autoplayInterval: 'marquee' | number;
+    const slider = EmblaCarousel(viewport, {
+        align: 'start',
+        loop: marquee || data.emblaLoop === 'true',
+        watchDrag: !marquee && data.emblaTouch !== 'false',
+        duration: reduced ? 0 : 25,
+    }, plugins);
 
-    /**
-     * Whether autoplay pauses when the mouse hovers over the slider.
-     */
-    autoplayPause: boolean;
+    const prev = root.querySelector<HTMLButtonElement>('[data-embla-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-embla-next]');
+    const dots = root.querySelector<HTMLElement>('.embla__indicators');
+    prev?.addEventListener('click', () => slider.scrollPrev());
+    next?.addEventListener('click', () => slider.scrollNext());
 
-    /**
-     * The duration of the slide transition animation (in seconds).
-     */
-    duration: number;
+    function select() {
+        const index = slider.selectedScrollSnap();
+        if (prev) prev.disabled = !slider.canScrollPrev();
+        if (next) next.disabled = !slider.canScrollNext();
+        dots?.querySelectorAll('button').forEach((dot, i) => {
+            dot.setAttribute('aria-current', String(i === index));
+        });
+        if (effect === 'zoom') {
+            slider.slideNodes().forEach((slide, i) => slide.classList.toggle('is-current', i === index));
+        }
+    }
 
-    /**
-     * The number of slides visible at the same time.
-     */
-    slidesPerView: number;
+    function refresh() {
+        const snaps = slider.scrollSnapList();
+        root.classList.toggle('is-static', snaps.length < 2);
+        if (dots) {
+            dots.replaceChildren(...snaps.map((_, i) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.setAttribute('aria-label', dots.dataset.label + ' ' + (i + 1));
+                button.addEventListener('click', () => slider.scrollTo(i));
+                return button;
+            }));
+        }
+        select();
+    }
 
-    /**
-     * The space between individual slides.
-     */
-    spacing: number;
-
-    /**
-     * Whether to use an infinite loop of slides.
-     */
-    loop: boolean;
-
-    /**
-     * Shows thumbnails as indicators; requires `indicators: true`.
-     */
-    thumbnails: boolean;
-
-    /**
-     * Creates default controls or accepts a selector for custom controls.
-     */
-    controls: boolean | string;
-
-    /**
-     * Creates default indicators or accepts a selector for custom indicators.
-     */
-    indicators: boolean | string;
-
-    /**
-     * Whether to enable or disable touch/drag interaction.
-     */
-    touch: boolean;
+    slider.on('select', select).on('reInit', refresh);
+    refresh();
+    root.dataset.ready = 'true';
 }
 
-export class NewsHub_Embla {
-    /**
-     *
-     */
-    public static defaults: NewsHub_EmblaOptions = {
-        axis: 'x',
-        animation: 'slide',
-        autoplay: false,
-        autoplayInterval: 2_500,
-        autoplayPause: true,
-        duration: 20,
-        slidesPerView: 1,
-        spacing: 10,
-        loop: false,
-        thumbnails: false,
-        controls: false,
-        indicators: false,
-        touch: true,
-    };
-
-    /**
-     * Hold all created instances.
-     */
-    public static instances: Map<HTMLElement, NewsHub_Embla> = new Map;
-
-    /**
-     * Get instance by HTMLElement
-     * @param element
-     */
-    public static getInstance(element: HTMLElement) {
-        if (this.instances.has(element)) {
-            return this.instances.get(element);
-        } else {
-            throw new Error('The passed HTMLElement has not been initialized yet.');
-        }
-    }
-
-    /**
-     * Get or Create an instance
-     * @param element
-     * @param options
-     */
-    static getOrCreateInstance(element: HTMLElement, options: Partial<NewsHub_EmblaOptions> = {}) {
-        if (this.instances.has(element)) {
-            return this.instances.get(element);
-        } else {
-            return new this(element, options);
-        }
-    }
-
-    /**
-     *
-     */
-    public root: HTMLElement;
-
-    /**
-     *
-     */
-    public config: NewsHub_EmblaOptions;
-
-    /**
-     *
-     */
-    public slider: typeof EmblaCarousel;
-
-    /**
-     *
-     * @param element
-     * @param options
-     */
-    constructor(element: HTMLElement, options: Partial<NewsHub_EmblaOptions> = {}) {
-        if (NewsHub_Embla.instances.has(element)) {
-            throw new Error('The passed HTMLElement has already been initialized.');
-        }
-        NewsHub_Embla.instances.set(element, this);
-
-        this.root = element;
-        this.config = Object.assign({}, NewsHub_Embla.defaults, options);
-    }
-}
-
-/**
- *
- */
-export async function invoke() {
+export default async function invokeEmbla() {
     await ready();
-
-    query('[data-embla]').map((el: HTMLElement) => {
-        let config = parseJson((el.dataset.embla || '').trim()) || {};
-
-        for (let [key, defaultValue] of Object.entries(NewsHub_Embla.defaults)) {
-            if (!el.hasAttribute(`data-embla-${key}`)) {
-                continue;
-            }
-
-            let value = el.getAttribute(`data-embla-${key}`) as any;
-
-            // Parse Booleans
-            if (key == 'autoplay' || key == 'autoplayPause' || key == 'loop' || key == 'thumbnails' || key == 'touch') {
-                value = boolean(value, defaultValue);
-            }
-
-            // Parse Booleans / Selectors
-            if (key === 'controls' || key === 'indicators') {
-                value = typeof value == 'string' ? value : boolean(value, defaultValue);
-            }
-
-            // Parse Numbers
-            if (key == 'autoplayInterval' && value === 'marquee') {
-                value = 0;
-            }
-            if (key === 'autoplayInterval' || key === 'duration' || key === 'spacing' || key == 'slidesPerView') {
-                value = parseInt(value);
-            }
-
-            // Parse Options
-            if (key == 'axis') {
-                value = (value||'').toLowerCase() == 'y' ? 'y' : 'x';
-            }
-            if (key == 'animation') {
-                value = ['slide', 'fade', 'scale'].indexOf(value) >= 0 ? value : 'slide';
-            }
-
-            config[key] = value;
-        }
-
-        NewsHub_Embla.getOrCreateInstance(el, config);
-    });
+    document.querySelectorAll<HTMLElement>('[data-embla]').forEach(mount);
 }

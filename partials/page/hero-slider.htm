@@ -31,47 +31,46 @@ function onStart() {
 {% if heroSliderPosts.count > 0 %}
     <div
         id="heroSlider-{{ this.page.id }}"
-        class="keen-slider keen-slider-hero"
-        data-keen-slider
-        data-keen-slider-amount="3"
-        data-keen-slider-autoplay="false"
-        data-keen-slider-interval="300"
-        data-keen-slider-loop="false"
-        data-keen-slider-indicators="{{ this.theme.hero_slider_indicators ? 'true' : 'false' }}"
-        data-keen-slider-controls="{{ this.theme.hero_slider_controls ? 'true' : 'false' }}"
+        class="embla embla--hero"
+        data-embla data-embla-amount="3" data-embla-spacing="30"
     >
-        {% for post in heroSliderPosts %}
-            <div class="keen-slider-slide">
-                <a href="{{ post.url }}" title="{{ post.title }}" class="hero-slide-item">
-                    <div class="slide-image">
-                        {% if post.featured_images and post.featured_images|length > 0 %}
-                            <img src="{{ post.featured_images.0.getPath() }}" alt="{{ post.title }}" />
-                        {% endif %}
-                    </div>
-                    <div class="slide-content">
-                        {% if post.bloghub.meta.simple_title is defined and post.bloghub.meta.simple_subtitle is defined %}
-                            <div class="content-subtitle">{{ post.bloghub.meta.simple_subtitle }}</div>
-                            <div class="content-title">{{ post.bloghub.meta.simple_title }}</div>
-                        {% else %}
-                            <div class="content-title">{{ post.title }}</div>
-                        {% endif %}
-
-                        <div class="content-badges">
-                            {% for tag in post.ratmd_bloghub_tags %}
-                                {% if tag.promote %}
-                                    <span class="badge{% if not tag.color %} bg-primary{% endif %}" {% if tag.color %}style="background-color: {{ tag.color }}"{% endif %}>
-                                        {% if not tag.title %}
-                                            {{ tag.slug | title }}
-                                        {% else %}
-                                            {{ tag.title }}
-                                        {% endif %}
-                                    </span>
+        <div class="embla__viewport">
+            <div class="embla__container">
+                {% for post in heroSliderPosts %}
+                    <div class="embla__slide">
+                        <a href="{{ post.url }}" title="{{ post.title }}" class="hero-slide-item">
+                            <div class="slide-image">
+                                {% if post.featured_images and post.featured_images|length > 0 %}
+                                    <img src="{{ post.featured_images.0.getPath() }}" alt="{{ post.title }}" />
                                 {% endif %}
-                            {% endfor %}
-                        </div>
+                            </div>
+                            <div class="slide-content">
+                                {% if post.bloghub.meta.simple_title is defined and post.bloghub.meta.simple_subtitle is defined %}
+                                    <div class="content-subtitle">{{ post.bloghub.meta.simple_subtitle }}</div>
+                                    <div class="content-title">{{ post.bloghub.meta.simple_title }}</div>
+                                {% else %}
+                                    <div class="content-title">{{ post.title }}</div>
+                                {% endif %}
+
+                                <div class="content-badges">
+                                    {% for tag in post.ratmd_bloghub_tags %}
+                                        {% if tag.promote %}
+                                            <span class="badge{% if not tag.color %} bg-primary{% endif %}" {% if tag.color %}style="background-color: {{ tag.color }}"{% endif %}>
+                                                {% if not tag.title %}
+                                                    {{ tag.slug | title }}
+                                                {% else %}
+                                                    {{ tag.title }}
+                                                {% endif %}
+                                            </span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </a>
                     </div>
-                </a>
+                {% endfor %}
             </div>
-        {% endfor %}
+        </div>
+        {% partial 'page/slider-controls' controls=this.theme.hero_slider_controls indicators=this.theme.hero_slider_indicators %}
     </div>
 {% endif %}

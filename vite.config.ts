@@ -2,15 +2,15 @@ import { join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 
-export default defineConfig(({ command }) => ({
-    root: process.cwd(),
-    publicDir: join(__dirname, 'public'),
+export default defineConfig({
+    root: import.meta.dirname,
+    publicDir: join(import.meta.dirname, 'public'),
     plugins: [
         laravel({
             input: [
                 'resources/theme.ts'
             ],
-            hotFile: join(__dirname, 'assets', '.hot'),
+            hotFile: join(import.meta.dirname, 'assets', '.hot'),
             refresh: true,
         }),
     ],
@@ -19,12 +19,12 @@ export default defineConfig(({ command }) => ({
         sourcemap: true,
         target: 'es2022',
         lib: {
-            entry: resolve(__dirname, 'resources/theme.ts'),
+            entry: resolve(import.meta.dirname, 'resources/theme.ts'),
             name: 'NewsHub',
             formats: ['es'],
             fileName: () => 'js/newshub.min.js',
         },
-        rollupOptions: {
+        rolldownOptions: {
             output: {
                 dir: 'assets',
                 assetFileNames: (assetInfo) => {
@@ -34,14 +34,11 @@ export default defineConfig(({ command }) => ({
                         return 'assets/[name].[ext]';
                     }
                 },
-                chunkFileNames(chunkInfo) {
-                    return 'js/[name].min.js';
+                chunkFileNames: 'js/[name].min.js',
+                entryFileNames: 'js/newshub.min.js',
+                codeSplitting: {
+                    groups: [{ name: 'vendors', test: /[\\/]node_modules[\\/]/ }],
                 },
-                entryFileNames(chunkInfo) {
-                    return 'js/newshub.min.js';
-                },
-                inlineDynamicImports: false,
-                manualChunks: (id) => id.includes('node_modules') ? 'vendors' : null
             },
         },
     },
@@ -49,9 +46,10 @@ export default defineConfig(({ command }) => ({
         preprocessorOptions: {
             scss: {
                 loadPaths: [
-                    resolve(__dirname, 'node_modules'),
-                    resolve(__dirname, 'resources/styles'),
+                    resolve(import.meta.dirname, 'node_modules'),
+                    resolve(import.meta.dirname, 'resources/styles'),
                 ],
+                quietDeps: true,
                 silenceDeprecations: [
                     'abs-percent',
                     'color-4-api',
@@ -67,4 +65,4 @@ export default defineConfig(({ command }) => ({
         host: 'localhost',
         port: 5144
     }
-}));
+});

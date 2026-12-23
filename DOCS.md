@@ -619,7 +619,7 @@ Allows to change the spacing below the separator element using the sizes: defaul
 Allows to set a colorable horizontal rule to the separator.
 
 ### Slider
-Create a new [Keen Slider](https://keen-slider.io/) instance, which is basically similar to the Bootstrap Carousel but since it depends on the [Keen Slider JavaScript library](https://github.com/rcbyr/keen-slider) we could integrate more options more easily without loosing the responsiveness.
+The slider uses [Embla Carousel](https://www.embla-carousel.com/) for responsive image galleries.
 
 #### Available Options
 The following options are available on this content element:
@@ -637,31 +637,28 @@ This input field allows you to add additional class names to the main HTML eleme
 Toggles whether the slider controls - next and previous buttons - should be visible on top of the slider or not.
 
 ##### Show Indicators
-Toggles whether the slider indicators - one indicator per slide - should be visible on top of the slider or not.
+Show one indicator per scroll position below the slider.
 
 ##### Loop Items
 Whether showing the first item after the last (loop the slider items) or use hard stops.
 
 ##### Slider Animation
-Change the desired slider animation effect, you can either use "slide" (the default), "fade" or "zoom".
+Choose slide, fade, zoom or marquee. Fade and zoom show one slide at a time.
+Reduced motion disables automatic playback and animated transitions.
 
 ##### Animation Interval
-Change the default animation interval, which takes effect when the autoplay or the user slides an item using the control or indicator buttons. The Autoplay interval is not used for drag interactions on touchscreen or with the mouse.
+Set the delay between automatic slides in milliseconds. Use zero to disable timed playback.
+In marquee mode, larger intervals slow down continuous scrolling.
 
 ##### Number of Slides
-Allows to change the number of slides shown per view. This option configured the number of slides for desktop devices, tablet and mobile screens are based on this option, with a respective limit to guarantee a good responsive view.
+Set the maximum number of slides visible on large screens. Narrow screens show fewer slides.
 
 ##### Slide Spacing
-Change the spacing between the single slides, when more then one slide is shown per view. This option is - similar to the Number of Slides one - only fully used on desktop devices, tablet and mobile screens scales down the set amount.
+Set the gap between slides in pixels. The gap scales down on smaller screens.
 
 ##### Autoplay
-Toggles whether the slider should autoplay the respective slider items or not. The autoplay gets automatically disabled, when the mouse courser is over the slider element.
-
-##### Use Marquee Autoplay
-Use a continuously slide / scroll effect, which only stops when the cursor is over the slider. This is an additional autoplay style, which disables the touch support on the Javascript injection script.
-
-##### Autoplay Interval
-Change the amount of time to delay between automatically sliding an item.
+Enable timed playback for slide, fade or zoom. Hover over the viewport to pause.
+Marquee scrolls continuously and disables drag interactions.
 
 ##### Touch Support
 Toggles whether the slider should support left/right swipe interactions on touchscreen devices or not.

@@ -126,12 +126,6 @@
             }
         }
 
-        @include media-breakpoint-up(xl) {
-            &.section-with-sidebar .container {
-                max-width: calc(100% - 400px);
-            }
-        }
-
         img {
             width: 100%;
             height: auto;

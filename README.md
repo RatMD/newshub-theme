@@ -91,7 +91,7 @@ See the [NewsHub setup guide](https://docs.rat.md/newshub-theme) for more detail
 - [OctoberCMS](https://octobercms.com/) and [RainLab](https://github.com/rainlab) for the CMS and publishing tools.
 - [Bootstrap](https://getbootstrap.com/) 5.3 and [Bootstrap Icons](https://icons.getbootstrap.com/) for the interface.
 - [Flag Icons](https://flagicons.lipis.dev/) for language and region flags.
-- [Keen Slider](https://keen-slider.io/) and [@rat.md/bs-lightbox](https://ratmd.github.io/bs-lightbox/) for sliders and galleries.
+- [Embla Carousel](https://www.embla-carousel.com/) and [@rat.md/bs-lightbox](https://ratmd.github.io/bs-lightbox/) for sliders and galleries.
 - [Vite](https://vite.dev/), [TypeScript](https://www.typescriptlang.org/) and [Sass](https://sass-lang.com/) for the frontend build.
 
 ## Support

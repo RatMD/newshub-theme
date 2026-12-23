@@ -5,9 +5,9 @@
 <meta charset="UTF-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-{% if this.theme.generator_tag %}<meta name="generator" value="October CMS{{ this.theme.generator_tag_version ? ' v' ~ octoberVersion : '' }}" />{% endif %}
-{% if this.theme.color_scheme_tag %}<meta name="color-scheme" value="{{ this.theme.dark_scheme == '1' ? 'dark light' : 'light dark' }}" />{% endif %}
-{% if this.theme.theme_color_tag %}<meta name="theme-color" value="{{ this.theme.color_primary|trim }}" />{% endif %}
+{% if this.theme.generator_tag %}<meta name="generator" content="October CMS{{ this.theme.generator_tag_version ? ' v' ~ octoberVersion : '' }}" />{% endif %}
+{% if this.theme.color_scheme_tag %}<meta name="color-scheme" content="{{ this.theme.dark_scheme == '1' ? 'dark light' : 'light dark' }}" />{% endif %}
+{% if this.theme.theme_color_tag %}<meta name="theme-color" content="{{ this.theme.color_primary|trim }}" />{% endif %}
 <title>{{ this.page.title }} | {{ this.theme.site_name }}</title>
 
 {# Favicons #}
@@ -147,7 +147,7 @@
 {# Core JavaScripts #}
 <script type="text/javascript">
     document.documentElement.classList.remove('no-js');
-    {% if this.theme.enable_dark_scheme %}
+    {% if (this.theme.enable_dark_scheme ?? true) %}
         window.newshub = {
             enableDarkScheme: true,
             defaultScheme: '{% if this.theme.dark_scheme %}dark{% else %}light{% endif %}'
@@ -159,11 +159,23 @@
         };
     {% endif %}
 
+    const root = document.documentElement;
+    let mode = window.newshub.defaultScheme;
+    if (window.newshub.enableDarkScheme) {
+        try {
+            const saved = localStorage.getItem('newshub-color-scheme');
+            if (saved === 'light' || saved === 'dark') mode = saved;
+        } catch {
+            // Use the configured default when storage is unavailable.
+        }
+    }
+    root.dataset.bsTheme = mode;
+
     {% if this.theme.theme_color_tag and not this.theme.enable_color_palette %}
-        const primaryColor = window.getComputedStyle(document.head).getPropertyValue('--bs-primary');
+        const primaryColor = window.getComputedStyle(document.documentElement).getPropertyValue('--bs-primary');
         const metaTag = document.head.querySelector('meta[name="theme-color"]');
-        if (metaTag && metaTag.getAttribute('value') !== primaryColor) {
-            metaTag.setAttribute('value', primaryColor.trim());
+        if (metaTag && metaTag.getAttribute('content') !== primaryColor) {
+            metaTag.setAttribute('content', primaryColor.trim());
         }
     {% endif %}
 </script>
