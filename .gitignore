@@ -9,6 +9,7 @@ dist/
 /public/*
 public/fonts-manifest.dev.json
 public/hot
+/assets/.hot
 public/storage
 storage/pail
 storybook-static/

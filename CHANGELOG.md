@@ -83,6 +83,7 @@ NewsHub / Changelog
 - Fix: Hide the About breadcrumb on the Small Contact Form page.
 - Fix: Hide unavailable plugin, demo archive and sitemap links in the bundled menus.
 - Fix: Give the 500 preview its own URL and show artwork on slides without a photo.
+- Fix: Include demo images for the Features page, hero slider and Page Builder in every build.
 - Fix: Show the site name on first load and guard forms when plugins are missing.
 - Fix: Register AJAX handlers early and handle missing contact and cookie plugins.
 - Remove: Drop support for October CMS 2 and RainLab.BlogVideoExtension.

@@ -13,7 +13,7 @@ colors and offer readers both light and dark modes.
 Visit [themes.rat.md/newshub](https://themes.rat.md/newshub) for a live demonstration.
 
 - [Source Code](https://github.com/RatMD/newshub-theme)
-- [Documentation](https://docs.rat.md/newshub-theme)
+- [Documentation](https://docs.rat.md/newshub-theme) ([GitHub Pages Mirror](https://ratmd.github.io/newshub-theme/))
 - [Demonstration](https://themes.rat.md/newshub)
 - [OctoberCMS Marketplace](https://octobercms.com/theme/ratmd-newshub)
 

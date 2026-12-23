@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
@@ -6,6 +7,21 @@ export default defineConfig({
     root: import.meta.dirname,
     publicDir: join(import.meta.dirname, 'public'),
     plugins: [
+        {
+            name: 'newshub-demo-images',
+            apply: 'build',
+            buildStart() {
+                for (const image of ['hafenlicht.png', 'gratweg.png', 'blaue-stunde.png']) {
+                    const source = join(import.meta.dirname, 'seeds', 'media', image);
+                    this.addWatchFile(source);
+                    this.emitFile({
+                        type: 'asset',
+                        fileName: `demo/${image}`,
+                        source: readFileSync(source),
+                    });
+                }
+            },
+        },
         laravel({
             input: [
                 'resources/theme.ts'
