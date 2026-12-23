@@ -22,7 +22,7 @@ Disable social previews or article data if another extension already supplies th
 RainLab.Blog serves the RSS feed at `/feed`. Switching off RSS
 discovery removes the head link only. In RainLab.Sitemap create a definition for
 the active theme, add public pages, all posts and categories, then check
-`/sitemap.xml` on the intended domain. Repeat this for a child theme if necessary.
+`/sitemap.xml` on the intended domain. The footer link appears once a non-empty definition exists for the active theme, including a child theme.
 
 ### Paths and tokens
 

@@ -2,7 +2,11 @@
     {{ 'newshub.contact.provided'|trans }} <strong>{{ legacyForm ? 'BlakeJones.MagicForms' : 'JanVince.SmallContactForm' }}</strong>.
     {% if legacyForm %}
         <div>{{ 'newshub.contact.deprecated'|trans }}
-            <a href="{{ 'contact-janvince'|staticPage }}">JanVince.SmallContactForm</a>.
+            {% if hasSmallContactForm %}
+                <a href="{{ 'contact-janvince'|staticPage }}">JanVince.SmallContactForm</a>.
+            {% else %}
+                JanVince.SmallContactForm.
+            {% endif %}
         </div>
     {% endif %}
 </aside>

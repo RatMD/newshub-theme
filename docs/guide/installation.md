@@ -52,6 +52,12 @@ If the parent directory has another name, substitute that name in the command.
 Open **Blog → Posts** and compare the list with `/magazine` in a private window.
 A draft can look perfectly healthy in the editor and still be absent from the magazine.
 
+The sample issue leaves RainLab.Blog’s first post and existing articles alone.
+Unpublish the welcome post if you no longer need it. The importer does not
+create backend accounts. The sample author and tag links appear once a
+published article belongs to author `sam` or carries the tag `demonstration`,
+respectively.
+
 ## Check the installation
 
 Open an article, follow its category and check that the stylesheet and images load.

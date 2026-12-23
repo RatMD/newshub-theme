@@ -2,7 +2,7 @@
 description: "Create a static feature with reusable elements, columns and a gallery."
 ---
 
-# Building a page
+# Getting Started {#building-a-page}
 
 Open RainLab.Pages, create a static page and select the **Page Builder** layout. Give the page a title and URL. Add content elements to the repeater and arrange them in reading order. Save and preview after each group.
 
@@ -11,13 +11,13 @@ publishing task with live examples. Use **On this page** to jump to a variant,
 then follow the links below the examples to continue. The directory also shows
 how **Section** and **Content** work together, covering all 18 elements.
 
-## A weekend guide in five steps
+## A game review in five steps
 
 1. Add a [section](./section.md) and enable its container.
-2. Add a [heading](./header.md) called *A day on the coast*. Set the ID to `coast` so you can link to `#coast`.
-3. Insert a [flexbox container](./flexbox.md) with two columns. Put a text teaser on the left and a route card on the right.
-4. Below the columns, add a [gallery](./gallery.md) and a short [accordion](./accordion.md) for travel questions.
-5. Check the page at phone width, follow the anchor and open a photograph. If you enable the sidebar, check the columns again with less space available.
+2. Add a [heading](./header.md) called *Relay Shift review*. Set the ID to `relay-shift` so you can link to `#relay-shift`.
+3. Insert a [flexbox container](./flexbox.md) with two columns. Put a text teaser on the left and a card with game details on the right.
+4. Below the columns, add a [gallery](./gallery.md) and a short [accordion](./accordion.md) for co-op questions.
+5. Check the page at phone width, follow the anchor and open a screenshot. If you enable the sidebar, check the columns again with less space available.
 
 ## Page configuration
 
@@ -27,26 +27,38 @@ Enable **Use container** to align the content with the page title. **Show sideba
 
 | Control | How to use it |
 | --- | --- |
-| Name | A reminder for editors in the repeater. Use “Saturday timetable” instead of “Block 7”. |
+| Name | A reminder for editors in the repeater. Use “Relay Shift system requirements” instead of “Block 7”. |
 | Title and layout | Enter a visible label and choose its heading level. A hidden layout retains an editor label where supported. |
 | ID and classes | Enter a unique ID without `#` and space-separated CSS classes without dots. |
 | Spacing | Outer before and after add margins. Inner before and after add padding inside the background. |
 
 In the tables, **partial** means a custom editor such as the spacing controls. **Repeater** lets you add and reorder items. A dash indicates no explicit default. Some controls depend on earlier choices.
 
-## Find an element
+## Components {#find-an-element}
 
-Choose a group to compare elements, or open an element directly for a
-worked example and its fields. The tables follow the theme’s editor definitions.
+The **Components** sidebar lists all 18 components by name. Each page includes
+a working example and a field table drawn from the theme's editor definitions.
 
-| Group | Elements |
+| Component | When to use it |
 | --- | --- |
-| [Sections and columns](./layout.md) | [Section](./section.md) · [Flexbox container](./flexbox.md) · [Separator](./separator.md) |
-| [Text and headings](./writing.md) | [Heading](./header.md) · [Content](./content.md) · [Text with teaser](./teaser.md) · [List](./list.md) · [Quotation](./quote.md) |
-| [Cards and notices](./cards.md) | [Alert and callout](./alert.md) · [Card](./card.md) · [Card group](./cardgroup.md) |
-| [Images and galleries](./media.md) | [Image](./image.md) · [Gallery](./gallery.md) |
-| [Carousel and slider](./slider.md) | [Bootstrap carousel](./carousel.md) · [Embla slider](./slider.md) |
-| [Accordions, tabs and embeds](./interactive.md) | [Accordion](./accordion.md) · [Tabs](./tabs.md) · [Double click](./doubleclick.md) |
+| [Accordion](./accordion.md) | Let readers expand individual questions and answers. |
+| [Alert and callout](./alert.md) | Highlight a warning or set a quiet note apart from the article. |
+| [Bootstrap carousel](./carousel.md) | Show one photograph or story at a time. |
+| [Card](./card.md) | Introduce one story with an image, a short summary and a link. |
+| [Card group](./cardgroup.md) | Present several related stories in matching cards. |
+| [Content](./content.md) | Write a paragraph or format a longer passage in your preferred editor. |
+| [Double click](./doubleclick.md) | Wait for a reader to activate an external embed before loading it. |
+| [Embla slider](./slider.md) | Let readers drag through a row of stories. |
+| [Flexbox container](./flexbox.md) | Arrange different components in responsive columns. |
+| [Gallery](./gallery.md) | Show several photographs together and optionally open them in a lightbox. |
+| [Heading](./header.md) | Introduce a chapter and give readers a link to it. |
+| [Image](./image.md) | Place one photograph alongside its explanation. |
+| [List](./list.md) | Present steps, bullet points or pairs of terms and definitions. |
+| [Quotation](./quote.md) | Highlight a quotation and credit the speaker. |
+| [Section](./section.md) | Give several components a shared background and content width. |
+| [Separator](./separator.md) | Mark a change of topic with space or a horizontal rule. |
+| [Tabs](./tabs.md) | Let readers switch between alternative views in the same space. |
+| [Text with teaser](./teaser.md) | Pair a short introduction with the full story. |
 
 ## Explore the examples
 

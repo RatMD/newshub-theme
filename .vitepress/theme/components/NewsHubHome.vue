@@ -37,48 +37,23 @@
                     </div>
                     <InstallCommand command="php artisan theme:install RatMD.NewsHub" />
                 </div>
-                <svg
-                    class="art m-auto w-full max-w-[380px] min-[901px]:max-w-[520px]"
-                    viewBox="0 0 510 405"
-                    aria-hidden="true"
+                <a
+                    class="
+                        art m-auto block w-[96%] max-w-[560px] rounded-[10px] bg-[#ff994f]
+                        shadow-[8px_9px_0_#ff994f] outline-offset-[14px]
+                    "
+                    :href="themePreview"
+                    aria-label="View the Save Point homepage at full size"
                 >
-                    <g stroke="#101416" stroke-width="5" stroke-linejoin="round">
-                        <rect
-                            x="76"
-                            y="46"
-                            width="374"
-                            height="319"
-                            rx="9"
-                            fill="#ff994f"
-                            transform="rotate(8 263 205)"
-                        />
-                        <g transform="rotate(-6 246 201)">
-                            <rect x="53" y="38" width="380" height="320" rx="9" fill="#faf8f4" />
-                            <text
-                                x="79"
-                                y="113"
-                                font-family="Georgia, serif"
-                                font-size="66"
-                                font-weight="bold"
-                                stroke="none"
-                            >
-                                NewsHub
-                            </text>
-                            <path d="M78 132H408M78 142H408" />
-                            <path fill="#ff994f" d="M79 164H279V281H79Z" />
-                            <circle cx="221" cy="199" r="20" fill="#f9e520" />
-                            <path d="M79 254L143 193L209 254L249 226L279 256V281H79Z" fill="#202628" />
-                            <path d="M300 170H406M300 185H386" stroke-width="10" />
-                            <path
-                                d="M300 209H406M300 225H406M300 241H405M300 257H373M79 305H406M79 321H338"
-                            />
-                        </g>
-                        <path
-                            d="M426 226l14 41 45 4-36 27 10 43-36-26-38 24 13-43-34-29 44-1Z"
-                            fill="#f9e520"
-                        />
-                    </g>
-                </svg>
+                    <img
+                        :src="themePreview"
+                        alt="Save Point magazine featuring Relay Shift, Pit Crew Panic and Glass Circuit"
+                        class="block h-auto w-full rounded-[10px] border-[3px] border-[#101416]"
+                        width="2880"
+                        height="1710"
+                        fetchpriority="high"
+                    />
+                </a>
             </div>
         </Section>
 
@@ -174,6 +149,7 @@ interface FeatureGroup {
 
 <script lang="ts" setup>
 import { withBase } from 'vitepress';
+import themePreview from '../../../assets/images/theme-preview.png';
 import InstallCommand from './InstallCommand.vue';
 import { Button, Eyebrow, Section } from '@rat.md/fur';
 import { Card, CardIcon, CardHeader, CardTitle, CardDescription, CardFooter } from '@rat.md/fur/card';

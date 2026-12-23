@@ -1,5 +1,5 @@
 ---
-description: "Offer more than one story with the NewsHub Embla slider element. See the controls and default values."
+description: "Let readers drag through a row of stories."
 ---
 
 # Embla slider
@@ -8,9 +8,9 @@ Use the slider for a draggable strip of stories. Start with three slides per vie
 
 Fade and zoom use one slide. Autoplay uses the interval as a delay. Marquee scrolls continuously and disables dragging. A larger interval slows the marquee. Reduced motion disables automatic playback. The homepage hero uses the [Homepage settings](../reference/homepage.md) instead.
 
-Element `slider` · [View the example](https://themes.rat.md/newshub/page-builder/slider)
+Component `slider` · [View the example](https://themes.rat.md/newshub/page-builder/slider)
 
-## Offer more than one story
+## Example – Offer more than one story {#offer-more-than-one-story}
 
 Add five stories and choose three visible slides. Drag to the final story, then repeat at phone width. If nothing moves, compare the number of items with the visible slots before investigating JavaScript.
 
@@ -19,4 +19,8 @@ Add five stories and choose three visible slides. Drag to the final story, then 
 <!-- element slider -->
 
 See [shared controls](./overview.md#shared-controls) for spacing, IDs and classes.
-Compare the other elements in [Carousel and slider](./sliders.md).
+
+## Related components
+
+- [Bootstrap carousel](./carousel.md) — Show one photograph or story at a time.
+- [Card group](./cardgroup.md) — Present several related stories in matching cards.

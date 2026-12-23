@@ -87,7 +87,7 @@ items:
                         nesting: null
                         type: url
                         url: /magazine/author/sam
-                        code: ''
+                        code: nh-author-sam
                         reference: null
                         cmsPage: null
                         replace: null
@@ -138,7 +138,7 @@ items:
                         nesting: null
                         type: url
                         url: /magazine/tag/demonstration
-                        code: ''
+                        code: nh-tag-demonstration
                         reference: null
                         cmsPage: null
                         replace: null
@@ -310,7 +310,7 @@ items:
                         nesting: null
                         type: cms-page
                         url: null
-                        code: ''
+                        code: nh-account
                         reference: account
                         cmsPage: null
                         replace: null
@@ -325,7 +325,7 @@ items:
                     -
                         title: 'Community Forum'
                         type: cms-page
-                        code: ''
+                        code: nh-forum
                         reference: forum
                         viewBag:
                             isHidden: '0'
@@ -340,7 +340,7 @@ items:
                         nesting: null
                         type: cms-page
                         url: null
-                        code: ''
+                        code: nh-contact
                         reference: contact
                         cmsPage: null
                         replace: null
@@ -353,7 +353,7 @@ items:
                         nesting: 0
                         type: static-page
                         url: null
-                        code: ''
+                        code: nh-contact-janvince
                         reference: contact-janvince
                         cmsPage: null
                         replace: 0
@@ -402,7 +402,7 @@ items:
                         type: cms-page
                         url: null
                         code: ''
-                        reference: error
+                        reference: error-preview
                         cmsPage: null
                         replace: null
                         viewBag:

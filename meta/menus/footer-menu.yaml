@@ -59,7 +59,7 @@ items:
                 title: Contact
                 nesting: 0
                 type: cms-page
-                code: ''
+                code: nh-contact
                 reference: contact
                 replace: 0
                 viewBag:
@@ -89,7 +89,7 @@ items:
                 title: Sitemap
                 type: url
                 url: /sitemap.xml
-                code: ''
+                code: nh-sitemap
                 viewBag:
                     locale:
                         de:
@@ -184,6 +184,7 @@ items:
             -
                 title: 'Cookie preferences'
                 type: static-page
+                code: nh-cookies
                 reference: cookies
                 viewBag:
                     isHidden: '0'

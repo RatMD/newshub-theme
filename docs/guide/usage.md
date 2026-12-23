@@ -5,7 +5,8 @@ description: "Set up your NewsHub homepage, publish your first stories and check
 # Usage
 
 Let’s put your first issue together. All you need to get started is a
-name for your magazine and a few stories to share.
+name and a few stories. We'll use *Save Point*, a gaming magazine covering
+indie releases, reviews and guides.
 
 | What would you like to do? | Where to go |
 | --- | --- |
@@ -20,12 +21,12 @@ name for your magazine and a few stories to share.
    theme. Add a slogan and [check your logo](../reference/settings.md)
    against light and dark backgrounds.
 2. **Publish three stories.** Give each one a featured image and put them
-   in the same category, such as *Weekend*.
+   in the same category, such as *Indie Games*.
 3. **Show them on the homepage.** Under **Site Theme → Homepage**, enable
-   the [hero slider](./edition.md) and choose *Weekend*. Your newest story
+   the [hero slider](./edition.md) and choose *Indie Games*. Your newest story
    should appear first.
 4. **Help readers find their way.** In RainLab.Pages, add the magazine and
-   *Weekend* to `main-menu`. Put contact and privacy links in the
+   *Indie Games* to `main-menu`. Put contact and privacy links in the
    [footer](../reference/design.md#menu-positions).
 
 The [default sidebar](../reference/sidebars.md) is a good starting point.
@@ -33,10 +34,10 @@ You can swap in your own reading list later.
 
 ## How stories reach the front page {#choose-what-changes-automatically}
 
-Publish another *Weekend* story and the [homepage hero](../reference/homepage.md#homepage)
+Publish another story in *Indie Games* and the [homepage hero](../reference/homepage.md#homepage)
 updates automatically. Stories in other categories still appear in the magazine.
 
-Want your summer issue to stay just as you picked it, even in December?
+Want your favourite indie games of the year to stay together after the next release?
 Build a [landing page](../builder/recipes.md#magazine-landing-page) and
 choose the stories yourself.
 

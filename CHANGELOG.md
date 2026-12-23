@@ -24,6 +24,7 @@ NewsHub / Changelog
 - Add: Show channels, topics and members with RainLab.Forum 2.x and RainLab.User 3.x.
 - Add: Support JanVince.SmallContactForm 1.x from 1.70 and JanVince.SmallGDPR 2.x.
 - Add: Support BlakeJones.MagicForms 1.6.x (deprecated). Prefer SmallContactForm.
+- Update: Replace placeholder copy in five sample articles and keep their original URLs.
 - Update: Use BlogHub 1.5 for authors, post metadata, navigation and recommendations.
 - Update: Group header and footer settings under Layout and share layout partials.
 - Update: Share page builder controls for titles, layout, IDs, classes and spacing.
@@ -80,6 +81,9 @@ NewsHub / Changelog
 - Fix: Load maintenance page snippets and prevent overflow on forum channel pages.
 - Fix: Align account, contact and forum pages and keep forum counters readable.
 - Fix: Hide the About breadcrumb on the Small Contact Form page.
+- Fix: Hide unavailable plugin, demo archive and sitemap links in the bundled menus.
+- Fix: Give the 500 preview its own URL and show artwork on slides without a photo.
+- Fix: Show the site name on first load and guard forms when plugins are missing.
 - Fix: Register AJAX handlers early and handle missing contact and cookie plugins.
 - Remove: Drop support for October CMS 2 and RainLab.BlogVideoExtension.
 - Remove: Replace `sticky_header` with the Sticky option under Header Position.

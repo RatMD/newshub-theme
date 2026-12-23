@@ -4,7 +4,45 @@ description: "Build the frontend with Vite and keep child-theme overrides easy t
 
 # Theme development
 
-Use the prebuilt assets for a standard installation. For source changes use Node.js 24 and run these commands in the theme repository.
+For a new footer style you only need a stylesheet in the child theme.
+For a change to the bundled slider or shared Sass, work in a maintained
+source checkout. Both approaches can live together.
+
+## Style the credit in the child theme
+
+Start with the [footer credit](./child-themes.md#make-a-small-override).
+Create `assets/css/savepoint.css` inside the active child and add this rule.
+
+```css
+.savepoint-credit {
+    margin-block: 0.75rem 0;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid currentColor;
+    font-size: 0.875rem;
+}
+```
+
+Copy `partials/page/_meta.htm` from the parent to the same path in the
+child if you have no override yet. Find `{% placeholder stylesheets %}`
+and add this line immediately after it.
+
+```twig
+<link rel="stylesheet" href="{{ 'assets/css/savepoint.css'|theme }}">
+```
+
+The `theme` filter builds the asset URL. The rule puts a thin line above
+the credit and uses the surrounding text colour, so it follows the footer
+in light and dark mode. The rest of the footer keeps its original size.
+
+Reload an article and inspect the credit. If the line is missing, look for
+`savepoint.css` in the browser's Network panel. No request usually means the
+link is missing from the rendered head. A 404 points to the asset path.
+If the file loads, check the class on the paragraph.
+
+## Build the shared frontend
+
+Use Node.js 24 and run these commands from the theme source directory
+containing `package.json` and `vite.config.ts`.
 
 ```sh
 npm ci
@@ -16,7 +54,14 @@ The entry point is `resources/theme.ts`. It imports the Sass entry and initialis
 
 ## Work locally
 
-Run `npm run dev` for hot reloading on port 5144. The layouts look for `assets/.hot` in the parent when the application is outside production. Use `npm run watch` for repeated builds without the development server.
+For a quick feedback loop, run `npm run dev` and keep the terminal open.
+Visit your usual October CMS URL. Port 5144 serves the development assets,
+while October renders the page. Outside production, the layout checks
+`assets/.hot` in the parent to find Vite.
+
+Use `npm run watch` if you prefer to rebuild files on disk and refresh
+the browser yourself. If a page loses its styling after stopping Vite,
+check whether the browser is still requesting files from port 5144.
 
 ## Override one thing at a time
 

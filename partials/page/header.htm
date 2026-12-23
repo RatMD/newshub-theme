@@ -8,6 +8,32 @@ code = "social-menu"
 [staticMenu metaMenu]
 code = "meta-menu"
 ==
+<?php
+function onStart(): void
+{
+    $components = \Cms\Classes\ComponentManager::instance();
+    $available = [
+        'nh-account' => $components->hasComponent('authentication'),
+        'nh-forum' => $components->hasComponent('forumChannels'),
+        'nh-contact' => $components->hasComponent('emptyForm'),
+        'nh-contact-janvince' => $components->hasComponent('contactForm'),
+        'nh-cookies' => $components->hasComponent('cookiesManage'),
+        'nh-author-sam' => \RainLab\Blog\Models\Post::isPublished()
+            ->whereHas('user', function ($user): void {
+                $user->where('ratmd_bloghub_author_slug', 'sam')
+                    ->orWhere(function ($fallback): void {
+                        $fallback->where('login', 'sam')->where(function ($slug): void {
+                            $slug->whereNull('ratmd_bloghub_author_slug')->orWhere('ratmd_bloghub_author_slug', '');
+                        });
+                    });
+            })->exists(),
+        'nh-tag-demonstration' => \RatMD\BlogHub\Models\Tag::where('slug', 'demonstration')
+            ->whereHas('posts', fn ($posts) => $posts->isPublished())->exists(),
+    ];
+    $this['hiddenMenuCodes'] = array_keys($available, false, true);
+}
+?>
+==
 {% from "page/macros.htm" import menu_builder, social_builder %}
 
 {# TopBar (used on Extended Header Style) #}
@@ -18,6 +44,7 @@ code = "meta-menu"
         <div class="container-fluid">
             {% if withMetaMenu %}
                 {{ menu_builder(metaMenu.menuItems, 1, {
+                    hidden: hiddenMenuCodes,
                     ul_class: 'navbar-nav-meta'
                 }) }}
             {% endif %}
@@ -46,23 +73,24 @@ code = "meta-menu"
     <div class="container-fluid navbar-main-inner{{ innerClass ? ' ' ~ innerClass : '' }}">
 
         {# Brand (Condensed & Extended) #}
-        <a href="{{ 'home' | page }}" class="navbar-brand" title="{{ this.theme.site_name }}">
+        <a href="{{ 'home' | page }}" class="navbar-brand" title="{{ (this.theme.site_name|default('NewsHub')) }}">
             {% if this.theme.site_logo is defined and this.theme.site_logo %}
-                <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ this.theme.site_name }}" class="hide-on-dark" />
+                <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ (this.theme.site_name|default('NewsHub')) }}" class="hide-on-dark" />
 
                 {% if this.theme.site_logo_inverted %}
-                    <img src="{{ this.theme.site_logo_inverted.getPath() }}" alt="{{ this.theme.site_name }}" class="show-on-dark" />
+                    <img src="{{ this.theme.site_logo_inverted.getPath() }}" alt="{{ (this.theme.site_name|default('NewsHub')) }}" class="show-on-dark" />
                 {% else %}
-                    <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ this.theme.site_name }}" class="show-on-dark" />
+                    <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ (this.theme.site_name|default('NewsHub')) }}" class="show-on-dark" />
                 {% endif %}
             {% else %}
-                {{ this.theme.site_name }}
+                {{ (this.theme.site_name|default('NewsHub')) }}
             {% endif %}
         </a>
 
         {# Main Navigation (Condensed & Extended) #}
         {% if mainMenu and mainMenu.menuItems != null and mainMenu.menuItems|length > 0 %}
             {{ menu_builder(mainMenu.menuItems, 3, {
+                hidden: hiddenMenuCodes,
                 ul_id: 'pageHeaderMainMenu',
                 ul_class: 'navbar-nav-main',
                 section: this.page.id starts with 'blog-' or this.page.id starts with 'forum-' or this.page.id in ['magazine', 'account-remember'] ? 'newshub-pages' : ''
@@ -105,7 +133,7 @@ code = "meta-menu"
             {% if this.theme.search_button %}
                 {% set actions = actions + 1 %}
             {% endif %}
-            {% if this.theme.user_button and session is not null %}
+            {% if this.theme.user_button and session is not null and 'nh-account' not in hiddenMenuCodes %}
                 {% set actions = actions + 1 %}
             {% endif %}
 
@@ -122,7 +150,7 @@ code = "meta-menu"
                     {% partial 'page/navbar/searchaction/default' %}
                 {% endif %}
 
-                {% if this.theme.user_button and session is not null %}
+                {% if this.theme.user_button and session is not null and 'nh-account' not in hiddenMenuCodes %}
                     {% partial 'page/navbar/useraction/default' %}
                 {% endif %}
 

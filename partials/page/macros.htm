@@ -13,7 +13,7 @@
 
     <ul{% if depth == 1 and options.ul_id is defined and options.ul_id|length > 0 %} id="{{ options.ul_id }}"{% endif %} class="{{ ul_class }}">
         {% for item in items %}
-            {% if not item.viewBag.isHidden|default(0) %}
+            {% if item.code not in options.hidden|default([]) and not item.viewBag.isHidden|default(0) %}
                 {% set li_class = 'nav-item item-type-' ~ item.type %}
                 {% if item.isActive %}
                     {% set li_class = li_class ~ ' item-current' %}
@@ -61,7 +61,7 @@
                         </button>
 
                         {% if 'master-menu' in li_class %}
-                            {{ _self.master_menu(item.items) }}
+                            {{ _self.master_menu(item.items, options.hidden|default([])) }}
                         {% else %}
                             {{ _self.menu_builder(item.items, max_depth, options, depth+1) }}
                         {% endif %}
@@ -78,41 +78,44 @@
  #
  #  @param array items The items to be used for the menu.
  #}
-{% macro master_menu(items) %}
+{% macro master_menu(items, hidden = []) %}
     <div class="navbar-subnav-master">
         <div class="container d-flex flex-column flex-lg-row p-0">
             {% for item in items %}
-                <ul class="navbar-nav">
-                    <li class="nav-item item-type-header">
-                        <span class="nav-title">{{ item.title }}</span>
-                    </li>
+                {% set children = item.items|filter(child => child.code not in hidden and not child.viewBag.isHidden|default(0)) %}
+                {% if children|length %}
+                    <ul class="navbar-nav">
+                        <li class="nav-item item-type-header">
+                            <span class="nav-title">{{ item.title }}</span>
+                        </li>
 
-                    {% for child in item.items %}
-                        {% if not child.viewBag.isHidden|default(0) and child.type != 'header' %}
-                            {% set li_class = 'nav-item item-type-' ~ child.type %}
-                            {% if child.isActive %}
-                                {% set li_class = li_class ~ ' item-current' %}
-                            {% endif %}
-                            {% if child.viewBag.cssClass is defined and child.viewBag.cssClass %}
-                                {% set li_class = li_class ~ ' ' ~ child.viewBag.cssClass %}
-                            {% endif %}
+                        {% for child in children %}
+                            {% if child.type != 'header' %}
+                                {% set li_class = 'nav-item item-type-' ~ child.type %}
+                                {% if child.isActive %}
+                                    {% set li_class = li_class ~ ' item-current' %}
+                                {% endif %}
+                                {% if child.viewBag.cssClass is defined and child.viewBag.cssClass %}
+                                    {% set li_class = li_class ~ ' ' ~ child.viewBag.cssClass %}
+                                {% endif %}
 
-                            {% set a_class = 'nav-link' %}
-                            {% if child.isActive %}
-                                {% set a_class = a_class ~ ' active' %}
-                            {% endif %}
-                            {% if child.viewBag.isExternal|default(0) %}
-                                {% set a_class = a_class ~ ' link-external' %}
-                            {% endif %}
+                                {% set a_class = 'nav-link' %}
+                                {% if child.isActive %}
+                                    {% set a_class = a_class ~ ' active' %}
+                                {% endif %}
+                                {% if child.viewBag.isExternal|default(0) %}
+                                    {% set a_class = a_class ~ ' link-external' %}
+                                {% endif %}
 
-                            <li class="{{ li_class }}">
-                                <a href="{{ child.url }}" title="{{ child.title }}" class="{{ a_class }}"{% if child.viewBag.isExternal|default(0) %} target="_blank"{% endif %}{% if child.isActive %} aria-current="page"{% endif %}>
-                                    {{ child.title }}
-                                </a>
-                            </li>
-                        {% endif %}
-                    {% endfor %}
-                </ul>
+                                <li class="{{ li_class }}">
+                                    <a href="{{ child.url }}" title="{{ child.title }}" class="{{ a_class }}"{% if child.viewBag.isExternal|default(0) %} target="_blank"{% endif %}{% if child.isActive %} aria-current="page"{% endif %}>
+                                        {{ child.title }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
             {% endfor %}
         </div>
     </div>

@@ -38,13 +38,14 @@ function onInit()
 {
     // Static snippets normally render after October resolves AJAX handlers.
     $staticPage = $this->page->apiBag['staticPage'] ?? null;
-    if ($staticPage?->getBaseFileName() === 'contact-janvince'
-        && str_contains((string) $staticPage->markup, 'data-snippet="contactForm"')) {
-        if (\Cms\Classes\ComponentManager::instance()->hasComponent('contactForm')) {
-            $this->controller->addComponent('contactForm', 'contactForm');
+    $snippets = ['contact-janvince' => 'contactForm', 'cookies' => 'cookiesManage'];
+    $alias = $snippets[$staticPage?->getBaseFileName()] ?? null;
+    if ($alias && str_contains((string) $staticPage->markup, 'data-snippet="'.$alias.'"')) {
+        if (\Cms\Classes\ComponentManager::instance()->hasComponent($alias)) {
+            $this->controller->addComponent($alias, $alias);
         } else {
             $staticPage->markup = preg_replace(
-                '~<figure\b[^>]*\bdata-snippet="contactForm"[^>]*>.*?</figure>~is',
+                '~<figure\b[^>]*\bdata-snippet="'.$alias.'"[^>]*>.*?</figure>~is',
                 '<p>'.e(\Lang::get('newshub.site.plugin_missing')).'</p>',
                 $staticPage->markup
             );

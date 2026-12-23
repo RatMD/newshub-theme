@@ -1,20 +1,24 @@
 ---
-description: "Mark a change of subject with the NewsHub Separator element. See the controls and default values."
+description: "Mark a change of topic with space or a horizontal rule."
 ---
 
 # Separator
 
 Use space above and below to separate two groups. Add a horizontal rule when the subject changes. If you only need a little more air, adjust the neighbouring element’s spacing instead.
 
-Element `separator` · [View the example](https://themes.rat.md/newshub/page-builder/separators)
+Component `separator` · [View the example](https://themes.rat.md/newshub/page-builder/separators)
 
-## Mark a change of subject
+## Example – Mark a change of subject {#mark-a-change-of-subject}
 
-Between the walking route and the train times, insert one separator. Preview the page at phone width. If the gap looks big enough for a station platform, check the margins on the two neighbouring blocks as well.
+Between the review and the system requirements, insert one separator. Preview the page at phone width. If the gap looks big enough for a loading screen, check the margins on the two neighbouring blocks as well.
 
 ## Fields
 
 <!-- element separator -->
 
 See [shared controls](./overview.md#shared-controls) for spacing, IDs and classes.
-Compare the other elements in [Sections and columns](./layout.md).
+
+## Related components
+
+- [Section](./section.md) — Give several components a shared background and content width.
+- [Heading](./header.md) — Introduce a chapter and give readers a link to it.

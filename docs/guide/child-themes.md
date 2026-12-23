@@ -16,14 +16,14 @@ themes/
     config/
     seeds/
     assets/
-  weekend/
+  savepoint/
     theme.yaml
     partials/
       page/
         footer.htm
 ```
 
-`weekend` is an example. Check the actual directory in the CMS theme list.
+`savepoint` is an example. Check the actual directory in the CMS theme list.
 The Marketplace installer normally creates and locks the parent and creates
 a child. If you already have that child, use it. A checkout placed directly
 in `themes/ratmd-newshub` may only contain the parent.
@@ -34,23 +34,42 @@ Open the child's `theme.yaml`. The parent value is the directory name.
 For a new local child the essential settings look like this.
 
 ```yaml
-name: Weekend
-author: Weekend editorial team
+name: Save Point
+author: Save Point editorial team
 parent: ratmd-newshub
 ```
 
-Activate **Weekend** in the backend. Open **Site Theme** on that entry
+Activate **Save Point** in the backend. Open **Site Theme** on that entry
 and save the publication name. A different child can have different saved
 options. Copying an override does not transfer database settings.
 
 ## Make a small override
 
+For a line of plain text below the logo, try **General → Site slogan**
+first. To add a separate credit with a link to the editorial team, use a
+partial override. That way the slogan can still change with each issue.
+
 1. Copy `ratmd-newshub/partials/page/footer.htm` to
-   `weekend/partials/page/footer.htm`. Keep the component declarations
-   above the separator.
-2. Add a short editorial credit. Check it on the homepage and an article.
-3. Change a menu in RainLab.Pages. It should still appear in the footer.
-   If a link alone needed changing, the menu editor was enough.
+   `savepoint/partials/page/footer.htm`. Keep the menu declarations above
+   the `==` separator.
+2. Find the block that prints `this.theme.site_slogan`. Immediately after
+   its `{% endif %}`, inside the first `<section>`, add the following.
+
+   ```twig
+   <p class="savepoint-credit">
+       Edited by <a href="mailto:editor@example.org">the Save Point team</a>.
+   </p>
+   ```
+
+3. Replace the sample address. Open the homepage and an article. Both
+   should show one credit below the slogan, with the original menus intact.
+4. Clear the slogan temporarily on your test site. The credit should stay
+   visible. If it disappears, move it outside the slogan condition.
+
+If nothing changes, check the active theme for the current site and compare
+the two relative paths. A file under `partials/footer.htm` cannot override
+`partials/page/footer.htm`. Once you see the credit,
+[style it in the child](./development.md#style-the-credit-in-the-child-theme).
 
 October resolves the child's partial first. Unchanged partials still come
 from the parent. The layouts deliberately resolve the bundled frontend

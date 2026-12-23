@@ -18,3 +18,7 @@ html:root.dark {
     --vp-c-brand-2: #ffc499;
     --vp-c-brand-3: #ff994f;
 }
+
+.rat-header {
+    --primary-on-light: #a63e0e;
+}

@@ -55,7 +55,7 @@ items:
         nesting: 0
         type: static-page
         url: null
-        code: ''
+        code: nh-cookies
         reference: cookies
         cmsPage: null
         replace: 0

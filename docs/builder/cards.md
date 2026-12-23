@@ -8,7 +8,7 @@ Present related stories together and call attention to changes.
 
 ## Alert and callout
 
-Choose a colour for the message and give it a clear title such as “Path closed”.
+Choose a colour for the message and give it a clear title such as “Servers offline”.
 
 [Alert and callout example and fields](./alert.md)
 

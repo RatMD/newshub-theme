@@ -9,7 +9,7 @@ NewsHub supplies the layouts. RainLab.Blog stores the articles, BlogHub adds edi
 ## What you can build
 
 - Publish a rolling magazine with a category-led hero, author pages and a feed.
-- Give a photo essay a different layout from a short news story.
+- Give a game review a different layout from a short news story.
 - Build a permanent guide with columns, galleries and collapsible answers.
 - Adapt the menus, palette and widgets for a second language or regional edition.
 

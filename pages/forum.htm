@@ -29,7 +29,11 @@ topicPage = "forum/topic"
     <article class="section py-6">
         <div class="container">
             <div class="page-content main-area">
-                {% component 'forumChannels' %}
+                {% if hasForum %}
+                    {% component 'forumChannels' %}
+                {% else %}
+                    <p>{{ 'newshub.site.plugin_missing'|trans }}</p>
+                {% endif %}
             </div>
         </div>
     </article>

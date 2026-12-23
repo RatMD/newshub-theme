@@ -69,33 +69,25 @@ const guide = [
 
 const builder = [
     group('Page Builder', 'builder', { overview: 'Getting Started', recipes: 'Page recipes' }),
-    group('Layout', 'builder', {
-        section: 'Section',
-        flexbox: 'Flexbox container',
-        separator: 'Separator',
-    }),
-    group('Writing', 'builder', {
-        header: 'Heading',
-        content: 'Content',
-        teaser: 'Text with teaser',
-        list: 'List',
-        quote: 'Quotation',
-    }),
-    group('Cards and notices', 'builder', {
+    group('Components', 'builder', {
+        accordion: 'Accordion',
         alert: 'Alert and callout',
+        carousel: 'Bootstrap carousel',
         card: 'Card',
         cardgroup: 'Card group',
-    }),
-    group('Media', 'builder', {
-        image: 'Image',
-        gallery: 'Gallery',
-        carousel: 'Bootstrap carousel',
-        slider: 'Embla slider',
-    }),
-    group('Interaction', 'builder', {
-        accordion: 'Accordion',
-        tabs: 'Tabs',
+        content: 'Content',
         doubleclick: 'Double click',
+        slider: 'Embla slider',
+        flexbox: 'Flexbox container',
+        gallery: 'Gallery',
+        header: 'Heading',
+        image: 'Image',
+        list: 'List',
+        quote: 'Quotation',
+        section: 'Section',
+        separator: 'Separator',
+        tabs: 'Tabs',
+        teaser: 'Text with teaser',
     }),
 ];
 

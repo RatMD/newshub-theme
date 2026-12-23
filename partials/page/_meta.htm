@@ -14,7 +14,7 @@ function onStart(): void
 {% set heading = this.page.meta_title|default(this.page.title) %}
 {% set pageNumber = this.param.page|default(1) %}
 {% set isArticle = this.page.id == 'blog-post' and post and post.published %}
-{% set internal = this.page.id in ['account', 'account-remember', 'blog-search', '404', 'error', 'maintenance'] %}
+{% set internal = this.page.id in ['account', 'account-remember', 'blog-search', '404', 'error', 'error-preview', 'maintenance'] %}
 {% if this.page.id == 'forum-channel' and channel %}
     {% set heading = channel.title ~ ' | ' ~ heading %}
 {% elseif this.page.id == 'forum-topic' and topic %}
@@ -24,12 +24,12 @@ function onStart(): void
 {% elseif this.page.id in ['forum-channel', 'forum-topic', 'forum-member'] %}
     {% set internal = true %}
 {% endif %}
-{% set pageTitle = heading ~ (pageNumber > 1 ? ' · ' ~ pageNumber : '') ~ ' | ' ~ this.theme.site_name %}
+{% set pageTitle = heading ~ (pageNumber > 1 ? ' · ' ~ pageNumber : '') ~ ' | ' ~ (this.theme.site_name|default('NewsHub')) %}
 {% set description = this.page.meta_description|default(page.meta_description)|default('')|striptags|trim %}
 {% if this.page.id == 'forum-channel' and channel %}
     {% set description = channel.description|default(heading)|striptags %}
 {% elseif this.page.id in ['blog-date', 'blog-category', 'blog-author', 'blog-tag'] %}
-    {% set description = heading ~ ' — ' ~ this.theme.site_name %}
+    {% set description = heading ~ ' — ' ~ (this.theme.site_name|default('NewsHub')) %}
 {% endif %}
 {# Base Tag #}
 {% if this.theme.base_tag %}<base href="{{ '/' | app }}" />{% endif %}
@@ -53,7 +53,7 @@ function onStart(): void
 <meta name="title" content="{{ this.page.meta_title|default(this.page.title) }}" />
 {% if description %}<meta name="description" content="{{ description }}" />{% endif %}
 {% if this.theme.rss_link is null or this.theme.rss_link %}
-    <link rel="alternate" type="application/rss+xml" title="{{ this.theme.site_name }} RSS" href="{{ 'magazine-feed'|page }}" />
+    <link rel="alternate" type="application/rss+xml" title="{{ (this.theme.site_name|default('NewsHub')) }} RSS" href="{{ 'magazine-feed'|page }}" />
 {% endif %}
 {% if not internal %}
     {% if this.theme.canonical_tag is null or this.theme.canonical_tag %}
@@ -64,7 +64,7 @@ function onStart(): void
         <meta property="og:type" content="{{ isArticle ? 'article' : 'website' }}" />
         <meta property="og:title" content="{{ pageTitle }}" />
         <meta property="og:url" content="{{ currentAddress }}" />
-        <meta property="og:site_name" content="{{ this.theme.site_name }}" />
+        <meta property="og:site_name" content="{{ (this.theme.site_name|default('NewsHub')) }}" />
         {% if description %}<meta property="og:description" content="{{ description }}" />{% endif %}
         {% if imageUrl %}<meta property="og:image" content="{{ imageUrl }}" />{% endif %}
         <meta name="twitter:card" content="{{ imageUrl ? 'summary_large_image' : 'summary' }}" />

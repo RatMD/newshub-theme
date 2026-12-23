@@ -15,9 +15,21 @@ Start with a staging copy of the database, media, parent theme and child overrid
 ## Compare your overrides
 
 1. Compare child header, footer and layout files with the new parent. Colour mode now lives on `html[data-bs-theme]`. Saved switch settings can override the new default.
-2. Replace custom Keen Slider markup and scripts with the [Embla slider](../builder/sliders.md). The Bootstrap carousel remains available.
+2. Replace custom Keen Slider markup and scripts with the [Embla slider](../builder/slider.md). The Bootstrap carousel remains available.
 3. Review sidebar widgets for each page type. Check a static page with nested elements before saving changes to the rest.
 4. Rebuild custom assets with [Vite](./development.md). Check the menu, search, a translated page, an article and the RSS feed on staging.
+
+## Check child menus and translations
+
+Compare the child’s `theme.yaml` translation map with the parent if it still
+references `config/lang.yaml`. Keep your own translations. Check the footer
+credit separately if you saved an older Bootstrap version.
+
+For customised menus, compare the item codes in `meta/menus` with the new
+parent. The `nh-` codes control visibility for optional plugins, the sample
+archives and the sitemap. Keep your own destinations independent by removing
+the corresponding demo code. Point the 500 example at `error-preview` and
+leave the CMS error page in place.
 
 ## Migrate saved settings
 
@@ -25,7 +37,7 @@ Start with a staging copy of the database, media, parent theme and child overrid
 - Move the old `footer-menu-1` and `footer-menu-2` links into groups under
   `footer-menu`. Check the [menu positions](../reference/design.md#menu-positions).
 - Review old RainLab.BlogVideoExtension overrides. NewsHub no longer ships
-  this integration. For an external player, try [Double click](../builder/interactive.md#double-click).
+  this integration. For an external player, try [Double click](../builder/doubleclick.md).
 - Check old translation keys against the [JSON and YAML catalogues](./localisation.md).
   Verify the active child on each site, including the German article URL.
 - Replace standalone Rollup steps with the Vite build. Deploy imported chunks

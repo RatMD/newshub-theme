@@ -13,19 +13,34 @@ code = "social-menu"
 
 [localePicker]
 ==
+<?php
+function onStart(): void
+{
+    $components = \Cms\Classes\ComponentManager::instance();
+    $available = [
+        'nh-contact' => $components->hasComponent('emptyForm'),
+        'nh-cookies' => $components->hasComponent('cookiesManage'),
+        'nh-sitemap' => \System\Classes\PluginManager::instance()->hasPlugin('RainLab.Sitemap')
+            && \RainLab\Sitemap\Models\Definition::where('theme', $this->theme->getDirName())
+                ->first()?->items?->isNotEmpty(),
+    ];
+    $this['hiddenMenuCodes'] = array_keys($available, false, true);
+}
+?>
+==
 <div class="container py-5">
     <section class="section section-footer d-flex align-items-center flex-column">
-        <a href="{{ 'home' | page }}" class="font-special fw-extrabold fs-2 text-uppercase link-dark dark:link-light text-decoration-none" title="{{ this.theme.site_name }}">
+        <a href="{{ 'home' | page }}" class="font-special fw-extrabold fs-2 text-uppercase link-dark dark:link-light text-decoration-none" title="{{ (this.theme.site_name|default('NewsHub')) }}">
             {% if this.theme.site_logo is defined and this.theme.site_logo %}
-                <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ this.theme.site_name }}" class="hide-on-dark" />
+                <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ (this.theme.site_name|default('NewsHub')) }}" class="hide-on-dark" />
 
                 {% if this.theme.site_logo_inverted %}
-                    <img src="{{ this.theme.site_logo_inverted.getPath() }}" alt="{{ this.theme.site_name }}" class="show-on-dark" />
+                    <img src="{{ this.theme.site_logo_inverted.getPath() }}" alt="{{ (this.theme.site_name|default('NewsHub')) }}" class="show-on-dark" />
                 {% else %}
-                    <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ this.theme.site_name }}" class="show-on-dark" />
+                    <img src="{{ this.theme.site_logo.getPath() }}" alt="{{ (this.theme.site_name|default('NewsHub')) }}" class="show-on-dark" />
                 {% endif %}
             {% else %}
-                {{ this.theme.site_name }}
+                {{ (this.theme.site_name|default('NewsHub')) }}
             {% endif %}
         </a>
 
@@ -46,7 +61,7 @@ code = "social-menu"
                                 <li class="nav-title">{{ menu.title }}</li>
 
                                 {% for item in menu.items %}
-                                    {% if not item.viewBag.isHidden|default(0) %}
+                                    {% if item.code not in hiddenMenuCodes and not item.viewBag.isHidden|default(0) %}
                                         <li class="nav-item item-type-{{ item.type }} item-social-{{ item.code }}{{ item.viewBag.cssClass is defined and item.viewBag.cssClass ? ' ' ~ item.viewBag.cssClass : '' }}">
                                             <a href="{{ item.url }}" title="{{ item.title }}" class="nav-link"{% if item.viewBag.isExternal|default(0) %} target="_blank"{% endif %}>
                                                 {{ item.title }}
@@ -140,11 +155,11 @@ code = "social-menu"
     {% set year = 'now' | date("Y") %}
     <section class="section section-separator section-copyright d-flex flex-column flex-lg-row justify-content-between">
         <div class="fs-7 text-center text-lg-start">
-            {{ this.theme.copyright_text_left | replace({'{year}': year, '{site_name}': this.theme.site_name }) | raw | md | nl2br }}
+            {{ this.theme.copyright_text_left | replace({'{year}': year, '{site_name}': (this.theme.site_name|default('NewsHub')) }) | raw | md | nl2br }}
         </div>
 
         <div class="fs-7 text-center text-lg-end">
-            {{ this.theme.copyright_text_right | replace({'{year}': year, '{site_name}': this.theme.site_name }) | raw | md | nl2br }}
+            {{ this.theme.copyright_text_right | replace({'{year}': year, '{site_name}': (this.theme.site_name|default('NewsHub')) }) | raw | md | nl2br }}
         </div>
     </section>
 </div>

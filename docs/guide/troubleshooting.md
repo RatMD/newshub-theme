@@ -41,11 +41,24 @@ If all slides fit on screen, try a narrower window before debugging the controls
 [contact form table](./plugins.md#contact-forms) and the URL in the
 translated static page.
 
+## Check a GitHub installation
+
+When testing a branch with `--from` and `--want=dev-master`, compare each
+package’s reference in `composer.lock` with the commit on GitHub. Composer
+can resolve the same branch name from an earlier repository. If the
+references differ, check [repository priorities](https://getcomposer.org/doc/articles/repository-priorities.md)
+before changing the project. On a development copy, you can exclude
+`ratmd/newshub-theme` and `ratmd/bloghub-plugin` from the gateway repository
+when both GitHub repositories are configured. Leave normal Marketplace
+installs alone.
+
 ## Check the fallback pages
 
-Open **Pages → Specials** to preview `/404`, `/error` and `/maintenance`.
+Open **Pages → Specials** to preview `/404`, `/preview/500` and `/maintenance`.
 The 404 page keeps the main navigation. The other two share the compact
 `status` layout with your logo, social links and copyright text.
+
+The preview renders the design with HTTP 200. October reserves `/error` and can return a 404 there when debugging is off.
 
 Try a missing URL and check for HTTP 404. Test the error handler on staging
 with debugging off. For a maintenance rehearsal, select **Maintenance Mode**

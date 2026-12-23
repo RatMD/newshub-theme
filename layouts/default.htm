@@ -39,6 +39,12 @@ tagAllowMultiple = 1
 <?php
 function onInit()
 {
+    $components = \Cms\Classes\ComponentManager::instance();
+    $this['hasForum'] = $components->hasComponent('forumChannels');
+    $this['hasAccount'] = $components->hasComponent('authentication');
+    $this['hasSmallContactForm'] = $components->hasComponent('contactForm');
+    $this['hasMagicForms'] = $components->hasComponent('emptyForm');
+
     $this['octoberVersion'] = \System::VERSION;
     if (version_compare($this['octoberVersion'], '3.0.0', '<')) {
         $this['rainlabTranslateVersion'] = \System\Models\PluginVersion::where('code', 'RainLab.Translate')->first()->version;

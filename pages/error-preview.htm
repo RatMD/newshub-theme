@@ -1,0 +1,12 @@
+##
+url = "/preview/500"
+layout = "status"
+title = "500 - An error occurred"
+meta_description = "The requested page could not be displayed. Try again or return to the homepage."
+meta_robots = "noindex,follow"
+
+[viewBag]
+localeUrl[de] = "/preview/500"
+localeTitle[de] = "500 - Ein Fehler ist aufgetreten"
+==
+{% partial 'page/status' code='500' message='error' icon='cup-hot' %}

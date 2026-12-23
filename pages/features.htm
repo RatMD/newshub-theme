@@ -86,7 +86,9 @@ localeMeta_description[de] = "Entdecke die Beitragslayouts, Designoptionen und P
             <h3>{{ 'newshub.features.more'|trans }}</h3>
             <a href="{{ 'blog/search'|page({page: null}) }}">{{ 'newshub.features.seo'|trans }}</a>
             <a href="{{ 'bootstrap/components'|page }}#navigation">{{ 'newshub.features.menus'|trans }}</a>
-            <a href="{{ 'forum'|page }}">{{ 'newshub.features.forum'|trans }}</a>
+            {% if hasForum %}
+                <a href="{{ 'forum'|page }}">{{ 'newshub.features.forum'|trans }}</a>
+            {% endif %}
             <a href="{{ 'magazine-feed'|page }}">{{ 'newshub.features.feed'|trans }}</a>
         </div>
     </div>

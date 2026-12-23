@@ -49,7 +49,11 @@ function onEnd()
     <article class="section py-6">
         <div class="container">
             <div class="page-content main-area" id="newsHubAccount">
-                {% component "account" %}
+                {% if hasAccount %}
+                    {% component "account" %}
+                {% else %}
+                    <p>{{ 'newshub.site.plugin_missing'|trans }}</p>
+                {% endif %}
             </div>
         </div>
     </article>

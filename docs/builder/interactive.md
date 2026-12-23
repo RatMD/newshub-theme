@@ -14,7 +14,7 @@ Give each panel a question and put its answer inside.
 
 ## Tabs
 
-Group alternative views of the same subject, such as a route by bus, train or bicycle.
+Group alternative views of the same subject, such as controls for different input devices.
 
 [Tabs example and fields](./tabs.md)
 

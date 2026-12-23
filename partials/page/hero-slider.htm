@@ -42,6 +42,8 @@ function onStart() {
                             <div class="slide-image">
                                 {% if post.featured_images and post.featured_images|length > 0 %}
                                     <img src="{{ post.featured_images.0.getPath() }}" alt="" />
+                                {% else %}
+                                    <img src="{{ ('assets/demo/' ~ cycle(['hafenlicht', 'gratweg', 'blaue-stunde'], post.id) ~ '.png')|theme }}" alt="" />
                                 {% endif %}
                             </div>
                             <div class="slide-content">
