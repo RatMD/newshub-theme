@@ -51,7 +51,7 @@ postPage = "blog/post"
             {% endif %}
         {% endif %}
 
-        <h1 class="mb-5">{{ 'posts.latest'|trans }}</h1>
+        <h1 class="mb-5">{{ 'newshub.posts.latest'|trans }}</h1>
         {% if latest.posts|length > 0 %}
             {% partial 'blog/sections/posts-columns'
                 posts=latest.posts|slice(0, 3)

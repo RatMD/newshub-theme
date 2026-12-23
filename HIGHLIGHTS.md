@@ -1,19 +1,15 @@
 NewsHub / Highlights
 ====================
 
-## v2.0.0
-Version 2 introduces several breaking changes, most notably dropping support for OctoberCMS v2. The
+## v1.3.0
+Version 1.3 introduces several breaking changes, most notably dropping support for OctoberCMS v2. The
 theme now requires at least OctoberCMS v3.7 and officially recommends v4. In addition, the old
 esbuild-based development workflow has been replaced with a modern Vite setup featuring full HMR
 support.
 
-## v1.3.0
-Version 1.3.0 of the free NewsHub theme was skipped after a long development break that resulted in
-extensive rewrites across nearly every part of the template. All changes listed for this version are
-therefore released together with v2, including large-scale improvements to structure, styling,
-components and overall theme functionality.
+### Layouts and content
 
-- Added support for SitePicker (OctoberCMS 3.1) and multiple major third-party plugins (MagicForms, SmallContactForm, SmallGDPR, BlogVideoExtension, RainLab.User).
+- Added support for SitePicker (OctoberCMS 3.1) and multiple major third-party plugins (SmallContactForm 1.70+, SmallGDPR 2.x, RainLab.User 3.x and RainLab.Forum 2.x). MagicForms 1.6.x is deprecated.
 - Major expansion of Theme Options including color-scheme controls, CSS palette overrides, meta tag toggles and header behavior.
 - Added multiple new Page Builder configuration partials.
 - Added several sidebar widgets: Blog Comment, Image, Related Posts.

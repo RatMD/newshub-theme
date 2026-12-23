@@ -1,7 +1,7 @@
 {
     "name": "@rat.md/newshub-theme",
-    "version": "2.0.0",
-    "description": "A minimalist and responsive blog & magazine template with page builder and dark mode, designed with Bootstrap 5.3.",
+    "version": "1.3.0",
+    "description": "Responsive & Configurable Bootstrap 5 blog and magazine theme for OctoberCMS with a page builder and dark mode.",
     "keywords": [
         "template",
         "theme",
@@ -9,16 +9,16 @@
         "octobercms"
     ],
     "private": true,
-    "homepage": "https://github.com/ratMD/newshub-theme",
+    "homepage": "https://rat.md/projetcs/newshub-theme",
     "license": "MIT",
-    "author": "rat.md <info@rat.md> (https://rat.md)",
+    "author": "Sam <sam@rat.md> (https://rat.md)",
     "bugs": {
-        "url": "https://www.github.com/ratMD/newshub-theme/issues",
+        "url": "https://www.github.com/RatMD/newshub-theme/issues",
         "email": "sam@rat.md"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/ratMD/newshub-theme"
+        "url": "https://github.com/RatMD/newshub-theme"
     },
     "main": "resources/js/theme.js",
     "scripts": {

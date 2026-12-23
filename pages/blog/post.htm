@@ -31,12 +31,12 @@ function onEnd()
 
         if ($this->post->user) {
             $this['newshub'] = [
-                "meta_author" => $this->post->user->bloghub_display(),
+                "meta_author" => $this->post->user->bloghub->getDisplay(),
                 "meta_keywords" => implode(', ', $this->post->ratmd_bloghub_tags->map(fn ($el) => $el['slug'])->all())
             ];
         }
 
-        $layout = $this->post->ratmd_bloghub_meta->where('name', 'layout')->first()['value'] ?? 'default';
+        $layout = $this->post->bloghub->getMeta()['layout'] ?? 'default';
         if ($layout === 'heroimage') {
             $this['bodyClasses'] = 'overlay-navbar';
         }
@@ -47,7 +47,7 @@ function onEnd()
 }
 ?>
 ==
-{% set layout = post.ratmd_bloghub_meta_data.layout|default('default') %}
+{% set layout = post.bloghub.meta.layout|default('default') %}
 
 <div class="post-single post-layout-{{ layout }}">
     {% if layout != '' and layout != 'default' and hasPartial('blog/post-single-' ~ layout) %}

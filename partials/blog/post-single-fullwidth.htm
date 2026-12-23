@@ -22,10 +22,10 @@
             <div class="post-content px-lg-6">
                 {{ post.content_html | raw }}
 
-                {% if post.ratmd_bloghub_meta_data.images and post.featured_images|length > 1 %}
-                    {% if post.ratmd_bloghub_meta_data.images == 'carousel' %}
+                {% if post.bloghub.meta.images and post.featured_images|length > 1 %}
+                    {% if post.bloghub.meta.images == 'carousel' %}
                         {% partial "blog/components/carousel" images=post.featured_images|slice(1) %}
-                    {% elseif post.ratmd_bloghub_meta_data.images == 'gallery' %}
+                    {% elseif post.bloghub.meta.images == 'gallery' %}
                         {% partial "blog/components/gallery" images=post.featured_images|slice(1) %}
                     {% endif %}
                 {% endif %}
@@ -42,9 +42,9 @@
     {% if this.theme.similar_articles %}
         <footer class="pb-6">
             <div class="container">
-                {% set similarPosts = post.bloghub_similar_posts() %}
+                {% set similarPosts = post.bloghub.related(3) %}
                 {% if similarPosts|length > 0 %}
-                    <h2 class="mb-5">{{ 'posts.similar'|trans }}</h2>
+                    <h2 class="mb-5">{{ 'newshub.posts.similar'|trans }}</h2>
                     <div class="latest-posts">
                         {% partial 'blog/sections/posts-columns'
                             posts=similarPosts
@@ -53,9 +53,9 @@
                         %}
                     </div>
                 {% else %}
-                    {% set randomPosts = post.bloghub_random_posts() %}
+                    {% set randomPosts = post.bloghub.random(3) %}
                     {% if randomPosts|length > 0 %}
-                        <h2 class="mb-5">{{ 'posts.random'|trans }}</h2>
+                        <h2 class="mb-5">{{ 'newshub.posts.random'|trans }}</h2>
                         {% partial 'blog/sections/posts-columns'
                             posts=randomPosts
                             prefix='random'

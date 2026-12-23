@@ -27,8 +27,9 @@ date404OnInvalid = 0
 date404OnEmpty = 0
 tagAllowMultiple = 1
 
-[account]
-redirect = "account"
+[session]
+
+[cookiesConfig]
 
 [cookiesBar]
 ==
@@ -59,7 +60,9 @@ function onInit()
 }
 
 function onStart() {
-    $theme = \Cms\Classes\Theme::getActiveTheme()->getDirName();
+    $active = \Cms\Classes\Theme::getActiveTheme();
+    $source = $active->getParentTheme() ?? $active;
+    $theme = $source->getDirName();
 
     // Get version (ThemeManager::latestVersion() had a bug prior 2025/11/23)
     // @see https://github.com/octobercms/october/issues/5983
@@ -73,7 +76,7 @@ function onStart() {
     // Vite Bundle (dev only)
     $isProduction = app()->isProduction();
     $viteClass = class_exists(\Illuminate\Foundation\Vite::class);
-    $hotFile = public_path("themes/{$theme}/assets/.hot");
+    $hotFile = $source->getPath().'/assets/.hot';
     if (!$isProduction && $viteClass && file_exists($hotFile)) {
         $vite = new \Illuminate\Foundation\Vite;
         $vite->useBuildDirectory("themes/{$theme}/assets");
@@ -88,6 +91,7 @@ function onStart() {
 <!DOCTYPE html>
 <html lang="{{ currentLocale }}" class="no-js">
 <head>
+    {% component 'cookiesConfig' %}
     {% partial 'page/_meta' %}
 </head>
 <body class="theme-{{ this.theme.id }} {{ 'page-' ~ this.page.id }} layout-{{ this.layout.id }} {{ this.theme.enable_dark_scheme and this.theme.dark_scheme ? 'dark' : 'light' }}{{ bodyClasses is defined ? ' ' ~ bodyClasses: '' }}">

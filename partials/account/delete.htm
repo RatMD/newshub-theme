@@ -1,20 +1,21 @@
 
-{{ form_ajax('onDeactivate') }}
+{{ form_ajax('account::onDeleteUser', { flash: true }) }}
+    <input type="hidden" name="redirect" value="true" />
     <div class="form-group border">
-        <p class="m-0 p-4 fw-semibold">{{ 'site.user.delete_notice'|trans }}</p>
+        <p class="m-0 p-4 fw-semibold">{{ 'newshub.site.user.delete_notice'|trans }}</p>
     </div>
 
     <hr class="separator" />
 
     <div class="form-group">
-        <label for="accountDeletePassword">{{ 'site.user.current_password_label'|trans }}</label>
-        <input id="accountDeletePassword" type="text" name="name" class="form-control"
-            placeholder="{{ 'site.user.current_password_placeholder'|trans }}" autocomplete="current-password" required />
+        <label for="accountDeletePassword">{{ 'newshub.site.user.current_password_label'|trans }}</label>
+        <input id="accountDeletePassword" type="password" name="password" class="form-control"
+            placeholder="{{ 'newshub.site.user.current_password_placeholder'|trans }}" autocomplete="current-password" required />
     </div>
 
     <div class="form-group text-end">
         <button type="submit" name="action" value="delete" class="btn btn-danger">
-            <b>{{ 'site.user.delete_account_submit'|trans }}</b>
+            <b>{{ 'newshub.site.user.delete_account_submit'|trans }}</b>
         </button>
     </div>
 {{ form_close() }}

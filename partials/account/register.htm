@@ -1,32 +1,31 @@
 
-{% if canRegister %}
-    {{ form_ajax('onRegister') }}
+{% if awaitingActivation or awaitingApproval %}
+    <p>{{ (awaitingActivation ? 'newshub.site.user.awaiting_activation' : 'newshub.site.user.awaiting_approval')|trans }}</p>
+{% elseif canRegister %}
+    {{ form_ajax('registration::onRegister', { flash: true, update: { 'account::default': '#newsHubAccount' } }) }}
         <div class="form-group">
-            <label for="accountRegisterUsername">{{ 'site.user.username_label'|trans }}</label>
-            <input id="accountRegisterUsername" type="text" name="username" class="form-control"
-                placeholder="{{ 'site.user.username_placeholder'|trans }}" autocomplete="username" required />
-        </div>
-
-        <div class="form-group">
-            <label for="accountRegisterEmail">{{ 'site.user.email_label'|trans }}</label>
+            <label for="accountRegisterEmail">{{ 'newshub.site.user.email_label'|trans }}</label>
             <input id="accountRegisterEmail" type="email" name="email" class="form-control"
-                placeholder="{{ 'site.user.email_placeholder'|trans }}" autocomplete="email" required />
+                placeholder="{{ 'newshub.site.user.email_placeholder'|trans }}" autocomplete="email" required />
         </div>
 
         <div class="form-group">
-            <label for="accountRegisterName">{{ 'site.user.name_label'|trans }}</label>
-            <input id="accountRegisterName" type="text" name="name" class="form-control"
-                placeholder="{{ 'site.user.name_placeholder'|trans }}" autocomplete="name" />
+            <label for="accountRegisterName">{{ 'newshub.site.user.first_name'|trans }}</label>
+            <input id="accountRegisterName" type="text" name="first_name" class="form-control" autocomplete="given-name" required />
+        </div>
+        <div class="form-group">
+            <label for="accountRegisterLastName">{{ 'newshub.site.user.last_name'|trans }}</label>
+            <input id="accountRegisterLastName" type="text" name="last_name" class="form-control" autocomplete="family-name" />
         </div>
 
         <div class="form-group">
-            <label for="accountRegisterPassword">{{ 'site.user.password_label'|trans }}</label>
+            <label for="accountRegisterPassword">{{ 'newshub.site.user.password_label'|trans }}</label>
             <input id="accountRegisterPassword" type="password" name="password" class="form-control"
-                placeholder="{{ 'site.user.password_placeholder'|trans }}" autocomplete="new-password" required />
+                placeholder="{{ 'newshub.site.user.password_placeholder'|trans }}" autocomplete="new-password" required />
         </div>
 
         <div class="form-group text-end">
-            <button type="submit" name="action" value="register" class="btn btn-dark">{{ 'site.user.create_account_submit'|trans }}</button>
+            <button type="submit" name="action" value="register" class="btn btn-dark">{{ 'newshub.site.user.create_account_submit'|trans }}</button>
         </div>
     {{ form_close() }}
 {% endif %}

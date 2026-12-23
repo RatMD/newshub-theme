@@ -1,42 +1,36 @@
-{{ form_ajax('onSignin') }}
-    {% if loginAttribute == 'email' %}
+{{ form_ajax('authentication::onLogin', { flash: true }) }}
+    {% if not authentication.showUsernameField %}
         <div class="form-group">
-            <label for="accountSignInEmail">{{ 'site.user.email_label'|trans }}</label>
-            <input id="accountSignInEmail" type="email" name="login" class="form-control"
-                placeholder="{{ 'site.user.email_placeholder'|trans }}" autocomplete="email" required />
-        </div>
-    {% elseif loginAttribute == 'username' %}
-        <div class="form-group">
-            <label for="accountSignInUsername">{{ 'site.user.username_label'|trans }}</label>
-            <input id="accountSignInUsername" type="text" name="login" class="form-control"
-                placeholder="{{ 'site.user.username_placeholder'|trans }}" autocomplete="username" required />
+            <label for="accountSignInEmail">{{ 'newshub.site.user.email_label'|trans }}</label>
+            <input id="accountSignInEmail" type="email" name="email" class="form-control"
+                placeholder="{{ 'newshub.site.user.email_placeholder'|trans }}" autocomplete="email" required />
         </div>
     {% else %}
         <div class="form-group">
-            <label for="accountSignInUser">{{ 'site.user.user_label'|trans }}</label>
-            <input id="accountSignInUser" type="text" name="login" class="form-control"
-                placeholder="{{ 'site.user.user_placeholder'|trans }}" autocomplete="username" required />
+            <label for="accountSignInUsername">{{ 'newshub.site.user.username_label'|trans }}</label>
+            <input id="accountSignInUsername" type="text" name="username" class="form-control"
+                placeholder="{{ 'newshub.site.user.username_placeholder'|trans }}" autocomplete="username" required />
         </div>
     {% endif %}
 
     <div class="form-group">
-        <label for="accountSignInPassword">{{ 'site.user.password_label'|trans }}</label>
+        <label for="accountSignInPassword">{{ 'newshub.site.user.password_label'|trans }}</label>
         <input id="accountSignInPassword" type="password" name="password" class="form-control"
-            placeholder="{{ 'site.user.password_placeholder'|trans }}" autocomplete="current-password" required />
+            placeholder="{{ 'newshub.site.user.password_placeholder'|trans }}" autocomplete="current-password" required />
     </div>
 
-    {% if rememberLoginMode == 'ask' %}
+    {% if authentication.showRememberMe %}
         <div class="form-group">
             <div class="form-check">
                 <input id="accountSignInRemember" class="form-check-input" type="checkbox" name="remember" value="1" />
                 <label for="accountSignInRemember" class="form-check-label">
-                    {{ 'site.user.logged_in_label'|trans }}
+                    {{ 'newshub.site.user.logged_in_label'|trans }}
                 </label>
             </div>
         </div>
     {% endif %}
 
     <div class="form-group text-end">
-        <button type="submit" name="action" value="register" class="btn btn-dark">{{ 'site.user.sign_in_submit'|trans }}</button>
+        <button type="submit" name="action" value="login" class="btn btn-dark">{{ 'newshub.site.user.sign_in_submit'|trans }}</button>
     </div>
 {{ form_close() }}

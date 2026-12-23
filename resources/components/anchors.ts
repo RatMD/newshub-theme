@@ -13,7 +13,7 @@ function invokeAnchors(root: HTMLElement) {
     let firstIsTop = headers.length < anchors.length;
     for (let i = 0; i < headers.length; i++) {
         if (i === 0 && firstIsTop) {
-            anchors[i].addEventListener('click', (ev) => {
+            anchors[i]?.addEventListener('click', (ev) => {
                 ev.preventDefault();
                 window.scrollTo({
                     top: 0,
@@ -23,7 +23,8 @@ function invokeAnchors(root: HTMLElement) {
         }
 
         let header = headers[i];
-        let anchor = anchors[firstIsTop? i+1: i].firstElementChild as HTMLAnchorElement;
+        const anchor = anchors[firstIsTop ? i + 1 : i]?.firstElementChild;
+        if (!header || !(anchor instanceof HTMLAnchorElement)) continue;
         if (!header.id || header.id === '') {
             header.id = anchor.hash.slice(1);
         } else {
@@ -35,7 +36,7 @@ function invokeAnchors(root: HTMLElement) {
     let currentHash = location.hash;
     if (currentHash && currentHash.length > 0) {
         let currentHeader = Array.from(headers).filter(h => h.id === currentHash.slice(1));
-        currentHeader[0].scrollIntoView();
+        currentHeader[0]?.scrollIntoView();
     }
 }
 

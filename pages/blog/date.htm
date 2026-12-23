@@ -25,11 +25,11 @@ dateFilter = "{{ :date }}"
 function onEnd()
 {
     if (!empty($this->dateType)) {
-        $this->page->title = \RainLab\Translate\Models\Message::trans('archive.' . $this->dateType . '_archive');
+        $this->page->title = \Lang::get('newshub.archive.' . $this->dateType . '_archive');
         $this->page->title .= ': ' . $this->dateFormat;
 
         if ($this->page->meta_title) {
-            $this->page->meta_title = \RainLab\Translate\Models\Message::trans('archive.' . $this->dateType . '_archive');
+            $this->page->meta_title = \Lang::get('newshub.archive.' . $this->dateType . '_archive');
             $this->page->meta_title .= ': ' . $this->dateFormat;
         }
     }
@@ -39,7 +39,7 @@ function onEnd()
 <section class="section section-with-sidebar section-posts py-6">
     <div class="container">
         <div class="main-area">
-            <h1 class="mb-5">{{ ('archive.' ~ dateType ~ '_archive')|trans }}: {{ dateFormat }}</h1>
+            <h1 class="mb-5">{{ ('newshub.archive.' ~ dateType ~ '_archive')|trans }}: {{ dateFormat }}</h1>
 
             {% partial 'blog/sections/posts-list'
                 posts=posts

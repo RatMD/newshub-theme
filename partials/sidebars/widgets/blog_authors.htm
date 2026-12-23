@@ -35,12 +35,12 @@ function onEnd()
             <ul class="list-group list-group-flush">
                 {% for author in widget_authors %}
                     <li class="list-group-item">
-                        <a href="{{ ('magazine/author/' ~ author.bloghub_slug()) | app }}" title="{{ 'archive.author_archive'|trans }}: {{ author.bloghub_display() }}">
+                        <a href="{{ ('magazine/author/' ~ author.bloghub.slug) | app }}" title="{{ 'newshub.archive.author_archive'|trans }}: {{ author.bloghub.display }}">
                             {% if config.avatars and author.avatar %}
-                                <img src="{{ author.avatar.path }}" alt="{{ 'alt.avatar'|trans }}" class="list-group-image" />
+                                <img src="{{ author.avatar.path }}" alt="{{ 'newshub.alt.avatar'|trans }}" class="list-group-image" />
                             {% endif %}
 
-                            <span>{{ author.bloghub_display() }}</span>
+                            <span>{{ author.bloghub.display }}</span>
 
                             {% if config.counter %}
                                 {% set count = author.posts_count | default(0) %}

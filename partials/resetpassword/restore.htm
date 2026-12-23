@@ -1,16 +1,13 @@
 <div id="account-restore-tab-pane" class="tab-pane fade show active" role="tabpanel" tabindex="0">
-    <form
-        data-request="{{ __SELF__ }}::onRestorePassword"
-        data-request-update="'{{ __SELF__ }}::reset': '#partialUserResetForm'"
-    >
+    <form method="post" data-request="authentication::onRecoverPassword" data-request-flash>
         <div class="form-group">
-            <label for="accountRememberEmail">{{ 'site.user.email_label'|trans }}</label>
+            <label for="accountRememberEmail">{{ 'newshub.site.user.email_label'|trans }}</label>
             <input id="accountRememberEmail" type="email" name="email" class="form-control"
-                placeholder="{{ 'site.user.email_placeholder'|trans }}" autocomplete="email" required />
+                placeholder="{{ 'newshub.site.user.email_placeholder'|trans }}" autocomplete="email" required />
         </div>
 
         <div class="form-group text-end">
-            <button type="submit" name="action" value="forgot" class="btn btn-dark">{{ 'site.user.forgot_submit'|trans }}</button>
+            <button type="submit" name="action" value="forgot" class="btn btn-dark">{{ 'newshub.site.user.forgot_submit'|trans }}</button>
         </div>
     </form>
 </div>

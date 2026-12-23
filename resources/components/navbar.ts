@@ -72,7 +72,7 @@ class Navbar {
      * Scroll Animation Frame ID (used for scroll tracker)
      * @var mixed
      */
-    scrolledAnimationId = null;
+    scrolledAnimationId: number | null = null;
 
     /**
      * Last scroll Y number (used for scroll tracker)
@@ -140,7 +140,7 @@ class Navbar {
             el.addEventListener('click', this.toggleSubMenu.bind(this, el));
         });
         Array.from(this.root.querySelectorAll('.nav-title')).map((el: HTMLElement) => {
-            let toggler = el.parentElement.querySelector('.navbar-subnav-toggler');
+            let toggler = el.parentElement?.querySelector('.navbar-subnav-toggler');
             if (toggler) {
                 el.addEventListener('click', this.toggleSubMenu.bind(this, toggler));
             }

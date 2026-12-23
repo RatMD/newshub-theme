@@ -25,10 +25,10 @@ authorFilter = "{{ :slug }}"
 function onEnd()
 {
     if (!empty($this->author)) {
-        $this->page->title .= ': ' . $this->author->bloghub_display();
+        $this->page->title .= ': ' . $this->author->bloghub->getDisplay();
 
         if ($this->page->meta_title) {
-            $this->page->meta_title .= ': ' . $this->author->bloghub_display();
+            $this->page->meta_title .= ': ' . $this->author->bloghub->getDisplay();
         }
     }
 }
@@ -37,7 +37,7 @@ function onEnd()
 <section class="section section-with-sidebar section-posts py-6">
     <div class="container">
         <div class="main-area">
-            <h1 class="mb-5">{{ 'archive.author_archive'|trans }}: {{ author.bloghub_display() }}</h1>
+            <h1 class="mb-5">{{ 'newshub.archive.author_archive'|trans }}: {{ author.bloghub.display }}</h1>
 
             {% if posts|length > 0 %}
                 {% partial 'blog/sections/posts-list'

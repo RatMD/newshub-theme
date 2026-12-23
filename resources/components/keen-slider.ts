@@ -183,7 +183,8 @@ class KeenSliderNewsHub {
 
                 if (typeof keenSliderOptions.breakpoints !== 'undefined') {
                     for (let key in keenSliderOptions.breakpoints) {
-                        keenSliderOptions.breakpoints[key].loop = true;
+                        const breakpoint = keenSliderOptions.breakpoints[key];
+                        if (breakpoint) breakpoint.loop = true;
                     }
                 }
                 break;
@@ -245,7 +246,7 @@ class KeenSliderNewsHub {
             this.slider.prev();
         } else {
             let idx = typeof direction === 'string' ? parseInt(direction) : direction;
-            let per = typeof this.slider.options.slides === 'object' ? this.slider.options.slides.perView as number : 1;
+            let per = this.slider.options.slides && typeof this.slider.options.slides === 'object' ? this.slider.options.slides.perView as number : 1;
             let len = this.slider.track.details.slides.length;
 
             if (per === 1) {
@@ -265,7 +266,7 @@ class KeenSliderNewsHub {
      * @param keenSliderOptions
      */
     protected forceResponsiveBreakpoints(keenSliderOptions: KeenSliderOptions) {
-        if (typeof keenSliderOptions.slides !== 'object') {
+        if (!keenSliderOptions.slides || typeof keenSliderOptions.slides !== 'object') {
             return keenSliderOptions;
         }
 
@@ -350,7 +351,7 @@ class KeenSliderNewsHub {
     public pluginFade(slider: KeenSliderInstance) {
         slider.on('detailsChanged', (slider) => {
             slider.slides.forEach((element: HTMLElement, idx: number) => {
-                element.style.opacity = `${slider.track.details.slides[idx].portion}`;
+                element.style.opacity = `${slider.track.details.slides[idx]?.portion ?? 0}`;
             });
         });
     }
@@ -362,7 +363,8 @@ class KeenSliderNewsHub {
      * @param slider Current KeenSlider instance.
      */
     public pluginZoom(slider: KeenSliderInstance) {
-        const scaleElement = (element: HTMLElement, portion: number) => {
+        const scaleElement = (element: HTMLElement | null, portion: number) => {
+            if (!element) return;
             let scale_size = 0.7
             let scale = 1 - (scale_size - scale_size * portion)
             let style = `scale(${scale})`;
@@ -374,8 +376,8 @@ class KeenSliderNewsHub {
         slider.on('detailsChanged', (slider) => {
             const slides = slider.track.details.slides
             slider.slides.forEach((element, idx) => {
-                scaleElement(element.querySelector(".slide-image"), slides[idx].portion)
-                scaleElement(element.querySelector(".slide-content"), slides[idx].portion)
+                scaleElement(element.querySelector(".slide-image"), slides[idx]?.portion ?? 0)
+                scaleElement(element.querySelector(".slide-content"), slides[idx]?.portion ?? 0)
             });
         });
     }
@@ -424,13 +426,13 @@ class KeenSliderNewsHub {
      */
     public pluginIndicators(slider: KeenSliderInstance) {
         let custom = typeof this.config.indicators === 'string';
-        let indicators: HTMLElement[] = custom ? query(this.config.indicators as string, this.root.parentElement) : [];
+        let indicators: HTMLElement[] = custom ? query(this.config.indicators as string, this.root.parentElement ?? this.root) : [];
 
         // Create Indicators
         const createIndicators = ((slider: KeenSliderInstance) => {
             let len = slider.slides.length;
             let abs = slider.track.details.abs;
-            let per = typeof slider.options.slides === 'object' ? (slider.options.slides.perView as number) : 1;
+            let per = slider.options.slides && typeof slider.options.slides === 'object' ? (slider.options.slides.perView as number) : 1;
             let num = Math.ceil(len / per);
 
             for (let i = 0; i < num; i++) {
@@ -456,7 +458,7 @@ class KeenSliderNewsHub {
 
             let len = slider.slides.length;
             let abs = slider.track.details.abs;
-            let per = typeof slider.options.slides === 'object' ? (slider.options.slides.perView as number) : 1;
+            let per = slider.options.slides && typeof slider.options.slides === 'object' ? (slider.options.slides.perView as number) : 1;
             let num = per === 1 ? abs : Math.floor(abs / per);
 
             // Select Last Indicator, when last 'page' is smaller then perView
@@ -481,7 +483,7 @@ class KeenSliderNewsHub {
                 return;
             }
 
-            let buttons = indicators[0].parentElement;
+            let buttons = indicators[0]?.parentElement;
             if (buttons && buttons.parentElement) {
                 buttons.remove();
                 indicators = [];
@@ -498,7 +500,7 @@ class KeenSliderNewsHub {
                 el.addEventListener('click', (ev) => {
                     let pos = el.dataset.slideTo || el.dataset.keenSliderIndicator;
                     ev.preventDefault();
-                    this.slideTo(pos);
+                    if (pos !== undefined) this.slideTo(pos);
                 });
             });
 
@@ -529,7 +531,7 @@ class KeenSliderNewsHub {
      */
     public pluginControls(slider: KeenSliderInstance) {
         let custom = typeof this.config.controls === 'string';
-        let controls: HTMLElement[] = custom ? query(this.config.controls as string, this.root.parentElement) : [];
+        let controls: HTMLElement[] = custom ? query(this.config.controls as string, this.root.parentElement ?? this.root) : [];
 
         // Create Controls
         const createControls = ((slider: KeenSliderInstance) => {
@@ -574,7 +576,7 @@ class KeenSliderNewsHub {
                 } else {
                     let abs = slider.track.details.abs;
                     let len = slider.track.details.slides.length;
-                    let per = typeof slider.options.slides === 'object' ? (slider.options.slides.perView as number) : 1;
+                    let per = slider.options.slides && typeof slider.options.slides === 'object' ? (slider.options.slides.perView as number) : 1;
                     let pos = control.dataset.slideTo || control.dataset.keenSliderControl;
 
                     if (pos === 'prev' || pos === 'previous') {
@@ -592,7 +594,7 @@ class KeenSliderNewsHub {
                 return;
             }
 
-            let buttons = controls[0].parentElement;
+            let buttons = controls[0]?.parentElement;
             if (buttons && buttons.parentElement) {
                 buttons.remove();
                 controls = [];
@@ -654,7 +656,7 @@ async function invokeKeenSlider() {
     await ready();
 
     query('[data-keen-slider]').map((el: HTMLElement) => {
-        let config = parseJson(el.dataset.keenSlider.trim()) || {};
+        let config = parseJson((el.dataset.keenSlider ?? '').trim()) || {};
 
         for (let [key, defaultValue] of Object.entries(KeenSliderNewsHub.defaults)) {
             if (!el.hasAttribute(`data-keen-slider-${key}`)) {

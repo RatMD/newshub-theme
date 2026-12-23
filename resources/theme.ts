@@ -1,6 +1,5 @@
 import './styles/theme.scss';
 
-import './vendors/embla';
 import './vendors/bootstrap';
 import './vendors/bootstrap-lightbox';
 import './vendors/keen-slider';

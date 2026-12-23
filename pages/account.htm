@@ -10,19 +10,18 @@ localeTitle[de] = "Erstelle ein Benutzerkonto oder melde dich an"
 localeTitleSignIn[de] = "Verwalte dein Benutzerkonto"
 
 [account]
+isDefault = 1
+
+[authentication]
+rememberMe = "ask"
 redirect = "account"
-paramCode = "code"
+
+[registration]
+redirect = "account"
+
+[resetPassword]
 ==
 <?php
-function onStart()
-{
-    if ($this->controller->param('code') === 'logout') {
-        Auth::logout();
-        Flash::forget('error');
-        Flash::success(\RainLab\Translate\Models\Message::trans('site.user.logged_out'));
-        return redirect('/account');
-    }
-}
 function onEnd()
 {
     if (!empty($this['user'])) {
@@ -48,7 +47,7 @@ function onEnd()
 
     <article class="section py-6">
         <div class="container">
-            <div class="page-content main-area">
+            <div class="page-content main-area" id="newsHubAccount">
                 {% component "account" %}
             </div>
         </div>

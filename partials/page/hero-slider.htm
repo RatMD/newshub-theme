@@ -4,7 +4,7 @@
 function onStart() {
     if ($this->layout->hasComponent('blogPosts')) {
         $postPage = $this->layout->getComponent('blogPosts')->property('postPage');
-        $categoryPage = $this->layout->getComponent('blogPosts')->property('postPage');
+        $categoryPage = $this->layout->getComponent('blogPosts')->property('categoryPage');
     }
     if (!isset($postPage) || empty($postPage)) {
         $postPage = 'blog/post';
@@ -49,9 +49,9 @@ function onStart() {
                         {% endif %}
                     </div>
                     <div class="slide-content">
-                        {% if post.ratmd_bloghub_meta_data.simple_title is defined and post.ratmd_bloghub_meta_data.simple_subtitle is defined %}
-                            <div class="content-subtitle">{{ post.ratmd_bloghub_meta_data.simple_subtitle }}</div>
-                            <div class="content-title">{{ post.ratmd_bloghub_meta_data.simple_title }}</div>
+                        {% if post.bloghub.meta.simple_title is defined and post.bloghub.meta.simple_subtitle is defined %}
+                            <div class="content-subtitle">{{ post.bloghub.meta.simple_subtitle }}</div>
+                            <div class="content-title">{{ post.bloghub.meta.simple_title }}</div>
                         {% else %}
                             <div class="content-title">{{ post.title }}</div>
                         {% endif %}

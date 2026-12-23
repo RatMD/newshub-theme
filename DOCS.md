@@ -1,4 +1,4 @@
-# NewsHub v1.2.2 - Documentation
+# NewsHub v1.3.0 - Documentation
 Welcome on the NewsHub documentation page.
 
 ## Need Support?
@@ -40,23 +40,30 @@ The primary focus of version 1.2.0 is the new **Page Builder**, which allows to 
 6. Template Resources
 
 ## Requirements
-We recommend using this template with the latest OctoberCMS **v3** version, however support for v2 is still available.
+Use RainLab.Blog 1.7.3 on October CMS 3.7. October CMS 4.2+ also supports Blog 2.0.2.
+Install BlogHub 1.5 and seed the parent theme with `php artisan theme:seed ratmd-newshub`.
+Use the native trans filter with newshub.* keys from lang/en.json and lang/de.json.
+The YAML messages are retained for legacy partials.
 
 - Modern Browser (IE and Edge Legacy are NOT supported!)
-- PHP 7.4+ / 8.0+
-- OctoberCMS v2 / v3
+- PHP 8.0+ subject to CMS requirements
+- OctoberCMS 3.7 or 4.2+
 - Plugin: [RainLab.Blog](https://octobercms.com/plugin/rainlab-blog)
-- Plugin: [RainLab.Pages](https://octobercms.com/plugin/rainlab-pages)
-- Plugin: [RainLab.Sitemap](https://octobercms.com/plugin/rainlab-sitemap)
-- Plugin: [RainLab.Translate](https://octobercms.com/plugin/rainlab-translate)
+- Plugin: [RainLab.Pages](https://octobercms.com/plugin/rainlab-pages) 2.x (2.2.7) or 3.x (3.1.3, requires October CMS 4.4+)
+- Plugin: [RainLab.Sitemap](https://octobercms.com/plugin/rainlab-sitemap) 1.x (1.2.8). Create a sitemap definition for the active theme.
+- Plugin: [RainLab.Translate](https://octobercms.com/plugin/rainlab-translate) 2.x (2.3.3). No 3.x release was available for testing.
 - Plugin: [RatMD.BlogHub](https://octobercms.com/plugin/ratmd-bloghub)
 
-### Supports
-The following plugins are not required but supported by the **NewsHub** template:
 
-- Plugin: [JanVince.SmallContactForm](https://octobercms.com/plugin/janvince-smallcontactform)
-- Plugin: [RainLab.BlogVideoExtension](https://octobercms.com/plugin/rainlab-blogvideoextension)
-- Plugin: [RainLab.User](https://octobercms.com/plugin/rainlab-user)
+### Optional plugins
+NewsHub 1.3 targets the following plugin versions. The versions in parentheses were tested on
+October CMS 3.7.19 and 4.4.15 with Blog 1.7.3. Check each plugin's own CMS requirements.
+
+- [BlakeJones.MagicForms](https://octobercms.com/plugin/blakejones-magicforms) 1.6.x (1.6.6, deprecated in NewsHub). Use SmallContactForm for new forms.
+- [JanVince.SmallContactForm](https://octobercms.com/plugin/janvince-smallcontactform) >=1.70.0, <2.0 (1.70.0). Configure fields in the plugin settings before using the contact page.
+- [JanVince.SmallGDPR](https://octobercms.com/plugin/janvince-smallgdpr) 2.x (2.0.3). Configure cookie groups and scripts in the plugin. Child layouts need cookiesConfig in the head and cookiesBar in the body.
+- [RainLab.Forum](https://octobercms.com/plugin/rainlab-forum) 2.x (2.0.3) with RainLab.User 3.x.
+- [RainLab.User](https://octobercms.com/plugin/rainlab-user) 3.x (3.9.0). Use email login for the registration flow. The header opens the account page. Child themes with old account or cookie overrides must update them.
 
 
 ## Template Settings
@@ -93,7 +100,7 @@ The template provides the following settings:
 - **Use Sticky Header** - Shows the header always on top of the viewport, when the user scrolls down.
 - **Show Color Switch** - Shows an additional color switch button to change the applied color scheme.
 - **Show Languages Menu** - Shows an additional button to switch to a different website language.
-- **Show Search Button** (_NEW_) - Shows a search button with an overlay input field on click (requires RatMD.BlogHub 1.3.0).
+- **Show Search Button** (_NEW_) - Shows a search button with an overlay input field on click (requires RatMD.BlogHub 1.5.0).
 - **Show Hero Slider** - Shows the main hero slider on the homepage.
 - **Hero Slider Number of Posts** - Change the number of posts shown in the hero slider.
 - **Hero Slider Category** - Select the desired Category for the hero post list.
@@ -726,12 +733,10 @@ The additional teaser text to be shown.
 The main content used for this content element.
 
 ## Template Resources
-The **NewsHub** template package also contains our development bundle, built upon node.js, rollup, scss and JavaScript. The source files itself are located int he `resources` directory, more information about the bundling process itself can be found in the `package.json` and `rollup.config.js` files.
+NewsHub uses Vite to compile TypeScript and SCSS from the resources directory.
+Run these commands from the parent theme directory.
 
-Available Commands:
-
-- `npm run build:js` - Build the JavaScript source files
-- `npm run watch:js` - Watch and build the JavaScript source files
-- `npm run build:css` - Build the SCSS source files
-- `npm run watch:css` - Watch and build the SCSS source files
-- `npm run build:vendors` - Build the required dependencies (as listed above)
+- `npm ci` installs the locked dependencies.
+- `npm run build` builds production assets.
+- `npm run watch` rebuilds assets when files change.
+- `npm run dev` starts the Vite development server with hot reloading.

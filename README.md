@@ -1,158 +1,111 @@
-NewsHub - Free Magazine Template
-================================
-**NewsHub** is a free, premium-quality, minimalist, and fully responsive Blog & Magazine template
-built exclusively for **OctoberCMS**. It offers a clean, configurable structure powered by
-**Bootstrap 5.3**, includes elegant **Bootstrap Icons**, and integrates the versatile, responsive,
-and feature-rich **Embla Carousel** package.
+NewsHub - Blog and Magazine Theme for OctoberCMS
+================================================
 
-- [View the Demo-Website](https://newshub.rat.md)
-- [View the Documentation](https://docs.rat.md/newshub)
+**NewsHub** is a responsive OctoberCMS theme for blogs and online magazines. Its minimalist design 
+pairs distinctive Alegreya Sans headlines with generous spacing and large photographs. A full-width 
+slider puts lead stories in focus, while a three-column grid gives readers a quick look at the 
+latest articles.
 
-![Theme Preview](assets/images/theme-preview.png)
+Built on Bootstrap 5, NewsHub lets you tailor each story to its subject. Open a photo essay with a 
+large image, add a gallery to a travel journal or give a long read the full page. Choose your own 
+colors and offer readers both light and dark modes.
 
-**Read More**
-- [Requirements](#requirements)
-- [Getting Started](#getting-started)
-- [Features](#features)
-- [Development](#development)
-- [Need Support](#need-support)
+Visit [themes.rat.md/newshub](https://themes.rat.md/newshub) for a live demonstration.
 
+- [Source Code](https://github.com/RatMD/newshub-theme)
+- [Documentation](https://docs.rat.md/newshub-theme)
+- [Demonstration](https://themes.rat.md/newshub)
+- [OctoberCMS Marketplace](https://octobercms.com/theme/ratmd-newshub)
+
+## Features
+
+- Build pages with **18 content elements**, from accordions to galleries.
+- Customize **light and dark modes**, colors, headers and navigation.
+- Highlight featured stories with a **touch-friendly slider**.
+- Choose **article layouts** with hero images, galleries or full-width content.
+- Arrange **sidebar widgets** for the homepage, archives, pages and posts.
+- Browse **author, date and tag archives** or subscribe to the RSS feed.
+- Show **comments**, visitor counts and related posts with BlogHub.
+- Switch sites with the **site picker** and use English or German translations.
+- Import **demo articles and images** to explore the layouts.
+- Free/To/Use - MIT Licensed and Open Source <3
 
 ## Requirements
-We recommend using this template with the latest **OctoberCMS v4** release together with
-**RainLab.Translate v2+**. OctoberCMS **v3+** installations using **RainLab.Translate v1.9+** are
-still supported.
 
-- Modern browser _(IE / Edge Legacy are not supported)_
-- PHP **8.0+**
-- OctoberCMS **v3+ / v4+** _(recommended: v4+)_
-- Plugin: [RainLab.Blog](https://octobercms.com/plugin/rainlab-blog)
-- Plugin: [RainLab.Pages](https://octobercms.com/plugin/rainlab-pages)
-- Plugin: [RainLab.Sitemap](https://octobercms.com/plugin/rainlab-sitemap)
-- Plugin: [RainLab.Translate](https://octobercms.com/plugin/rainlab-translate) _(supported: v1.9+ and v2.0+)_
-- Plugin: [RatMD.BlogHub](https://octobercms.com/plugin/ratmd-bloghub) _(required: v1.5+)_
+NewsHub 1.3 is the final 1.x release and the last to support OctoberCMS 3.
 
-### Supports
-The following plugins are not required but are fully supported by the **NewsHub** template:
+- A modern browser
+- PHP 8.0+ or the higher version required by your OctoberCMS installation
+- [OctoberCMS](https://octobercms.com/) 3.7 or 4.2+
+- [RatMD.BlogHub](https://octobercms.com/plugin/ratmd-bloghub) 1.5.x
+- [RainLab.Blog](https://octobercms.com/plugin/rainlab-blog) 1.x or 2.x
+- [RainLab.Pages](https://octobercms.com/plugin/rainlab-pages) 2.x or 3.x
+- [RainLab.Sitemap](https://octobercms.com/plugin/rainlab-sitemap) 1.x
+- [RainLab.Translate](https://octobercms.com/plugin/rainlab-translate) 2.x
 
-- Plugin: [BlakeJones.MagicForms](https://octobercms.com/plugin/blakejones-magicforms) _(v1.6+)_
-- Plugin: [JanVince.SmallContactForm](https://octobercms.com/plugin/janvince-smallcontactform) _(v1.62+)_
-- Plugin: [JanVince.SmallGDPR](https://octobercms.com/plugin/janvince-smallgdpr) _(v1.21+)_
-- Plugin: [RainLab.Forum](https://octobercms.com/plugin/rainlab-forum) _(v2.0+)_
-- Plugin: [RainLab.User](https://octobercms.com/plugin/rainlab-user) _(v1.6+ and v2.0+)_
+| OctoberCMS | RainLab.Blog | RainLab.Pages |
+| ---------- | ------------ | ------------- |
+| 3.7        | 1.x          | 2.x           |
+| 4.2–4.3    | 1.x or 2.x   | 2.x           |
+| 4.4+       | 1.x or 2.x   | 2.x or 3.x    |
 
-### Dependencies
-The following dependencies are bundled with the template:
+### Supported Plugins
 
-- [Bootstrap](https://getbootstrap.com) **v5.3.8** – MIT licensed
-- [Bootstrap Icons](https://icons.getbootstrap.com) **v1.10.3** – MIT licensed
-- [Flag Icons](https://flagicons.lipis.dev/) – MIT licensed
-- [Embla Carousel](https://www.embla-carousel.com/) **v8.6.0** – MIT licensed
-- [@rat.md/bs-lightbox](https://ratmd.github.io/bs-lightbox/) **v1.1.1** – MIT licensed
-- jQuery* (only for OctoberCMS v2; see note below) – MIT licensed
+These integrations are optional. Install only the plugins your site needs.
 
-**Note:** \
-For OctoberCMS **v2**, jQuery is included automatically using October’s provided version. \
-For OctoberCMS **v3+**, jQuery is *not* included unless you explicitly enable the **“Embed jQuery”**
-option in the theme configuration.
+- [RainLab.User](https://octobercms.com/plugin/rainlab-user) 3.x for registration, email login and account settings.
+- [RainLab.Forum](https://octobercms.com/plugin/rainlab-forum) 2.x with RainLab.User 3.x for community discussions.
+- [JanVince.SmallContactForm](https://octobercms.com/plugin/janvince-smallcontactform) 1.70.0 or later within 1.x for contact forms.
+- [JanVince.SmallGDPR](https://octobercms.com/plugin/janvince-smallgdpr) 2.x for the cookie banner and consent settings.
+- [BlakeJones.MagicForms](https://octobercms.com/plugin/blakejones-magicforms) 1.6.x is **deprecated in NewsHub**. Use SmallContactForm for new forms.
 
+## Installation
 
-## Getting Started
-You can install the **NewsHub** template by adding the theme to your project through the OctoberCMS
-Marketplace, or by using the artisan command:
+Run the following command from your OctoberCMS project root.
 
 ```sh
 php artisan theme:install RatMD.NewsHub
 ```
 
-To use the latest development version (not recommended for production websites), run:
+Check the required plugin versions above. In the OctoberCMS backend, activate the generated child 
+theme and customize its layout, colors and sidebars. Use the child theme for your overrides so they 
+survive parent theme updates.
+
+To try the sample layouts, run this optional command on a development site.
 
 ```sh
-php artisan theme:install RatMD.NewsHub --from=git@github.com:ratmd/newshub-theme.git --want=develop
+php artisan theme:seed ratmd-newshub
 ```
 
-For a quick preview of what the template can actually do, we recommend seeding the demo content:
+Use the parent theme name even when the child theme is active. The importer adds demo posts, images 
+and layout settings. It skips existing post slugs.
 
-```sh
-php artisan theme:seed ratmd-newsHub
-```
+Create a sitemap definition for the active theme. If you use SmallContactForm, configure its fields 
+before opening the contact page. For SmallGDPR, define your cookie groups and scripts in the plugin 
+settings.
 
+See the [NewsHub setup guide](https://docs.rat.md/newshub-theme) for more details.
 
-## Features
-NewsHub is a feature-rich, modern, and highly configurable template for OctoberCMS. Here are some
-key highlights:
+## Thanks to
 
-- Fully **responsive**, mobile-first design...
-- ... using **Bootstrap 5.3** with **Bootstrap Icons 1.13** (icons available as partials)
-- **Multi-language support** via RainLab.Translate
-- **Site Picker** integration (OctoberCMS v3.1+)
-- **Page Builder** with 18 customizable Bootstrap-based and custom components, such as Accordion,
-  Alert, Card, Card Group, Carousel, Content, Double-Click, Flexbox Container, Gallery, Header,
-  Image, List, Quote, Section, Separator, Slider, Tabs, Text with Teaser
-- **4 menu positions**: Main Menu, Social Links, Meta Menu, Footer Menu
-- **3 sidebar positions**: Homepage, Post, Static Page (with widget support)
-- **2 color schemes**: Light and Dark mode
-- **Color** and **Language** switchers for header and/or footer
-- **Responsive slider** with touch support (Embla Carousel)
-- Extensive theme configuration options
-- Available in **English** and **German**
-- Extra CMS page snippets: GDPR-friendly Double-Click solution & Table of Contents snippet
-- Author, Date, and Tag archives
-- Comment section and widgets
-- View and visitor counters (with widgets)
-- Related or random posts section
-- Next / Previous post navigation
-- Promoted blog tags
-- Custom meta details: Custom slider title with excerpt & Multiple post layouts
-- Backend dashboard report widgets
-- Many more enhancements included
-- VITE development support using TypeScript and SCSS
+- [OctoberCMS](https://octobercms.com/) and [RainLab](https://github.com/rainlab) for the CMS and publishing tools.
+- [Bootstrap](https://getbootstrap.com/) 5.3 and [Bootstrap Icons](https://icons.getbootstrap.com/) for the interface.
+- [Flag Icons](https://flagicons.lipis.dev/) for language and region flags.
+- [Keen Slider](https://keen-slider.io/) and [@rat.md/bs-lightbox](https://ratmd.github.io/bs-lightbox/) for sliders and galleries.
+- [Vite](https://vite.dev/), [TypeScript](https://www.typescriptlang.org/) and [Sass](https://sass-lang.com/) for the frontend build.
 
+## Support
 
-## Development
-The theme uses **Vite** with HMR (Hot Module Reloading) for a smoother development workflow. Before
-starting, make sure the storage folder is correctly mirrored:
+The [NewsHub documentation](https://docs.rat.md/newshub-theme) covers theme settings, page builder 
+elements and sidebar widgets.
 
-```sh
-php artisan october:mirror
-```
+- [Report a bug or request a feature](https://github.com/RatMD/newshub-theme/issues)
+- [Read the changelog](CHANGELOG.md)
+- [Contact us by email](mailto:info@rat.md)
 
-Then navigate to the theme directory and install the dependencies:
+## Copyright & License
 
-```sh
-npm i
-```
+Published under the [MIT License](LICENSE.md). \
+Copyright © 2021 - 2026 Sam <sam@rat.md> (https://rat.md)
 
-Start the development server. Make sure nothing else is hogging port 5144:
-
-```sh
-npm run dev
-```
-
-All layout files in the theme (including the maintenance page) automatically load Vite’s HMR scripts,
-powered by the Laravel Vite plugin and the `.hot` file inside the theme’s `assets` directory.
-
-### Tested with
-We use [BrowserStack](https://browserstack.com) to test the NewsHub template across a broad range of
-systems and browsers. NewsHub has been tested on the following setups:
-
-- **Microsoft Windows 11** (real machine): Google Chrome (latest), Mozilla Firefox (latest), Microsoft Edge (latest)
-- **Linux ZorinOS 17** (real machine): Google Chrome (latest), Brave (latest)
-- **Apple macOS 26 Tahoe** (via [BrowserStack](https://browserstack.com)): Apple Safari (v26)
-- **Apple macOS 15 Sequoia** (via [BrowserStack](https://browserstack.com)): Apple Safari (v18.4)
-- **Apple iPhone 14 Pro / iOS 26.1** (real device): Apple Safari (latest)
-- **Apple iPhone 16 Pro / iOS 18** (via [BrowserStack](https://browserstack.com)): Apple Safari (latest)
-
-Because some Apple-related tests rely on BrowserStack’s virtual devices, we cannot guarantee perfect,
-seamless behavior on all Apple hardware or in Safari. If you encounter bugs or odd behavior, feel
-free to reach out by email or open a GitHub issue. Thanks!
-
-
-## Need Support?
-Write us an issue on [GitHub](https://github.com/RatMD/newshub-theme/issues) or contact us via mail
-at [info@rat.md](mailto:info@rat.md).
-
-
-## Copyright
-Copyright © 2022 - 2026 rat.md. \
-Published under the MIT-License.
+rat.md is an open-source initiative by pytesNET.

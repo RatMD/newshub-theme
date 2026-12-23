@@ -10,10 +10,10 @@
     {% for post in posts %}
         <div id="{{ prefix | default('post') }}-{{ post.id }}" class="post">
             {% if not post.published %}
-                <span class="post-preview">{{ 'posts.preview'|trans }}</span>
+                <span class="post-preview">{{ 'newshub.posts.preview'|trans }}</span>
             {% else %}
                 {% if post.published_at | date('Y-m-d H:i:s') > 'now' | date('Y-m-d H:i:s') %}
-                    <span class="post-pending">{{ 'posts.pending'|trans }}</span>
+                    <span class="post-pending">{{ 'newshub.posts.pending'|trans }}</span>
                 {% endif %}
             {% endif %}
 
@@ -21,7 +21,7 @@
                 {% if post.featured_images and post.featured_images|length > 0 %}
                     <img src="{{ post.featured_images.0.getPath() }}" alt="{{ post.title }}" />
                 {% else %}
-                    <span class="post-no-thumbnail bg-light dark:bg-dark">{{ 'posts.no_thumbnail'|trans }}</span>
+                    <span class="post-no-thumbnail bg-light dark:bg-dark">{{ 'newshub.posts.no_thumbnail'|trans }}</span>
                 {% endif %}
 
                 {% if this.theme.view_counter or this.theme.comment_counter %}
@@ -62,7 +62,7 @@
             <div class="post-content">
                 {% if this.theme.category_list %}
                     <div class="post-category">
-                        <span>{{ 'posts.posted_in'|trans }}</span>
+                        <span>{{ 'newshub.posts.posted_in'|trans }}</span>
                         <a href="{{ post.categories[0].url }}" title="{{ post.categories[0].name }}">{{ post.categories[0].name }}</a>
                     </div>
                 {% endif %}
@@ -75,10 +75,12 @@
                     <time class="post-published" datetime="{{ post.published_at }}">
                         {{ post.published_at | date(dateTimeFormat) }}
                     </time>
+                    {% if post.user %}
                     <address class="post-author">
-                        <span>{{ 'posts.by_author'|trans }}</span>
-                        <a href="{{ ('magazine/author/' ~ post.user.bloghub_slug()) | app }}" rel="author">{{ post.user.bloghub_display() }}</a>
+                        <span>{{ 'newshub.posts.by_author'|trans }}</span>
+                        <a href="{{ ('magazine/author/' ~ post.user.bloghub.slug) | app }}" rel="author">{{ post.user.bloghub.display }}</a>
                     </address>
+                    {% endif %}
                 </div>
 
                 <div class="post-summary{{ this.theme.category_list ? '' : ' no-category' }}">

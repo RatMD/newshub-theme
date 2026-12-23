@@ -1,8 +1,8 @@
 {
     "name": "ratmd/newshub-theme",
     "type": "october-theme",
-    "version": "2.0.0",
-    "description": "A minimalist and responsive blog & magazine template with page builder and dark mode, designed with Bootstrap 5.3.",
+    "version": "1.3.0",
+    "description": "Responsive & Configurable Bootstrap 5 blog and magazine theme for OctoberCMS with a page builder and dark mode.",
     "keywords": [
         "october",
         "octobercms",
@@ -28,7 +28,7 @@
     "prefer-stable": true,
     "require": {
         "php": ">= 8.0",
-        "composer/installers": "~1.0"
+        "composer/installers": "^1.12 || ^2.0"
     },
     "config": {
         "optimize-autoloader": true,

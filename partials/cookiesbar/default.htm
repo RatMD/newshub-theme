@@ -1,16 +1,12 @@
-<div class="janvince-smallgdpr">
-    {% set show = true %}
-    {% if sgCookies.consent is defined and sgCookies.consent is not empty %}
-        {% set show = false %}
-    {% elseif viewBag is defined and viewBag.property('hideCookiesBar', false) == true %}
-        {% set show = false %}
-    {% elseif page.viewBag is defined and page.viewBag.hideCookiesBar|default(false) == true %}
-        {% set show = false %}
+{% set tagId = cookiesSettingsGet('tag_id') %}
+{% if sgRenderTags and tagId and cookiesSettingsGet('tag_type') == 'gtm' %}
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ tagId|url_encode }}" height="0" width="0" hidden></iframe></noscript>
+{% endif %}
+{{ cookiesSettingsGet('custom_body_code')|raw }}
+{% partial '@run-scripts' position='body' %}
+<div class="janvince-smallgdpr" id="sg-{{ __SELF__ }}">
+    {% if not sgCookies.consent|default(false) and not viewBag.property('hideCookiesBar', false) and not page.viewBag.hideCookiesBar|default(false) %}
+        {% partial __SELF__ ~ '::bar' %}
     {% endif %}
-
-    {% if show %}
-        {% partial __SELF__ ~ '::cookiesbar' %}
-    {% endif %}
-
-    {% partial '@run-scripts' %}
+    {% partial __SELF__ ~ '::dialog' %}
 </div>

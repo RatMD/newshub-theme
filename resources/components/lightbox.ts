@@ -7,7 +7,7 @@ export default async function () {
     query('.post-lightbox', el => {
         el.dataset.handle = 'lightbox';
         el.dataset.gallery = "post-gallery";
-        el.dataset.caption = el.querySelector('img').alt;
+        el.dataset.caption = el.querySelector('img')?.alt ?? '';
     });
     window['rat']['Lightbox'].invoke(`${window['rat']['Lightbox'].SELECTOR},[data-handle="lightbox"]`);
 };
